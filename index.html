@@ -216,6 +216,7 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
       </select>
       <select id="mode" title="Тип примеров">
         <option value="mul">Умножение</option>
+        <option value="div">Деление</option>
         <option value="add">Сложение</option>
         <option value="sub">Вычитание</option>
       </select>
@@ -391,6 +392,11 @@ function makeQuestion() {
     a = 2 + Math.floor(Math.random() * 9);
     b = 2 + Math.floor(Math.random() * 9);
     op = '×'; ans = a * b;
+  } else if (mode === 'div') {
+    b = 2 + Math.floor(Math.random() * 9);
+    ans = 2 + Math.floor(Math.random() * 9);
+    a = b * ans;
+    op = '÷';
   } else if (mode === 'add') {
     a = 2 + Math.floor(Math.random() * 50);
     b = 2 + Math.floor(Math.random() * 50);
