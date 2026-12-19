@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Снеговики v9 — с фонами</title>
+  <title>Снеговики v9 — Remake</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -23,7 +23,7 @@
     .panel {
       position: absolute; top: 14px; left: 14px;
       display: flex; gap: 8px; flex-wrap: wrap;
-      background: rgba(10, 18, 32, .62);
+      background: rgba(10, 18, 32, .55);
       backdrop-filter: blur(8px);
       padding: 8px; border-radius: 12px;
       border: 1px solid rgba(255,255,255,.14);
@@ -60,14 +60,7 @@
       });
     });
 
-    const stars = Array.from({ length: 85 }, () => ({
-      x: Math.random() * 1280,
-      y: Math.random() * 380,
-      r: 0.7 + Math.random() * 1.8,
-      p: Math.random() * Math.PI * 2
-    }));
-
-    const flakes = Array.from({ length: 130 }, () => ({
+    const flakes = Array.from({ length: 120 }, () => ({
       x: Math.random() * 1280,
       y: Math.random() * 720,
       r: 1.2 + Math.random() * 3.2,
@@ -75,122 +68,33 @@
       d: Math.random() * Math.PI * 2
     }));
 
-    function drawPineRow(baseY, count, minH, maxH, color, seed = 1) {
-      ctx.fillStyle = color;
-      const step = 1280 / count;
-      for (let i = 0; i <= count; i++) {
-        const rnd = Math.abs(Math.sin(i * 12.9898 + seed * 78.233));
-        const x = i * step + (rnd - 0.5) * 28;
-        const h = minH + rnd * (maxH - minH);
-        const w = h * 0.42;
-        for (let tier = 0; tier < 3; tier++) {
-          const ty = baseY - h * (0.25 + tier * 0.28);
-          const tw = w * (1 - tier * 0.22);
-          ctx.beginPath();
-          ctx.moveTo(x, ty - h * 0.36);
-          ctx.lineTo(x - tw, ty + h * 0.16);
-          ctx.lineTo(x + tw, ty + h * 0.16);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
-    }
-
-    function drawLantern(x, y, scale = 1) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-
-      const glow = ctx.createRadialGradient(0, -110, 4, 0, -110, 120);
-      glow.addColorStop(0, 'rgba(255, 214, 120, 0.55)');
-      glow.addColorStop(0.5, 'rgba(255, 175, 70, 0.16)');
-      glow.addColorStop(1, 'rgba(255, 175, 70, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(0, -110, 120, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(-4, -100, 8, 105);
-      ctx.fillRect(-16, 2, 32, 8);
-      ctx.fillStyle = '#fde68a';
-      ctx.fillRect(-12, -124, 24, 26);
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.moveTo(-20, -124); ctx.lineTo(0, -142); ctx.lineTo(20, -124); ctx.closePath(); ctx.fill();
-      ctx.restore();
-    }
-
     function drawBg(t) {
       const g = ctx.createLinearGradient(0, 0, 0, 720);
       if (bgMode === 'aurora') {
-        g.addColorStop(0, '#050d1c'); g.addColorStop(0.58, '#102944'); g.addColorStop(1, '#c9e3f6');
+        g.addColorStop(0, '#071124'); g.addColorStop(0.6, '#132d4a'); g.addColorStop(1, '#dcebf7');
       } else if (bgMode === 'sunset') {
-        g.addColorStop(0, '#1b1233'); g.addColorStop(0.42, '#a83c5d'); g.addColorStop(0.75, '#f29b58'); g.addColorStop(1, '#ffe4cf');
+        g.addColorStop(0, '#1f1638'); g.addColorStop(0.45, '#b84a62'); g.addColorStop(0.78, '#f4a261'); g.addColorStop(1, '#ffe8d6');
       } else {
-        g.addColorStop(0, '#091524'); g.addColorStop(0.62, '#173247'); g.addColorStop(1, '#bdd6e8');
+        g.addColorStop(0, '#0c1b2a'); g.addColorStop(0.65, '#1b3a4b'); g.addColorStop(1, '#d8e8f2');
       }
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 1280, 720);
 
-      // Звёзды (кроме яркого заката)
-      if (bgMode !== 'sunset') {
-        stars.forEach(s => {
-          const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.p));
-          ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-
       if (bgMode === 'aurora') {
         ctx.save();
-        ctx.globalAlpha = 0.38;
+        ctx.globalAlpha = 0.35;
         for (let i = 0; i < 3; i++) {
           ctx.beginPath();
-          for (let x = 0; x <= 1280; x += 32) {
-            const y = 135 + i * 34 + Math.sin(x * 0.008 + t * 0.0012 + i) * 36;
+          for (let x = 0; x <= 1280; x += 40) {
+            const y = 130 + i * 35 + Math.sin(x * 0.008 + t * 0.0012 + i) * 35;
             x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           }
           ctx.strokeStyle = i === 0 ? '#34d399' : i === 1 ? '#22d3ee' : '#818cf8';
-          ctx.lineWidth = 46;
+          ctx.lineWidth = 45;
           ctx.lineCap = 'round';
           ctx.stroke();
         }
         ctx.restore();
-
-        // Горы
-        ctx.fillStyle = '#1b3854';
-        ctx.beginPath();
-        ctx.moveTo(0, 540); ctx.lineTo(240, 350); ctx.lineTo(520, 510);
-        ctx.lineTo(840, 320); ctx.lineTo(1120, 490); ctx.lineTo(1280, 390);
-        ctx.lineTo(1280, 720); ctx.lineTo(0, 720); ctx.closePath();
-        ctx.fill();
-      } else if (bgMode === 'sunset') {
-        // Солнце и облака
-        const sun = ctx.createRadialGradient(640, 370, 12, 640, 370, 210);
-        sun.addColorStop(0, '#fff7d6');
-        sun.addColorStop(0.28, '#ffd166');
-        sun.addColorStop(0.65, 'rgba(244, 132, 95, 0.35)');
-        sun.addColorStop(1, 'rgba(244, 132, 95, 0)');
-        ctx.fillStyle = sun;
-        ctx.beginPath(); ctx.arc(640, 370, 210, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = 'rgba(255, 214, 190, 0.25)';
-        [[220, 170, 130, 24], [980, 145, 160, 28], [520, 110, 110, 18]].forEach(([x, y, rx, ry]) => {
-          ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-        });
-
-        drawPineRow(535, 26, 95, 170, '#4a2545', 3);
-      } else {
-        // Домик вдали с тёплым окном + лес + фонари
-        ctx.fillStyle = '#1b2b3a';
-        ctx.fillRect(1080, 445, 115, 85);
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath(); ctx.moveTo(1068, 448); ctx.lineTo(1138, 398); ctx.lineTo(1208, 448); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(1105, 472, 24, 24);
-        ctx.fillRect(1148, 472, 24, 24);
-
-        drawPineRow(540, 24, 100, 185, '#122636', 7);
-        drawLantern(170, 560, 1.05);
-        drawLantern(1030, 565, 0.95);
       }
 
       // Сугробы
@@ -210,7 +114,9 @@
       g.addColorStop(0.72, '#e6f0fa');
       g.addColorStop(1, '#b6cde3');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     function drawSnowman(x, y, scale, scarfColor, bucketColor, tilt = 0) {
@@ -219,38 +125,46 @@
       ctx.scale(scale, scale);
       ctx.rotate(tilt);
 
+      // Тень
       ctx.fillStyle = 'rgba(15, 35, 60, 0.18)';
       ctx.beginPath(); ctx.ellipse(0, 118, 92, 20, 0, 0, Math.PI * 2); ctx.fill();
 
+      // Ветки-руки
       ctx.strokeStyle = '#5c3a21'; ctx.lineWidth = 7; ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(-68, 8); ctx.lineTo(-122, -26); ctx.moveTo(-102, -13); ctx.lineTo(-116, -46);
       ctx.moveTo(68, 8); ctx.lineTo(124, -30); ctx.moveTo(104, -17); ctx.lineTo(122, -52);
       ctx.stroke();
 
+      // Тело
       sphere(0, 72, 76);
       sphere(0, -14, 54);
       sphere(0, -86, 38);
 
+      // Пуговицы
       [-34, -10, 14, 38].forEach((by, i) => {
         ctx.fillStyle = i % 2 === 0 ? '#1e293b' : '#e11d48';
         ctx.beginPath(); ctx.arc(0, by, 7.5, 0, Math.PI * 2); ctx.fill();
       });
 
+      // Глаза и улыбка
       ctx.fillStyle = '#111827';
       ctx.beginPath(); ctx.arc(-13, -94, 4.5, 0, Math.PI * 2); ctx.arc(13, -94, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#111827'; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.arc(0, -80, 14, 0.2, Math.PI - 0.2); ctx.stroke();
 
+      // Морковка
       const cg = ctx.createLinearGradient(0, -86, 46, -80);
       cg.addColorStop(0, '#fb923c'); cg.addColorStop(1, '#ea580c');
       ctx.fillStyle = cg;
       ctx.beginPath(); ctx.moveTo(0, -92); ctx.lineTo(48, -83); ctx.lineTo(0, -75); ctx.closePath(); ctx.fill();
 
+      // Шарф
       ctx.fillStyle = scarfColor;
       ctx.beginPath(); ctx.roundRect(-48, -56, 96, 20, 10); ctx.fill();
       ctx.beginPath(); ctx.roundRect(14, -44, 22, 62, 8); ctx.fill();
 
+      // Ведро на голове
       ctx.fillStyle = bucketColor;
       ctx.beginPath();
       ctx.moveTo(-34, -118); ctx.lineTo(34, -118); ctx.lineTo(25, -166); ctx.lineTo(-25, -166);
