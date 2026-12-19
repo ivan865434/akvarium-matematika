@@ -713,18 +713,24 @@ function spawnBurst(x, y, count = 14) {
 function damageSnowmenAt(x, y) {
   for (let i = snowmen.length - 1; i >= 0; i--) {
     const sm = snowmen[i];
-    const w = 85 * sm.scale;
-    const h = 155 * sm.scale;
-    if (x >= sm.x - w * 0.65 && x <= sm.x + w * 0.65 && y >= sm.y - h && y <= sm.y + 16) {
+    const s = sm.scale || 1;
+    const w = 135 * s;
+    const h = 172 * s;
+    const dx = Math.abs(x - sm.x);
+    const inY = y >= sm.y - h - 24 * s && y <= sm.y + 32 * s;
+    if (dx <= w * 0.72 && inY) {
       sm.hp = (sm.hp ?? 3) - 1;
       sm.hitFlash = 1;
-      sm.shake = 10;
-      spawnBurst(x, y, 22);
+      sm.shake = 12;
+      spawnBurst(x, y, 24);
       if (sm.hp <= 0) {
-        spawnBurst(sm.x, sm.y - h * 0.5, 42);
+        spawnBurst(sm.x, sm.y - h * 0.5, 48);
         snowmen.splice(i, 1);
         setFeedback(lang === 'ru' ? '💥 Снеговик разбился!' : '💥 Snowman smashed!', 'ok');
         setTimeout(() => { if ($('feedback').classList.contains('ok')) setFeedback(''); }, 1200);
+      } else {
+        setFeedback(lang === 'ru' ? `❄️ Попадание! Осталось ${sm.hp}` : `❄️ Hit! ${sm.hp} left`, 'ok');
+        setTimeout(() => { if ($('feedback').classList.contains('ok')) setFeedback(''); }, 900);
       }
       break;
     }
@@ -853,7 +859,6 @@ function tickSnow() {
     if (u >= 1) {
       addDriftAt(sb.tx, 46, 12);
       spawnBurst(sb.tx, sb.ty, 16);
-      damageSnowmenAt(sb.tx, sb.ty);
       snowballs.splice(i, 1);
     }
   }
@@ -889,7 +894,11 @@ canvas.addEventListener('pointerdown', e => {
   const x = e.clientX, y = e.clientY;
   if (snowTool === 'shovel') { isDraggingShovel = true; shovelAt(x, y); }
   else if (snowTool === 'snowman') { startRollingBall(x, y); }
-  else { throwSnowballTo(x, y); }
+  else {
+    throwSnowballTo(x, y);
+    // Мгновенная проверка попадания по снеговику при клике, чтобы не промахиваться из-за дуги
+    damageSnowmenAt(x, y);
+  }
 });
 canvas.addEventListener('pointermove', e => {
   if (!snowEnabled || !snowInteractive || e.pointerId !== activePointerId) return;
