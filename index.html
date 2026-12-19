@@ -44,7 +44,7 @@ button.hud-btn:hover{background:rgba(16,112,148,0.95);transform:translateY(-1px)
 .lang-btn{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:999px;cursor:pointer;transition:.15s}
 .lang-btn.active{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#02202c;box-shadow:0 2px 10px #17b8e866}
 
-#snowDock{position:absolute;z-index:8;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px));transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 8px;border-radius:18px;background:var(--glass-strong);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 28px #0008}
+#snowDock{position:absolute;z-index:8;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px));transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 8px;border-radius:18px;background:var(--glass-strong);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 28px #0008;max-width:96vw}
 .snow-tool{border:1px solid transparent;background:rgba(15,74,104,0.75);color:#e9fbff;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;transition:.14s}
 .snow-tool.active{background:linear-gradient(135deg,#38d9ff,#21e6c1);color:#031d29;border-color:#d8fbff;box-shadow:0 0 16px #21e6c166}
 
@@ -155,6 +155,7 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
       <div class="pill" id="score">⭐ 0</div>
       <div class="pill" id="streak">🔥 Серия: 0</div>
       <div class="pill" id="speedPill">⚡ 0/мин</div>
+      <div class="pill hidden" id="snowmanProgress">⛄ 0 / 3</div>
     </div>
     <div class="hud-group">
       <div class="lang-switch" role="group" aria-label="Language">
@@ -169,7 +170,7 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
 
   <div id="snowDock" class="hidden">
     <button type="button" class="snow-tool active" data-tool="throw" id="toolThrow">❄️ Снежки</button>
-    <button type="button" class="snow-tool" data-tool="snowman" id="toolSnowman">⛄ Снеговик</button>
+    <button type="button" class="snow-tool" data-tool="snowman" id="toolSnowman">⛄ Скатать ком</button>
     <button type="button" class="snow-tool" data-tool="shovel" id="toolShovel">🧹 Убрать снег</button>
     <button type="button" class="snow-tool" id="btnClearDrifts">🗑️ Очистить сугробы</button>
   </div>
@@ -201,7 +202,7 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
   <div id="startCover" class="overlay">
     <div class="card">
       <h1 id="startTitle">🐠 Умные развлечения</h1>
-      <p id="startSubtitle">Быстрый набор чисел, слов, пузыри и зимние развлечения</p>
+      <p id="startSubtitle">Быстрый набор чисел, слов, пузыри и зимний режим</p>
       <div class="mode-switch">
         <button type="button" class="mode-btn" data-mode="typingSpeed" id="modeBtnTyping"></button>
         <button type="button" class="mode-btn active" data-mode="wordsSpeed" id="modeBtnWords"></button>
@@ -241,28 +242,28 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
         <div class="setting-item">
           <div>
             <strong id="lblSnowToggle">❄️ Включить снег</strong>
-            <small id="descSnowToggle">Снегопад, накопление сугробов, снеговики и снежки</small>
+            <small id="descSnowToggle">Снегопад, сугробы, скатывание снеговиков и снежки</small>
           </div>
           <label class="switch"><input type="checkbox" id="snowEnabled"><span class="slider"></span></label>
         </div>
         <div class="setting-item">
           <div>
             <strong id="lblSnowInteractive">🧤 Интерактив на экране</strong>
-            <small id="descSnowInteractive">Кидать снежки, лепить снеговиков и убирать сугробы</small>
+            <small id="descSnowInteractive">Кидать снежки, катать комы и убирать снег</small>
           </div>
           <label class="switch"><input type="checkbox" id="snowInteractive" checked><span class="slider"></span></label>
         </div>
         <div class="setting-item">
           <div>
-            <strong id="lblWordHints">💡 Подсказка перевода (EN)</strong>
-            <small id="descWordHints">Показывать русский перевод при наборе английских слов</small>
+            <strong id="lblWordHints">💡 Подсказка перевода</strong>
+            <small id="descWordHints">Показывать перевод слова во время набора</small>
           </div>
           <label class="switch"><input type="checkbox" id="wordHintsEnabled" checked><span class="slider"></span></label>
         </div>
         <div class="setting-item">
           <div>
             <strong id="lblSnowDensity">🌨️ Плотность снега</strong>
-            <small id="descSnowDensity">Скорость появления снежинок и сугробов</small>
+            <small id="descSnowDensity">Лёгкий, обычный или метель</small>
           </div>
           <select id="snowDensity">
             <option value="light">Light</option>
@@ -366,12 +367,12 @@ const I18N = {
     bigStart: '▶ Начать игру', openSettings: '⚙️ Настройки и снег', openTable: '📊 Таблица умножения',
     tableHud: '📊 Таблица', settingsHud: '⚙️ Настройки', tableTitle: '📊 Таблица умножения', tableHint: 'Нажми на любой пример',
     settingsTitle: '⚙️ Настройки', doneBtn: '✓ Готово',
-    lblSnowToggle: '❄️ Включить снег', descSnowToggle: 'Снегопад, сугробы, снеговики и снежки',
-    lblSnowInteractive: '🧤 Интерактив на экране', descSnowInteractive: 'Кидать снежки, лепить снеговиков и убирать снег',
+    lblSnowToggle: '❄️ Включить снег', descSnowToggle: 'Снегопад, сугробы, скатывание снеговиков и снежки',
+    lblSnowInteractive: '🧤 Интерактив на экране', descSnowInteractive: 'Кидать снежки, катать комы и убирать снег',
     lblWordHints: '💡 Подсказка перевода', descWordHints: 'Показывать перевод слова во время набора',
     lblSnowDensity: '🌨️ Плотность снега', descSnowDensity: 'Лёгкий, обычный или метель',
     densityOpts: { light: 'Лёгкий', normal: 'Обычный', storm: 'Метель' },
-    toolThrow: '❄️ Снежки', toolSnowman: '⛄ Снеговик', toolShovel: '🧹 Убрать снег', btnClearDrifts: '🗑️ Очистить сугробы',
+    toolThrow: '❄️ Снежки', toolSnowman: '⛄ Скатать ком', toolShovel: '🧹 Убрать снег', btnClearDrifts: '🗑️ Очистить сугробы',
     streak: 'Серия', perMin: '/мин',
     badgeTyping: '⌨️ Напиши ответ на клавиатуре или кнопками (Enter)',
     badgeWords: '✍️ Успей написать слово до конца полосы (Enter)',
@@ -388,7 +389,9 @@ const I18N = {
     fileBtn: 'Выбрать видеофайл', resetBtn: 'Сбросить очки', mobilePlay: '▶ Нажмите, чтобы запустить видео',
     statusReady: 'Готово. Выберите режим, язык, снег или видео.', typePlaceholder: 'Начни вводить…',
     alphabet: 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя',
-    hintPrefix: 'Перевод'
+    hintPrefix: 'Перевод',
+    snowmanReady: '⛄ Снеговик готов!',
+    rollHint: 'Зажми и тащи ком по снегу — поставь 3 друг на друга'
   },
   en: {
     title: 'Smart Fun',
@@ -407,12 +410,12 @@ const I18N = {
     bigStart: '▶ Start Game', openSettings: '⚙️ Settings & Snow', openTable: '📊 Multiplication Table',
     tableHud: '📊 Table', settingsHud: '⚙️ Settings', tableTitle: '📊 Multiplication Table', tableHint: 'Tap any row',
     settingsTitle: '⚙️ Settings', doneBtn: '✓ Done',
-    lblSnowToggle: '❄️ Enable Snow', descSnowToggle: 'Snowfall, drifts, snowmen & snowballs',
-    lblSnowInteractive: '🧤 Screen Snow Tools', descSnowInteractive: 'Throw snowballs, build snowmen & shovel drifts',
+    lblSnowToggle: '❄️ Enable Snow', descSnowToggle: 'Snowfall, drifts, rolled snowmen & snowballs',
+    lblSnowInteractive: '🧤 Screen Snow Tools', descSnowInteractive: 'Throw snowballs, roll snowballs & shovel drifts',
     lblWordHints: '💡 Translation Hint', descWordHints: 'Show word translation while typing',
     lblSnowDensity: '🌨️ Snow Density', descSnowDensity: 'Light, normal or blizzard',
     densityOpts: { light: 'Light', normal: 'Normal', storm: 'Blizzard' },
-    toolThrow: '❄️ Snowballs', toolSnowman: '⛄ Snowman', toolShovel: '🧹 Shovel', btnClearDrifts: '🗑️ Clear Drifts',
+    toolThrow: '❄️ Snowballs', toolSnowman: '⛄ Roll Ball', toolShovel: '🧹 Shovel', btnClearDrifts: '🗑️ Clear Drifts',
     streak: 'Streak', perMin: '/min',
     badgeTyping: '⌨️ Type the answer or use keypad (Enter)',
     badgeWords: '✍️ Type the word before the bar runs out (Enter)',
@@ -429,7 +432,9 @@ const I18N = {
     fileBtn: 'Choose Video File', resetBtn: 'Reset Score', mobilePlay: '▶ Tap to play video',
     statusReady: 'Ready. Pick a mode, language, snow, or video.', typePlaceholder: 'Start typing…',
     alphabet: 'abcdefghijklmnopqrstuvwxyz',
-    hintPrefix: 'Meaning'
+    hintPrefix: 'Meaning',
+    snowmanReady: '⛄ Snowman built!',
+    rollHint: 'Hold & drag across snow — stack 3 balls to build'
   }
 };
 
@@ -442,10 +447,11 @@ let questionStartTime = 0, questionPausedElapsed = 0, questionTick = null, nextQ
 let blitzRemainingSec = BLITZ_DURATION_SEC, lockRemainingSec = 30, fishTimer = null;
 let usingLocal = false, objectUrl = null, videoVolume = 70, ytReady = false, pendingYtCommands = [], ytFallbackTimer = null;
 
-// Snow state
+// Snow & rolling snowman state
 let snowEnabled = false, snowInteractive = true, wordHintsEnabled = true, snowDensity = 'normal', snowTool = 'throw';
 const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
 let flakes = [], drifts = [], snowmen = [], snowballs = [], particles = [], rafId = null, isDraggingShovel = false;
+let rollingBall = null, builtBalls = [], grooves = [];
 
 function t() { return I18N[lang]; }
 function setStatus(s) { $('status').textContent = s; }
@@ -461,6 +467,11 @@ function updateHUD() {
   const showSpeed = gameMode === 'typingSpeed' || gameMode === 'wordsSpeed' || gameMode === 'blitz';
   $('speedPill').classList.toggle('hidden', !showSpeed);
   if (showSpeed) $('speedPill').textContent = '⚡ ' + getSpeedPerMin() + t().perMin;
+}
+function updateSnowmanHUD() {
+  const el = $('snowmanProgress');
+  el.classList.toggle('hidden', !(snowEnabled && snowInteractive));
+  el.textContent = `⛄ ${builtBalls.length} / 3`;
 }
 
 function buildAlphaPad() {
@@ -513,7 +524,7 @@ function applyLanguage() {
   $('lockInterval').innerHTML = Object.entries(d.lockOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('lockInterval').value = $('startLockInterval').value = String(lockIntervalSec);
 
-  buildAlphaPad(); updateTypedDisplay(); updateHUD(); setStatus(d.statusReady);
+  buildAlphaPad(); updateTypedDisplay(); updateHUD(); updateSnowmanHUD(); setStatus(d.statusReady);
   if (running && gameMode === 'wordsSpeed') makeQuestion();
 }
 
@@ -537,6 +548,13 @@ function updateSnowDockVisibility() {
   const show = snowEnabled && snowInteractive;
   $('snowDock').classList.toggle('hidden', !show);
   canvas.classList.toggle('interactive', show);
+  updateSnowmanHUD();
+}
+
+function getDriftHeightAt(x) {
+  if (!drifts.length) return 0;
+  const idx = Math.max(0, Math.min(drifts.length - 1, Math.floor(x / (window.innerWidth / drifts.length))));
+  return drifts[idx];
 }
 
 function addDriftAt(x, radius = 48, amount = 18) {
@@ -547,7 +565,7 @@ function addDriftAt(x, radius = 48, amount = 18) {
   for (let i = center - span; i <= center + span; i++) {
     if (i < 0 || i >= drifts.length) continue;
     const falloff = 1 - Math.abs(i - center) / (span + 1);
-    drifts[i] = Math.min(125, drifts[i] + amount * falloff);
+    drifts[i] = Math.max(0, Math.min(125, drifts[i] + amount * falloff));
   }
 }
 
@@ -558,27 +576,79 @@ function shovelAt(x, y) {
   for (let i = center - 2; i <= center + 2; i++) {
     if (i >= 0 && i < drifts.length) drifts[i] = Math.max(0, drifts[i] - 22);
   }
-  snowmen = snowmen.filter(sm => Math.hypot(sm.x - x, sm.y - y) > 58);
+  snowmen = snowmen.filter(sm => Math.hypot(sm.x - x, sm.y - y) > 65);
+  builtBalls = builtBalls.filter(b => Math.hypot(b.x - x, b.y - y) > 55);
+  grooves = grooves.filter(g => Math.hypot(g.x - x, g.y - y) > 60);
+  updateSnowmanHUD();
   spawnBurst(x, y, 12);
 }
 
-function buildSnowmanAt(x, y) {
-  const baseY = window.innerHeight - getDriftHeightAt(x) - 6;
-  const targetY = Math.min(baseY, Math.max(160, y));
-  snowmen.push({ x, y: targetY, scale: 0.85 + Math.random() * 0.35, tilt: (Math.random() - 0.5) * 0.12 });
-  spawnBurst(x, targetY - 25, 18);
+function startRollingBall(x, y) {
+  const groundY = window.innerHeight - getDriftHeightAt(x) - 10;
+  rollingBall = { x, y: Math.min(y, groundY), r: 12, dist: 0, lastX: x, lastY: y };
 }
 
-function getDriftHeightAt(x) {
-  if (!drifts.length) return 0;
-  const idx = Math.max(0, Math.min(drifts.length - 1, Math.floor(x / (window.innerWidth / drifts.length))));
-  return drifts[idx];
+function updateRollingBall(x, y) {
+  if (!rollingBall) return;
+  const dx = x - rollingBall.lastX, dy = y - rollingBall.lastY;
+  const step = Math.hypot(dx, dy);
+  if (step < 1) return;
+  rollingBall.dist += step;
+  rollingBall.r = Math.min(34, 12 + rollingBall.dist * 0.065);
+  grooves.push({
+    x: rollingBall.x,
+    y: Math.max(window.innerHeight - 115, window.innerHeight - getDriftHeightAt(rollingBall.x) + 4),
+    rx: rollingBall.r * 0.92,
+    ry: 7,
+    alpha: 0.78
+  });
+  if (grooves.length > 280) grooves.shift();
+  addDriftAt(x, rollingBall.r * 1.15, -0.35);
+  rollingBall.x = x; rollingBall.y = y; rollingBall.lastX = x; rollingBall.lastY = y;
+}
+
+function finishRollingBall() {
+  if (!rollingBall) return;
+  const ball = { x: rollingBall.x, y: rollingBall.y, r: rollingBall.r };
+  rollingBall = null;
+
+  if (builtBalls.length > 0 && builtBalls.length < 3) {
+    const base = builtBalls[builtBalls.length - 1];
+    const nearX = Math.abs(ball.x - base.x) < 85;
+    ball.x = nearX ? base.x + (ball.x - base.x) * 0.25 : base.x;
+    const targetR = builtBalls.length === 1 ? Math.max(16, base.r * 0.74) : Math.max(12, base.r * 0.7);
+    ball.r = Math.min(ball.r, targetR + 6);
+    ball.y = base.y - base.r - ball.r + 4;
+  } else if (builtBalls.length === 0) {
+    ball.y = window.innerHeight - getDriftHeightAt(ball.x) - ball.r + 4;
+  }
+
+  builtBalls.push(ball);
+  spawnBurst(ball.x, ball.y, 12);
+
+  if (builtBalls.length === 3) {
+    builtBalls.sort((a, b) => b.y - a.y);
+    const [b1, , b3] = builtBalls;
+    snowmen.push({
+      x: b1.x,
+      y: b1.y + b1.r,
+      scale: Math.max(0.8, Math.min(1.3, b1.r / 26)),
+      tilt: (b3.x - b1.x) * 0.002
+    });
+    builtBalls = [];
+    spawnBurst(b1.x, b1.y - 35, 28);
+    setFeedback(t().snowmanReady, 'ok');
+    setTimeout(() => { if ($('feedback').textContent === t().snowmanReady) setFeedback(''); }, 1500);
+  }
+  updateSnowmanHUD();
 }
 
 function throwSnowballTo(targetX, targetY) {
-  const startX = window.innerWidth * (0.2 + Math.random() * 0.6);
-  const startY = window.innerHeight - 24;
-  snowballs.push({ x: startX, y: startY, tx: targetX, ty: targetY, t: 0, dur: 0.45 });
+  snowballs.push({
+    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+    y: window.innerHeight - 24,
+    tx: targetX, ty: targetY, t: 0
+  });
 }
 
 function spawnBurst(x, y, count = 14) {
@@ -594,23 +664,16 @@ function drawSnowman(sm) {
   ctx.translate(sm.x, sm.y);
   ctx.rotate(sm.tilt);
   ctx.scale(sm.scale, sm.scale);
-  ctx.fillStyle = '#f2fbff';
-  ctx.strokeStyle = '#9fd8f0';
-  ctx.lineWidth = 2;
-  // Bottom, middle, head
+  ctx.fillStyle = '#f2fbff'; ctx.strokeStyle = '#9fd8f0'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(0, -24, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.arc(0, -60, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.arc(0, -89, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  // Eyes & carrot nose
   ctx.fillStyle = '#142633';
   ctx.beginPath(); ctx.arc(-4.5, -92, 2, 0, Math.PI * 2); ctx.arc(4.5, -92, 2, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#ff7b29';
   ctx.beginPath(); ctx.moveTo(0, -88); ctx.lineTo(13, -85); ctx.lineTo(0, -82); ctx.closePath(); ctx.fill();
-  // Hat
   ctx.fillStyle = '#1c2b3a';
-  ctx.fillRect(-14, -104, 28, 4);
-  ctx.fillRect(-9, -118, 18, 15);
-  // Arms
+  ctx.fillRect(-14, -104, 28, 4); ctx.fillRect(-9, -118, 18, 15);
   ctx.strokeStyle = '#6c472b'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(-18, -62); ctx.lineTo(-38, -74); ctx.moveTo(18, -62); ctx.lineTo(38, -76); ctx.stroke();
   ctx.restore();
@@ -639,47 +702,49 @@ function tickSnow() {
     }
   }
 
-  // Drifts
   if (drifts.length) {
     const colW = w / drifts.length;
-    ctx.beginPath();
-    ctx.moveTo(0, h);
-    for (let i = 0; i < drifts.length; i++) {
-      ctx.lineTo(i * colW + colW * 0.5, h - drifts[i]);
-    }
-    ctx.lineTo(w, h);
-    ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(0, h);
+    for (let i = 0; i < drifts.length; i++) ctx.lineTo(i * colW + colW * 0.5, h - drifts[i]);
+    ctx.lineTo(w, h); ctx.closePath();
     const grad = ctx.createLinearGradient(0, h - 120, 0, h);
-    grad.addColorStop(0, 'rgba(235,249,255,0.95)');
-    grad.addColorStop(1, 'rgba(165,216,240,0.98)');
-    ctx.fillStyle = grad;
-    ctx.fill();
+    grad.addColorStop(0, 'rgba(235,249,255,0.95)'); grad.addColorStop(1, 'rgba(165,216,240,0.98)');
+    ctx.fillStyle = grad; ctx.fill();
   }
 
-  // Snowmen
+  for (let i = grooves.length - 1; i >= 0; i--) {
+    const g = grooves[i];
+    ctx.fillStyle = `rgba(110, 178, 214, ${g.alpha * 0.55})`;
+    ctx.beginPath(); ctx.ellipse(g.x, g.y, g.rx, g.ry, 0, 0, Math.PI * 2); ctx.fill();
+    g.alpha -= 0.0012;
+    if (g.alpha <= 0) grooves.splice(i, 1);
+  }
+
+  for (const b of builtBalls) {
+    ctx.fillStyle = '#f2fbff'; ctx.strokeStyle = '#9fd8f0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  if (rollingBall) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#6ec8ec'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(rollingBall.x, rollingBall.y, rollingBall.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
   for (const sm of snowmen) drawSnowman(sm);
 
-  // Snowballs
   for (let i = snowballs.length - 1; i >= 0; i--) {
-    const sb = snowballs[i];
-    sb.t += 0.055;
-    const u = Math.min(1, sb.t);
+    const sb = snowballs[i]; sb.t += 0.055; const u = Math.min(1, sb.t);
     const x = sb.x + (sb.tx - sb.x) * u;
-    const arc = Math.sin(u * Math.PI) * 110;
-    const y = sb.y + (sb.ty - sb.y) * u - arc;
+    const y = sb.y + (sb.ty - sb.y) * u - Math.sin(u * Math.PI) * 110;
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(x, y, 10 * (1 - u * 0.25), 0, Math.PI * 2); ctx.fill();
-    if (u >= 1) {
-      addDriftAt(sb.tx, 46, 12);
-      spawnBurst(sb.tx, sb.ty, 16);
-      snowballs.splice(i, 1);
-    }
+    if (u >= 1) { addDriftAt(sb.tx, 46, 12); spawnBurst(sb.tx, sb.ty, 16); snowballs.splice(i, 1); }
   }
 
-  // Particles
   for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.035;
+    const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.035;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
     ctx.fillStyle = `rgba(240,252,255,${p.life})`;
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
@@ -689,14 +754,11 @@ function tickSnow() {
 }
 
 function setSnowEnabled(on) {
-  snowEnabled = Boolean(on);
-  $('snowEnabled').checked = snowEnabled;
+  snowEnabled = Boolean(on); $('snowEnabled').checked = snowEnabled;
   updateSnowDockVisibility();
   if (snowEnabled) {
     resizeSnow();
-    if (!drifts.some(v => v > 0)) {
-      for (let i = 0; i < drifts.length; i++) drifts[i] = 14 + Math.sin(i * 0.35) * 8;
-    }
+    if (!drifts.some(v => v > 0)) for (let i = 0; i < drifts.length; i++) drifts[i] = 14 + Math.sin(i * 0.35) * 8;
     if (!rafId) rafId = requestAnimationFrame(tickSnow);
   } else {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -707,26 +769,32 @@ canvas.addEventListener('pointerdown', e => {
   if (!snowEnabled || !snowInteractive) return;
   const x = e.clientX, y = e.clientY;
   if (snowTool === 'shovel') { isDraggingShovel = true; shovelAt(x, y); }
-  else if (snowTool === 'snowman') { buildSnowmanAt(x, y); }
+  else if (snowTool === 'snowman') { startRollingBall(x, y); }
   else { throwSnowballTo(x, y); }
 });
-canvas.addEventListener('pointermove', e => { if (isDraggingShovel && snowTool === 'shovel') shovelAt(e.clientX, e.clientY); });
-window.addEventListener('pointerup', () => { isDraggingShovel = false; });
+canvas.addEventListener('pointermove', e => {
+  if (!snowEnabled || !snowInteractive) return;
+  if (isDraggingShovel && snowTool === 'shovel') shovelAt(e.clientX, e.clientY);
+  else if (rollingBall && snowTool === 'snowman') updateRollingBall(e.clientX, e.clientY);
+});
+window.addEventListener('pointerup', () => { isDraggingShovel = false; if (rollingBall) finishRollingBall(); });
 
 document.querySelectorAll('.snow-tool[data-tool]').forEach(btn => btn.onclick = () => {
   snowTool = btn.dataset.tool;
   document.querySelectorAll('.snow-tool[data-tool]').forEach(b => b.classList.toggle('active', b === btn));
+  if (snowTool === 'snowman') {
+    setFeedback(t().rollHint, 'ok');
+    setTimeout(() => { if ($('feedback').textContent === t().rollHint) setFeedback(''); }, 2200);
+  }
 });
-$('btnClearDrifts').onclick = () => { drifts.fill(0); snowmen = []; spawnBurst(window.innerWidth * 0.5, window.innerHeight - 30, 24); };
+$('btnClearDrifts').onclick = () => { drifts.fill(0); snowmen = []; builtBalls = []; grooves = []; rollingBall = null; updateSnowmanHUD(); spawnBurst(window.innerWidth * 0.5, window.innerHeight - 30, 24); };
 
 // Settings modal
 function openSettings() { isSettingsOpen = true; $('settingsCover').classList.remove('hidden'); }
 function closeSettings() { isSettingsOpen = false; $('settingsCover').classList.add('hidden'); }
-$('openSettingsHud').onclick = openSettings;
-$('openSettingsStart').onclick = openSettings;
+$('openSettingsHud').onclick = openSettings; $('openSettingsStart').onclick = openSettings;
 $('openSettingsDrawer').onclick = () => { $('drawer').classList.remove('open'); $('toggle').textContent = '⌃'; openSettings(); };
-$('closeSettingsBtn').onclick = closeSettings;
-$('saveSettingsBtn').onclick = closeSettings;
+$('closeSettingsBtn').onclick = closeSettings; $('saveSettingsBtn').onclick = closeSettings;
 $('settingsCover').addEventListener('click', e => { if (e.target === $('settingsCover')) closeSettings(); });
 $('snowEnabled').onchange = e => setSnowEnabled(e.target.checked);
 $('snowInteractive').onchange = e => { snowInteractive = e.target.checked; updateSnowDockVisibility(); };
@@ -735,8 +803,7 @@ $('snowDensity').onchange = e => { snowDensity = e.target.value; };
 
 // Table modal
 function buildMulTable() {
-  const container = $('mulColumns');
-  let html = '';
+  const container = $('mulColumns'); let html = '';
   for (let a = 1; a <= 9; a++) {
     html += `<div class="mul-col"><div class="mul-col-title">${a}</div>`;
     for (let b = 1; b <= 10; b++) html += `<div class="mul-row" data-a="${a}" data-b="${b}"><span>${a} × ${b}</span><span>= ${a * b}</span></div>`;
@@ -794,11 +861,8 @@ function updateTypedDisplay() {
 function updateWordHint() {
   const el = $('wordHint');
   if (current && current.kind === 'word' && wordHintsEnabled && current.tr) {
-    el.textContent = `💡 ${t().hintPrefix}: ${current.tr}`;
-    el.classList.remove('hidden');
-  } else {
-    el.classList.add('hidden');
-  }
+    el.textContent = `💡 ${t().hintPrefix}: ${current.tr}`; el.classList.remove('hidden');
+  } else { el.classList.add('hidden'); }
 }
 
 function makeQuestion() {
@@ -808,14 +872,11 @@ function makeQuestion() {
     const bank = WORD_BANK[lang] || WORD_BANK.en;
     const item = bank[Math.floor(Math.random() * bank.length)];
     current = { kind: 'word', ans: item.w, tr: item.tr, shownAt: Date.now() };
-    $('questionWrap').classList.remove('hidden');
-    $('question').textContent = item.w.toUpperCase();
-    updateWordHint();
-    setFeedback('');
+    $('questionWrap').classList.remove('hidden'); $('question').textContent = item.w.toUpperCase();
+    updateWordHint(); setFeedback('');
     $('typingBox').classList.remove('hidden'); $('numpad').classList.add('hidden'); $('alphaPadWrap').classList.remove('hidden');
     $('lockBadge').classList.remove('hidden'); $('lockBadge').textContent = d.badgeWords; $('progressTrack').classList.remove('hidden');
-    startQuestionTimer(0);
-    return;
+    startQuestionTimer(0); return;
   }
   $('wordHint').classList.add('hidden');
   const opMode = $('mode').value;
