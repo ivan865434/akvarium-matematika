@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Аквариум математики</title>
+<title>Умные развлечения</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#031321;color:#fff;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
@@ -26,12 +26,18 @@ html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;backgrou
 button.hud-btn{background:#00364ddd;border:1px solid #8ceaff88;border-radius:18px;padding:8px 13px;font-weight:bold;font-size:14px;color:#dff8ff;cursor:pointer;text-shadow:0 1px 3px #000;transition:background .15s,transform .12s}
 button.hud-btn:hover{background:#086c8e}
 button.hud-btn:active{transform:scale(.96)}
-#questionWrap{position:absolute;z-index:5;pointer-events:none;top:16%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;max-width:92vw}
+#questionWrap{position:absolute;z-index:5;pointer-events:none;top:15%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;max-width:94vw}
 #question{text-align:center;padding:14px 26px;border:2px solid #b7f4ff;border-radius:25px;background:#002a40cc;box-shadow:0 0 28px #16cfff66;font-size:clamp(28px,5vw,52px);font-weight:900;text-shadow:0 3px 5px #001;white-space:nowrap}
 #lockBadge{background:#ff9f43dd;color:#081822;font-weight:900;font-size:14px;padding:6px 14px;border-radius:16px;box-shadow:0 2px 12px #0006;letter-spacing:.3px;text-align:center}
-#progressTrack{width:min(320px,82vw);height:10px;border-radius:999px;background:#001d2bcc;border:1px solid #8ceaff66;overflow:hidden;box-shadow:0 2px 10px #0006}
+#progressTrack{width:min(340px,84vw);height:10px;border-radius:999px;background:#001d2bcc;border:1px solid #8ceaff66;overflow:hidden;box-shadow:0 2px 10px #0006}
 #progressBar{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#21e6c1,#ffd966,#ff6b6b);transform-origin:left center;transition:width 0.1s linear}
-#feedback{position:absolute;z-index:7;pointer-events:none;left:50%;top:37%;transform:translateX(-50%);font-size:clamp(18px,3vw,28px);font-weight:bold;text-shadow:0 2px 6px #000;text-align:center;width:90vw}
+#typingBox{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:8px;background:#001d2be6;border:1px solid #8ceaff77;border-radius:20px;padding:12px 16px;box-shadow:0 8px 24px #0008}
+#typingDisplay{min-width:140px;text-align:center;padding:6px 14px;border-radius:12px;background:#05364d;border:1px solid #4be3ff88;font-size:26px;font-weight:900;color:#ffe699;letter-spacing:2px}
+.numpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px}
+.numpad button{padding:9px 10px;font-size:16px;border-radius:10px;background:#0a5b7a}
+.numpad button.ok{background:#0cb892;color:#041b16}
+.numpad button.clr{background:#465b6b}
+#feedback{position:absolute;z-index:7;pointer-events:none;left:50%;top:38%;transform:translateX(-50%);font-size:clamp(18px,3vw,28px);font-weight:bold;text-shadow:0 2px 6px #000;text-align:center;width:90vw}
 #mobilePlayPrompt{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:20px;background:#08a5c9ee;border:2px solid #b7f4ff;color:#fff;font-size:17px;font-weight:bold;box-shadow:0 8px 28px #000a;cursor:pointer}
 #toggle{position:absolute;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:64px;height:42px;border:1px solid #b7efff99;border-radius:24px;background:#00364ddd;color:#fff;font-size:25px;box-shadow:0 4px 20px #0008;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #drawer{position:absolute;z-index:19;left:0;right:0;bottom:0;padding:16px 14px max(68px,calc(env(safe-area-inset-bottom) + 60px));background:linear-gradient(180deg,#062536f5,#00121ffa);border-top:1px solid #83eaff77;border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .28s ease;max-height:78dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -46,13 +52,14 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 #status{color:#c6efff;text-align:center;font-size:13px;margin:10px 0 0;line-height:1.4}
 .overlay{position:absolute;z-index:15;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#00121cb8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow-y:auto}
 #tableCover{z-index:25}
-.card{width:min(420px,94vw);background:linear-gradient(180deg,#072d44ee,#021826f5);border:2px solid #8ceaff77;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 48px #000a;margin:auto}
+.card{width:min(460px,94vw);background:linear-gradient(180deg,#072d44ee,#021826f5);border:2px solid #8ceaff77;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 48px #000a;margin:auto}
 .card.wide{width:min(680px,96vw);padding:18px 14px;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .card h1,.card h2{margin:0 0 10px;font-size:clamp(24px,5vw,32px);color:#dff8ff;text-shadow:0 2px 6px #000}
-.card p{margin:0 0 16px;color:#bceaff;font-size:15px;line-height:1.45}
-.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 16px}
-.mode-btn{padding:12px 10px;border-radius:14px;border:2px solid #8ceaff44;background:#0a354d;color:#dff8ff;font-size:14px;font-weight:bold;cursor:pointer;line-height:1.3;flex-direction:column}
+.card p{margin:0 0 14px;color:#bceaff;font-size:15px;line-height:1.45}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.mode-btn{padding:11px 8px;border-radius:14px;border:2px solid #8ceaff44;background:#0a354d;color:#dff8ff;font-size:13px;font-weight:bold;cursor:pointer;line-height:1.25;flex-direction:column}
 .mode-btn.active{border-color:#2ee6ff;background:#0c6d8e;box-shadow:0 0 18px #1ed7ff55}
+.op-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .stat-row{display:flex;justify-content:center;gap:12px;margin:14px 0 18px;flex-wrap:wrap}
 .stat-box{background:#001926;border:1px solid #8ceaff55;border-radius:14px;padding:10px 16px;min-width:110px}
 .stat-box span{display:block;font-size:12px;color:#9bdff5;margin-bottom:4px}
@@ -77,54 +84,15 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   #hud{top:max(8px,env(safe-area-inset-top));left:8px;right:8px;gap:6px}
   .hud-group{gap:5px}
   .pill,button.hud-btn{font-size:12px;padding:6px 9px;border-radius:14px}
-  #questionWrap{top:15%;gap:7px}
+  #questionWrap{top:14%;gap:7px}
   #question{font-size:28px;padding:10px 18px;border-radius:20px}
   #lockBadge{font-size:12px;padding:5px 10px}
   #progressTrack{height:8px;width:76vw}
-  #feedback{top:35%;font-size:18px}
+  #feedback{top:42%;font-size:17px}
   .bubble{min-width:62px;height:56px;padding:0 12px;font-size:19px}
   .fish{font-size:28px}
-  .card{padding:18px 14px;border-radius:20px}
-  .card h1,.card h2{font-size:22px;margin-bottom:6px}
-  .card p{font-size:13px;margin-bottom:12px}
-  .mode-switch{gap:8px;margin:10px 0 12px}
-  .mode-btn{padding:10px 8px;font-size:13px;border-radius:12px}
-  .big-btn{font-size:17px;padding:12px 16px;border-radius:14px}
-  .stat-row{gap:8px;margin:10px 0 14px}
-  .stat-box{padding:8px 12px;min-width:95px}
-  .stat-box strong{font-size:19px}
-  #toggle{width:54px;height:36px;font-size:21px;bottom:max(8px,env(safe-area-inset-bottom))}
-  #drawer{padding:12px 10px max(54px,calc(env(safe-area-inset-bottom) + 48px));max-height:75dvh}
-  .controls{gap:6px}
-  button,.filelabel{padding:8px 11px;font-size:13px;border-radius:10px}
-  input,select{padding:8px 10px;font-size:13px;border-radius:9px}
-  #url{min-width:100%;flex-basis:100%}
-  #status{font-size:11px;margin-top:8px}
-  .mul-columns{grid-template-columns:repeat(2,1fr);gap:7px}
-  .mul-col{padding:6px 8px}
-  .mul-row{padding:4px 5px;font-size:13px}
-  .mul-preview{font-size:18px;min-height:40px;padding:8px 10px}
-}
-
-@media(max-width:360px){
-  .pill,button.hud-btn{font-size:11px;padding:5px 8px}
-  #question{font-size:24px;padding:8px 14px}
-  .bubble{min-width:56px;height:50px;font-size:17px}
   .mode-switch{grid-template-columns:1fr}
-  .mul-columns{grid-template-columns:1fr}
-}
-
-@media(max-height:460px){
-  #questionWrap{top:12%;gap:5px}
-  #question{font-size:24px;padding:8px 16px}
-  #feedback{top:38%;font-size:16px}
-  .card{padding:14px 16px;max-height:92dvh;overflow-y:auto}
-  .card h1,.card h2{font-size:20px;margin-bottom:4px}
-  .card p{font-size:12px;margin-bottom:8px}
-  .mode-switch{margin:8px 0}
-  .mode-btn{padding:8px;font-size:12px}
-  .big-btn{font-size:15px;padding:10px 14px}
-  .bubble{min-width:58px;height:52px;font-size:18px}
+  .mul-columns{grid-template-columns:repeat(2,1fr);gap:7px}
 }
 </style>
 </head>
@@ -141,9 +109,10 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     <div class="hud-group">
       <div class="pill" id="score">⭐ 0</div>
       <div class="pill" id="streak">🔥 Серия: 0</div>
+      <div class="pill hidden" id="speedPill">⚡ 0/мин</div>
     </div>
     <div class="hud-group">
-      <div class="pill timer-pill hidden" id="lockCountdown">⏱ Блокировка через: 30с</div>
+      <div class="pill timer-pill hidden" id="lockCountdown">⏱ 30с</div>
       <button type="button" class="hud-btn" id="openTableHud" title="Открыть таблицу умножения">📊 Таблица</button>
     </div>
   </div>
@@ -152,16 +121,44 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     <div id="lockBadge" class="hidden">🔒 Реши пример, чтобы продолжить видео</div>
     <div id="question">2 × 2 = ?</div>
     <div id="progressTrack"><div id="progressBar"></div></div>
+    <div id="typingBox" class="hidden">
+      <div id="typingDisplay">_</div>
+      <div class="numpad" id="numpad">
+        <button type="button" data-d="1">1</button>
+        <button type="button" data-d="2">2</button>
+        <button type="button" data-d="3">3</button>
+        <button type="button" data-d="4">4</button>
+        <button type="button" data-d="5">5</button>
+        <button type="button" data-d="6">6</button>
+        <button type="button" data-d="7">7</button>
+        <button type="button" data-d="8">8</button>
+        <button type="button" data-d="9">9</button>
+        <button type="button" data-d="0">0</button>
+        <button type="button" class="clr" id="padClear" style="grid-column:span 2">⌫ Стереть</button>
+        <button type="button" class="ok" id="padOk" style="grid-column:span 3">✓ Ответить</button>
+      </div>
+    </div>
   </div>
   <div id="feedback"></div>
 
   <div id="startCover" class="overlay">
     <div class="card">
-      <h1>🐠 Аквариум математики</h1>
-      <p>Выбери режим и нажми «Начать»</p>
+      <h1>🐠 Умные развлечения</h1>
+      <p>Выбери режим, действие и проверь скорость</p>
       <div class="mode-switch">
-        <button type="button" class="mode-btn active" data-mode="normal">🎯 Обычный<br><small style="font-weight:normal;opacity:.85">Примеры на время</small></button>
+        <button type="button" class="mode-btn active" data-mode="normal">🎯 Обычный<br><small style="font-weight:normal;opacity:.85">Пузыри на время</small></button>
+        <button type="button" class="mode-btn" data-mode="blitz">⚡ Блиц 60с<br><small style="font-weight:normal;opacity:.85">Максимум за минуту</small></button>
+        <button type="button" class="mode-btn" data-mode="typingSpeed">⌨️ Писание на скорость<br><small style="font-weight:normal;opacity:.85">Ввод ответа + темп</small></button>
         <button type="button" class="mode-btn" data-mode="videoLock">🎬 Видео с блокировкой<br><small style="font-weight:normal;opacity:.85">Пауза и проверка</small></button>
+      </div>
+      <div class="op-row">
+        <label style="font-size:13px;color:#bceaff">Действие:</label>
+        <select id="startOpMode">
+          <option value="mul">Умножение (×)</option>
+          <option value="div">Деление (÷)</option>
+          <option value="add">Сложение (+)</option>
+          <option value="sub">Вычитание (−)</option>
+        </select>
       </div>
       <div id="startIntervalRow" class="hidden" style="margin-bottom:12px">
         <label style="font-size:13px;color:#bceaff;margin-right:6px">Блокировать каждые:</label>
@@ -180,11 +177,12 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 
   <div id="gameOverCover" class="overlay hidden">
     <div class="card">
-      <h2 style="color:#ff8a8a">Вы пропустили пример!</h2>
-      <p>Время на ответ истекло. Попробуешь побить свой рекорд?</p>
+      <h2 id="gameOverTitle" style="color:#ff8a8a">Время вышло!</h2>
+      <p id="gameOverText">Попробуешь побить свой рекорд?</p>
       <div class="stat-row">
         <div class="stat-box"><span>Очки</span><strong id="finalScore">0</strong></div>
         <div class="stat-box"><span>Макс. серия</span><strong id="finalStreak">0</strong></div>
+        <div class="stat-box"><span>Скорость</span><strong id="finalSpeed">0/мин</strong></div>
       </div>
       <button id="restartBtn" class="big-btn">↻ Начать заново</button>
     </div>
@@ -205,6 +203,8 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     <div class="controls">
       <select id="gameMode" title="Режим игры">
         <option value="normal">Режим: Обычный</option>
+        <option value="blitz">Режим: Блиц 60с</option>
+        <option value="typingSpeed">Режим: Писание на скорость</option>
         <option value="videoLock">Режим: Видео с блокировкой</option>
       </select>
       <select id="lockInterval" title="Интервал блокировки">
@@ -235,7 +235,7 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
       <label class="filelabel">Выбрать видеофайл<input id="file" type="file" accept="video/*" hidden></label>
       <button class="secondary" id="reset">Сбросить очки</button>
     </div>
-    <div id="status">Готово. Вставьте ссылку YouTube (если открыто по https) или выберите видеофайл.</div>
+    <div id="status">Готово. Вставьте ссылку YouTube или выберите видеофайл.</div>
   </div>
   <button id="toggle" aria-label="Показать или скрыть кнопки">⌃</button>
 </div>
@@ -245,6 +245,8 @@ const $ = id => document.getElementById(id);
 const isLocalFileProtocol = location.protocol === 'file:' || location.protocol === 'content:';
 
 const QUESTION_DURATION = 9500;
+const BLITZ_DURATION_SEC = 60;
+
 let gameMode = 'normal';
 let lockIntervalSec = 30;
 let running = false;
@@ -253,14 +255,17 @@ let isTableOpen = false;
 let score = 0;
 let streak = 0;
 let maxStreak = 0;
+let solvedCount = 0;
+let sessionStartMs = 0;
 let current = null;
+let typedAnswer = '';
 
 let questionStartTime = 0;
 let questionPausedElapsed = 0;
 let questionTick = null;
 let nextQuestionTimeout = null;
 let lockTimerInterval = null;
-let lockRemainingSec = 30;
+let blitzRemainingSec = BLITZ_DURATION_SEC;
 let fishTimer = null;
 
 let usingLocal = false;
@@ -272,9 +277,18 @@ let ytFallbackTimer = null;
 
 function setStatus(s) { $('status').textContent = s; }
 
+function getSpeedPerMin() {
+  if (!sessionStartMs || solvedCount === 0) return 0;
+  const mins = Math.max((Date.now() - sessionStartMs) / 60000, 1 / 60);
+  return Math.round(solvedCount / mins);
+}
+
 function updateHUD() {
   $('score').textContent = '⭐ ' + score;
   $('streak').textContent = '🔥 Серия: ' + streak;
+  const showSpeed = gameMode === 'typingSpeed' || gameMode === 'blitz';
+  $('speedPill').classList.toggle('hidden', !showSpeed);
+  if (showSpeed) $('speedPill').textContent = '⚡ ' + getSpeedPerMin() + '/мин';
 }
 
 function clearBubbles() {
@@ -305,15 +319,12 @@ function buildMulTable() {
     html += '</div>';
   }
   container.innerHTML = html;
-
   container.addEventListener('click', e => {
     const row = e.target.closest('.mul-row');
     if (!row) return;
     container.querySelectorAll('.mul-row.active').forEach(el => el.classList.remove('active'));
     row.classList.add('active');
-    const a = Number(row.dataset.a);
-    const b = Number(row.dataset.b);
-    $('mulPreview').textContent = `${a} × ${b} = ${a * b}`;
+    $('mulPreview').textContent = `${row.dataset.a} × ${row.dataset.b} = ${Number(row.dataset.a) * Number(row.dataset.b)}`;
   });
 }
 
@@ -322,8 +333,7 @@ function openTable() {
   isTableOpen = true;
   if (running && gameMode === 'normal' && questionTick) {
     questionPausedElapsed = Date.now() - questionStartTime;
-    clearInterval(questionTick);
-    questionTick = null;
+    clearInterval(questionTick); questionTick = null;
   }
   $('tableCover').classList.remove('hidden');
 }
@@ -345,19 +355,21 @@ $('openTableDrawer').onclick = () => {
   openTable();
 };
 $('closeTableBtn').onclick = closeTable;
-$('tableCover').addEventListener('click', e => {
-  if (e.target === $('tableCover')) closeTable();
-});
+$('tableCover').addEventListener('click', e => { if (e.target === $('tableCover')) closeTable(); });
 
 function syncModeUI(mode) {
   gameMode = mode;
   $('gameMode').value = mode;
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === mode);
-  });
+  document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
   const isVideoLock = mode === 'videoLock';
   $('startIntervalRow').classList.toggle('hidden', !isVideoLock);
   $('lockInterval').classList.toggle('hidden', !isVideoLock);
+  updateHUD();
+}
+
+function syncOpUI(op) {
+  $('mode').value = op;
+  $('startOpMode').value = op;
 }
 
 function syncIntervalUI(val) {
@@ -366,38 +378,34 @@ function syncIntervalUI(val) {
   $('startLockInterval').value = String(lockIntervalSec);
 }
 
-document.querySelectorAll('.mode-btn').forEach(btn => {
-  btn.onclick = () => syncModeUI(btn.dataset.mode);
-});
-$('gameMode').onchange = e => {
-  syncModeUI(e.target.value);
-  if (running) {
-    stopGame();
-    startGame();
-  }
-};
+document.querySelectorAll('.mode-btn').forEach(btn => btn.onclick = () => syncModeUI(btn.dataset.mode));
+$('gameMode').onchange = e => { syncModeUI(e.target.value); if (running) { stopGame(); startGame(); } };
+$('startOpMode').onchange = e => syncOpUI(e.target.value);
+$('mode').onchange = e => { syncOpUI(e.target.value); if (running && (gameMode !== 'videoLock' || isLocked)) makeQuestion(); };
 $('startLockInterval').onchange = e => syncIntervalUI(e.target.value);
-$('lockInterval').onchange = e => {
-  syncIntervalUI(e.target.value);
-  if (running && gameMode === 'videoLock' && !isLocked) {
-    startLockCountdown();
-  }
-};
+$('lockInterval').onchange = e => { syncIntervalUI(e.target.value); if (running && gameMode === 'videoLock' && !isLocked) startLockCountdown(); };
+
+function updateTypedDisplay() {
+  $('typingDisplay').textContent = typedAnswer || '_';
+}
 
 function makeQuestion() {
   clearBubbles();
-  const mode = $('mode').value;
+  typedAnswer = '';
+  updateTypedDisplay();
+
+  const opMode = $('mode').value;
   let a, b, op, ans;
-  if (mode === 'mul') {
+  if (opMode === 'mul') {
     a = 2 + Math.floor(Math.random() * 9);
     b = 2 + Math.floor(Math.random() * 9);
     op = '×'; ans = a * b;
-  } else if (mode === 'div') {
+  } else if (opMode === 'div') {
     b = 2 + Math.floor(Math.random() * 9);
     ans = 2 + Math.floor(Math.random() * 9);
     a = b * ans;
     op = '÷';
-  } else if (mode === 'add') {
+  } else if (opMode === 'add') {
     a = 2 + Math.floor(Math.random() * 50);
     b = 2 + Math.floor(Math.random() * 50);
     op = '+'; ans = a + b;
@@ -406,25 +414,38 @@ function makeQuestion() {
     b = 2 + Math.floor(Math.random() * a);
     op = '−'; ans = a - b;
   }
-  current = { a, b, ans };
+  current = { a, b, ans, shownAt: Date.now() };
   $('questionWrap').classList.remove('hidden');
   $('question').textContent = `${a} ${op} ${b} = ?`;
   $('feedback').textContent = '';
 
-  const answers = new Set([ans]);
-  while (answers.size < 4) {
-    answers.add(Math.max(0, ans + Math.floor(Math.random() * 15) - 7));
+  const isTyping = gameMode === 'typingSpeed';
+  $('typingBox').classList.toggle('hidden', !isTyping);
+
+  if (!isTyping) {
+    const answers = new Set([ans]);
+    while (answers.size < 4) {
+      answers.add(Math.max(0, ans + Math.floor(Math.random() * 15) - 7));
+    }
+    const isMobile = window.innerWidth <= 600;
+    const slots = isMobile ? [8, 30, 52, 74] : [12, 34, 56, 78];
+    [...answers].sort(() => Math.random() - 0.5).forEach((n, idx) => spawnBubble(n, slots[idx]));
   }
-  const isMobile = window.innerWidth <= 600;
-  const slots = isMobile ? [8, 30, 52, 74] : [12, 34, 56, 78];
-  [...answers].sort(() => Math.random() - 0.5).forEach((n, idx) => spawnBubble(n, slots[idx]));
 
   if (gameMode === 'normal') {
     $('lockBadge').classList.add('hidden');
     $('progressTrack').classList.remove('hidden');
     startQuestionTimer(0);
+  } else if (gameMode === 'blitz') {
+    $('lockBadge').classList.add('hidden');
+    $('progressTrack').classList.add('hidden');
+  } else if (gameMode === 'typingSpeed') {
+    $('lockBadge').classList.remove('hidden');
+    $('lockBadge').textContent = '⌨️ Напиши ответ на клавиатуре или кнопками (Enter)';
+    $('progressTrack').classList.add('hidden');
   } else {
     $('lockBadge').classList.remove('hidden');
+    $('lockBadge').textContent = '🔒 Реши пример, чтобы продолжить видео';
     $('progressTrack').classList.add('hidden');
   }
 }
@@ -433,47 +454,40 @@ function startQuestionTimer(elapsedOffset = 0) {
   clearInterval(questionTick);
   questionPausedElapsed = elapsedOffset;
   questionStartTime = Date.now() - elapsedOffset;
-  const startPct = Math.max(0, 100 - (elapsedOffset / QUESTION_DURATION) * 100);
-  $('progressBar').style.width = startPct + '%';
+  $('progressBar').style.width = Math.max(0, 100 - (elapsedOffset / QUESTION_DURATION) * 100) + '%';
   questionTick = setInterval(() => {
     if (!running || gameMode !== 'normal' || isTableOpen) {
-      clearInterval(questionTick);
-      questionTick = null;
-      return;
+      clearInterval(questionTick); questionTick = null; return;
     }
     const elapsed = Date.now() - questionStartTime;
-    const pct = Math.max(0, 100 - (elapsed / QUESTION_DURATION) * 100);
-    $('progressBar').style.width = pct + '%';
+    $('progressBar').style.width = Math.max(0, 100 - (elapsed / QUESTION_DURATION) * 100) + '%';
     if (elapsed >= QUESTION_DURATION) {
-      clearInterval(questionTick);
-      questionTick = null;
-      triggerGameOver();
+      clearInterval(questionTick); questionTick = null;
+      finishSession('Вы пропустили пример!', 'Время на ответ истекло. Попробуешь побить свой рекорд?');
     }
   }, 50);
 }
 
-function triggerGameOver() {
+function finishSession(title, text) {
   running = false;
   clearTimers();
   clearBubbles();
   $('questionWrap').classList.add('hidden');
   $('feedback').textContent = '';
+  $('gameOverTitle').textContent = title;
+  $('gameOverText').textContent = text;
   $('finalScore').textContent = score;
   $('finalStreak').textContent = maxStreak;
+  $('finalSpeed').textContent = getSpeedPerMin() + '/мин';
   $('gameOverCover').classList.remove('hidden');
 }
 
 function spawnBubble(n, baseLeft) {
   const el = document.createElement('button');
-  el.type = 'button';
-  el.className = 'bubble';
-  el.textContent = n;
-  const isMobile = window.innerWidth <= 600;
-  const drift = isMobile ? (Math.random() * 8 - 4) : (Math.random() * 16 - 8);
-  el.style.left = baseLeft + 'vw';
-  el.style.bottom = '-75px';
-  el.style.setProperty('--x0', '0px');
-  el.style.setProperty('--x1', drift + 'vw');
+  el.type = 'button'; el.className = 'bubble'; el.textContent = n;
+  const drift = window.innerWidth <= 600 ? (Math.random() * 8 - 4) : (Math.random() * 16 - 8);
+  el.style.left = baseLeft + 'vw'; el.style.bottom = '-75px';
+  el.style.setProperty('--x0', '0px'); el.style.setProperty('--x1', drift + 'vw');
   el.style.setProperty('--dur', (14 + Math.random() * 5) + 's');
   el.addEventListener('click', () => handleAnswer(n));
   $('fishLayer').appendChild(el);
@@ -483,8 +497,11 @@ function spawnBubble(n, baseLeft) {
 function handleAnswer(n) {
   if (!running || !current || isTableOpen) return;
   if (n === current.ans) {
-    score += 10;
+    const secSpent = ((Date.now() - current.shownAt) / 1000).toFixed(1);
+    const speedBonus = (gameMode === 'typingSpeed' && Number(secSpent) <= 3.5) ? 5 : 0;
+    score += 10 + speedBonus;
     streak++;
+    solvedCount++;
     if (streak > maxStreak) maxStreak = streak;
     updateHUD();
 
@@ -495,38 +512,65 @@ function handleAnswer(n) {
     } else {
       clearInterval(questionTick); questionTick = null;
       clearTimeout(nextQuestionTimeout);
-      $('feedback').textContent = 'Верно! +10 ⭐';
-      nextQuestionTimeout = setTimeout(() => {
-        if (running) makeQuestion();
-      }, 400);
+      $('feedback').textContent = speedBonus
+        ? `Молния! +${10 + speedBonus} ⭐ (${secSpent}с)`
+        : `Верно! +10 ⭐ (${secSpent}с)`;
+      nextQuestionTimeout = setTimeout(() => { if (running) makeQuestion(); }, 320);
     }
   } else {
     streak = 0;
     updateHUD();
-    if (gameMode === 'videoLock') {
-      $('feedback').textContent = 'Неверно! Попробуй ещё!';
-      if ($('fishLayer').querySelectorAll('.bubble').length < 2) {
-        makeQuestion();
-      }
-    } else {
-      $('feedback').textContent = 'Неверно!';
-    }
+    typedAnswer = '';
+    updateTypedDisplay();
+    $('feedback').textContent = gameMode === 'videoLock' ? 'Неверно! Попробуй ещё!' : 'Неверно!';
+    if (gameMode === 'videoLock' && $('fishLayer').querySelectorAll('.bubble').length < 2) makeQuestion();
   }
+}
+
+document.querySelectorAll('#numpad button[data-d]').forEach(btn => {
+  btn.onclick = () => {
+    if (typedAnswer.length < 5) { typedAnswer += btn.dataset.d; updateTypedDisplay(); }
+  };
+});
+$('padClear').onclick = () => { typedAnswer = typedAnswer.slice(0, -1); updateTypedDisplay(); };
+$('padOk').onclick = () => { if (typedAnswer !== '') handleAnswer(Number(typedAnswer)); };
+
+window.addEventListener('keydown', e => {
+  if (!running || isTableOpen || gameMode !== 'typingSpeed') return;
+  if (/^[0-9]$/.test(e.key) && typedAnswer.length < 5) {
+    typedAnswer += e.key; updateTypedDisplay();
+  } else if (e.key === 'Backspace') {
+    typedAnswer = typedAnswer.slice(0, -1); updateTypedDisplay();
+  } else if (e.key === 'Enter' && typedAnswer !== '') {
+    handleAnswer(Number(typedAnswer));
+  }
+});
+
+function startBlitzTimer() {
+  clearInterval(lockTimerInterval);
+  blitzRemainingSec = BLITZ_DURATION_SEC;
+  $('lockCountdown').classList.remove('hidden');
+  $('lockCountdown').textContent = '⚡ Блиц: ' + formatTime(blitzRemainingSec);
+  lockTimerInterval = setInterval(() => {
+    if (!running || gameMode !== 'blitz' || isTableOpen) return;
+    blitzRemainingSec--;
+    $('lockCountdown').textContent = '⚡ Блиц: ' + formatTime(blitzRemainingSec);
+    if (blitzRemainingSec <= 0) {
+      finishSession('Блиц завершён!', `Решено примеров: ${solvedCount}. Отличный темп!`);
+    }
+  }, 1000);
 }
 
 function startLockCountdown() {
   clearInterval(lockTimerInterval);
-  lockRemainingSec = lockIntervalSec;
+  let lockRemainingSec = lockIntervalSec;
   $('lockCountdown').classList.remove('hidden');
   $('lockCountdown').textContent = '⏱ Блокировка через: ' + formatTime(lockRemainingSec);
   lockTimerInterval = setInterval(() => {
     if (!running || gameMode !== 'videoLock' || isLocked || isTableOpen) return;
     lockRemainingSec--;
-    if (lockRemainingSec <= 0) {
-      lockVideoAndAsk();
-    } else {
-      $('lockCountdown').textContent = '⏱ Блокировка через: ' + formatTime(lockRemainingSec);
-    }
+    if (lockRemainingSec <= 0) lockVideoAndAsk();
+    else $('lockCountdown').textContent = '⏱ Блокировка через: ' + formatTime(lockRemainingSec);
   }, 1000);
 }
 
@@ -544,9 +588,7 @@ function unlockVideoAndResume() {
   isLocked = false;
   $('shade').classList.remove('locked');
   $('questionWrap').classList.add('hidden');
-  setTimeout(() => {
-    $('feedback').textContent = '';
-  }, 1100);
+  setTimeout(() => { $('feedback').textContent = ''; }, 1100);
   videoPlay();
   startLockCountdown();
 }
@@ -567,17 +609,26 @@ function startGame() {
   if (running) return;
   running = true;
   isLocked = false;
+  solvedCount = 0;
+  sessionStartMs = Date.now();
   $('startCover').classList.add('hidden');
   $('gameOverCover').classList.add('hidden');
   $('shade').classList.remove('locked');
   $('feedback').textContent = '';
   clearTimers();
   clearBubbles();
+  updateHUD();
 
   spawnFish();
   fishTimer = setInterval(() => { if (running) spawnFish(); }, 5000);
 
   if (gameMode === 'normal') {
+    $('lockCountdown').classList.add('hidden');
+    makeQuestion();
+  } else if (gameMode === 'blitz') {
+    startBlitzTimer();
+    makeQuestion();
+  } else if (gameMode === 'typingSpeed') {
     $('lockCountdown').classList.add('hidden');
     makeQuestion();
   } else {
@@ -601,36 +652,21 @@ function stopGame() {
 }
 
 function restartGame() {
-  score = 0;
-  streak = 0;
-  maxStreak = 0;
+  score = 0; streak = 0; maxStreak = 0; solvedCount = 0;
   updateHUD();
   $('gameOverCover').classList.add('hidden');
   startGame();
 }
 
 $('start').onclick = startGame;
-$('bigStart').onclick = () => {
-  startGame();
-  $('drawer').classList.remove('open');
-  $('toggle').textContent = '⌃';
-};
+$('bigStart').onclick = () => { startGame(); $('drawer').classList.remove('open'); $('toggle').textContent = '⌃'; };
 $('restartBtn').onclick = restartGame;
 $('stop').onclick = stopGame;
-$('reset').onclick = () => {
-  score = 0; streak = 0; maxStreak = 0;
-  updateHUD();
-};
-$('toggle').onclick = () => {
-  const open = $('drawer').classList.toggle('open');
-  $('toggle').textContent = open ? '⌄' : '⌃';
-};
+$('reset').onclick = () => { score = 0; streak = 0; maxStreak = 0; solvedCount = 0; updateHUD(); };
+$('toggle').onclick = () => { const open = $('drawer').classList.toggle('open'); $('toggle').textContent = open ? '⌄' : '⌃'; };
 $('full').onclick = () => {
-  if (!document.fullscreenElement) {
-    $('stage').requestFullscreen?.().catch(() => {});
-  } else {
-    document.exitFullscreen?.();
-  }
+  if (!document.fullscreenElement) $('stage').requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.();
 };
 
 function applyVolume(value) {
@@ -643,14 +679,10 @@ function applyVolume(value) {
 function flushYouTubeCommands() {
   const frame = $('video').querySelector('iframe');
   if (!frame || !frame.contentWindow) return;
-  try {
-    frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytframe' }), '*');
-  } catch (_) {}
+  try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytframe' }), '*'); } catch (_) {}
   while (pendingYtCommands.length) {
     const { func, args } = pendingYtCommands.shift();
-    try {
-      frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
-    } catch (_) {}
+    try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {}
   }
 }
 
@@ -665,11 +697,7 @@ window.addEventListener('message', event => {
   if (typeof event.data !== 'string') return;
   try {
     const data = JSON.parse(event.data);
-    if (data.event === 'onReady' || data.infoDelivery) {
-      ytReady = true;
-      clearTimeout(ytFallbackTimer);
-      flushYouTubeCommands();
-    }
+    if (data.event === 'onReady' || data.infoDelivery) { ytReady = true; clearTimeout(ytFallbackTimer); flushYouTubeCommands(); }
   } catch (_) {}
 });
 
@@ -677,41 +705,23 @@ function hideLocalCaptions() {
   const v = $('localVideo');
   for (let i = 0; i < v.textTracks.length; i++) v.textTracks[i].mode = 'disabled';
 }
-function disableYouTubeCaptions() {
-  sendYouTubeCommand('setOption', ['captions', 'track', {}]);
-}
-function videoPause() {
-  if (usingLocal) $('localVideo').pause();
-  else sendYouTubeCommand('pauseVideo');
-}
+function disableYouTubeCaptions() { sendYouTubeCommand('setOption', ['captions', 'track', {}]); }
+function videoPause() { if (usingLocal) $('localVideo').pause(); else sendYouTubeCommand('pauseVideo'); }
 function videoPlay() {
   if (usingLocal) {
     hideLocalCaptions();
-    $('localVideo').play().then(() => {
-      $('mobilePlayPrompt').classList.add('hidden');
-    }).catch(() => {
+    $('localVideo').play().then(() => $('mobilePlayPrompt').classList.add('hidden')).catch(() => {
       $('mobilePlayPrompt').classList.remove('hidden');
       setStatus('Нажмите кнопку «Запустить видео» на экране.');
     });
-  } else {
-    sendYouTubeCommand('playVideo');
-    disableYouTubeCaptions();
-  }
+  } else { sendYouTubeCommand('playVideo'); disableYouTubeCaptions(); }
 }
 
-$('mobilePlayPrompt').onclick = () => {
-  $('mobilePlayPrompt').classList.add('hidden');
-  videoPlay();
-};
-
+$('mobilePlayPrompt').onclick = () => { $('mobilePlayPrompt').classList.add('hidden'); videoPlay(); };
 $('videoPause').onclick = videoPause;
 $('videoPlay').onclick = () => {
-  if (isLocked) {
-    setStatus('Сначала реши пример, чтобы разблокировать видео!');
-    return;
-  }
-  $('mobilePlayPrompt').classList.add('hidden');
-  videoPlay();
+  if (isLocked) { setStatus('Сначала реши пример, чтобы разблокировать видео!'); return; }
+  $('mobilePlayPrompt').classList.add('hidden'); videoPlay();
 };
 $('volume').oninput = e => applyVolume(e.target.value);
 $('localVideo').volume = videoVolume / 100;
@@ -723,100 +733,56 @@ function extractId(s) {
     if (u.searchParams.get('v')) return u.searchParams.get('v');
     const m = u.pathname.match(/\/(shorts|embed|live|v)\/([^/?]+)/);
     return m ? m[2] : null;
-  } catch (e) {
-    return null;
-  }
+  } catch (e) { return null; }
 }
 
 function mountYouTubeIframe(id, useNoCookie = false, allowRetry = true) {
-  clearTimeout(ytFallbackTimer);
-  ytReady = false;
-
+  clearTimeout(ytFallbackTimer); ytReady = false;
   const host = useNoCookie ? 'www.youtube-nocookie.com' : 'www.youtube.com';
-  const originParam = (!isLocalFileProtocol && location.origin && location.origin !== 'null')
-    ? '&origin=' + encodeURIComponent(location.origin)
-    : '';
+  const originParam = (!isLocalFileProtocol && location.origin && location.origin !== 'null') ? '&origin=' + encodeURIComponent(location.origin) : '';
   const src = `https://${host}/embed/${encodeURIComponent(id)}?autoplay=0&controls=1&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}`;
-
   const iframe = document.createElement('iframe');
-  iframe.id = 'ytframe';
-  iframe.src = src;
+  iframe.id = 'ytframe'; iframe.src = src;
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-
+  iframe.allowFullscreen = true; iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   const switchDomain = reason => {
-    if (!allowRetry) {
-      setStatus('YouTube не загрузился ни с одного домена. Проверьте сеть/VPN или выберите видеофайл.');
-      return;
-    }
+    if (!allowRetry) { setStatus('YouTube не загрузился. Проверьте сеть или выберите видеофайл.'); return; }
     setStatus(`${reason} Пробуем запасной домен YouTube...`);
     mountYouTubeIframe(id, !useNoCookie, false);
   };
-
-  ytFallbackTimer = setTimeout(() => {
-    if (!ytReady) switchDomain('Нет ответа от ' + host + '.');
-  }, 5000);
-
-  iframe.addEventListener('load', () => {
-    clearTimeout(ytFallbackTimer);
-    ytReady = true;
-    flushYouTubeCommands();
-    disableYouTubeCaptions();
-  });
-
-  iframe.addEventListener('error', () => {
-    clearTimeout(ytFallbackTimer);
-    switchDomain('Ошибка загрузки ' + host + '.');
-  });
-
-  $('video').innerHTML = '';
-  $('video').appendChild(iframe);
-
-  if (isLocalFileProtocol) {
-    setStatus('Внимание: файл открыт как локальный (' + location.protocol + '). YouTube часто блокирует плеер без https:// — используйте «Выбрать видеофайл».');
-  } else {
-    setStatus('YouTube загружен (' + id + ') через ' + host + '. Закройте панель и нажмите на видео.');
-  }
+  ytFallbackTimer = setTimeout(() => { if (!ytReady) switchDomain('Нет ответа от ' + host + '.'); }, 5000);
+  iframe.addEventListener('load', () => { clearTimeout(ytFallbackTimer); ytReady = true; flushYouTubeCommands(); disableYouTubeCaptions(); });
+  iframe.addEventListener('error', () => { clearTimeout(ytFallbackTimer); switchDomain('Ошибка загрузки ' + host + '.'); });
+  $('video').innerHTML = ''; $('video').appendChild(iframe);
+  setStatus(isLocalFileProtocol ? 'Локальный файл: YouTube может требовать https://.' : 'YouTube загружен (' + id + ').');
   sendYouTubeCommand('setVolume', [videoVolume]);
 }
 
 $('load').onclick = () => {
   const id = extractId($('url').value.trim());
   if (!id) { setStatus('Вставь правильную ссылку YouTube.'); return; }
-  usingLocal = false;
-  pendingYtCommands = [];
-  $('localVideo').pause();
-  $('localVideo').style.display = 'none';
-  $('video').style.display = 'block';
+  usingLocal = false; pendingYtCommands = [];
+  $('localVideo').pause(); $('localVideo').style.display = 'none'; $('video').style.display = 'block';
   $('mobilePlayPrompt').classList.add('hidden');
   mountYouTubeIframe(id, false, true);
 };
 
 $('file').onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
+  const f = e.target.files[0]; if (!f) return;
   clearTimeout(ytFallbackTimer);
   if (objectUrl) URL.revokeObjectURL(objectUrl);
-  objectUrl = URL.createObjectURL(f);
-  usingLocal = true;
-  $('video').style.display = 'none';
-  $('video').innerHTML = '';
-  $('localVideo').src = objectUrl;
-  $('localVideo').volume = videoVolume / 100;
+  objectUrl = URL.createObjectURL(f); usingLocal = true;
+  $('video').style.display = 'none'; $('video').innerHTML = '';
+  $('localVideo').src = objectUrl; $('localVideo').volume = videoVolume / 100;
   $('localVideo').onloadedmetadata = hideLocalCaptions;
-  $('localVideo').style.display = 'block';
-  $('localVideo').load();
+  $('localVideo').style.display = 'block'; $('localVideo').load();
   $('mobilePlayPrompt').classList.remove('hidden');
-  setStatus('Видеофайл загружен: ' + f.name + '. Нажмите «Запустить видео» на экране.');
-};
-
-$('mode').onchange = () => {
-  if (running && (gameMode === 'normal' || isLocked)) makeQuestion();
+  setStatus('Видеофайл загружен: ' + f.name + '.');
 };
 
 buildMulTable();
 syncModeUI('normal');
+syncOpUI('mul');
 syncIntervalUI(30);
 </script>
 </body>
