@@ -114,12 +114,8 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
 
 .settings-grid{display:flex;flex-direction:column;gap:10px;text-align:left;margin:12px 0 16px}
 .setting-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:16px;background:rgba(1,24,38,0.8);border:1px solid #8ceaff33}
-.setting-item.col{flex-direction:column;align-items:stretch;gap:8px}
 .setting-item strong{display:block;font-size:14.5px}
 .setting-item small{display:block;color:var(--muted);font-size:12.5px}
-.bg-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-.bg-chip{padding:9px 10px;border-radius:12px;border:1px solid #8ceaff44;background:rgba(10,53,77,0.85);color:#dff8ff;font-size:12.5px;font-weight:800;cursor:pointer}
-.bg-chip.active{background:linear-gradient(135deg,#08a5c9,#21e6c1);color:#03222e;border-color:#d8fbff}
 .switch{position:relative;width:52px;height:30px;flex:0 0 auto}
 .switch input{opacity:0;width:0;height:0}
 .slider{position:absolute;inset:0;background:#31596c;border-radius:999px;cursor:pointer;transition:.2s}
@@ -137,6 +133,31 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
 .mul-row:hover{background:#0e5778}
 .mul-row.active{background:#21e6c1;color:#021826}
 .mul-preview{margin-top:12px;padding:10px 14px;border-radius:14px;background:#002a40;border:1px solid #8ceaff66;font-size:22px;font-weight:900;color:#ffe699;min-height:46px;display:flex;align-items:center;justify-content:center}
+
+@media(max-width:600px){
+  .mode-switch,.row-actions{grid-template-columns:1fr}
+  .mul-columns{grid-template-columns:repeat(2,1fr)}
+  #hud{top:max(6px,env(safe-area-inset-top));left:8px;right:8px;gap:5px}
+  .pill,button.hud-btn{padding:5px 9px;font-size:11.5px}
+  .lang-btn{padding:4px 7px;font-size:11px}
+  #questionWrap{top:11%;gap:6px;width:96vw}
+  #question{padding:8px 16px;border-radius:18px;font-size:clamp(22px,7vw,32px)}
+  #wordHint{font-size:12px;padding:3px 10px}
+  #lockBadge{font-size:11.5px;padding:4px 10px}
+  #typingBox{padding:9px 10px;border-radius:16px;gap:7px;width:100%}
+  #typingDisplay{min-height:46px;padding:6px 10px;gap:5px}
+  #typingDisplay .typed-char{min-width:30px;height:36px;font-size:20px}
+  .numpad{gap:5px;width:100%;max-width:360px}
+  .numpad button{padding:11px 6px;font-size:16px;min-height:44px}
+  .alpha-pad{gap:4px;max-width:100%}
+  .alpha-pad button{min-width:29px;height:36px;padding:0 4px;font-size:12.5px}
+  .bubble{min-width:64px;height:58px;font-size:18px}
+  #snowDock{bottom:max(58px,calc(env(safe-area-inset-bottom) + 50px));padding:5px 6px;gap:4px}
+  .snow-tool{padding:7px 9px;font-size:11.5px;min-height:36px}
+  #feedback{top:auto;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));font-size:15px;padding:8px 14px}
+  #toggle{width:62px;height:38px;font-size:22px}
+  #drawer{padding:14px 12px max(64px,calc(env(safe-area-inset-bottom) + 56px))}
+}
 </style>
 </head>
 <body>
@@ -226,7 +247,7 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
       </div>
       <button id="bigStart" class="big-btn">▶ Начать игру</button>
       <div class="row-actions">
-        <button type="button" id="openSettingsStart" class="secondary">⚙️ Настройки и фоны</button>
+        <button type="button" id="openSettingsStart" class="secondary">⚙️ Настройки и снег</button>
         <button type="button" id="openTableStart" class="secondary">📊 Таблица умножения</button>
       </div>
     </div>
@@ -239,22 +260,16 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
         <button type="button" class="close-btn" id="closeSettingsBtn">✕</button>
       </div>
       <div class="settings-grid">
-        <div class="setting-item col">
+        <div class="setting-item">
           <div>
-            <strong id="lblBgTheme">🖼️ Фоны сцены</strong>
-            <small id="descBgTheme">Выбор зимнего фона (автоматически включает снег)</small>
+            <strong id="lblBgTheme">🖼️ Фон сцены</strong>
+            <small id="descBgTheme">Выключи видео или выбери зимний фон</small>
           </div>
-          <div class="bg-picker" id="bgPicker">
-            <button type="button" class="bg-chip active" data-bg="none">Видео / стандарт</button>
-            <button type="button" class="bg-chip" data-bg="aurora">🌌 Северное сияние</button>
-            <button type="button" class="bg-chip" data-bg="sunset">🌅 Зимний закат</button>
-            <button type="button" class="bg-chip" data-bg="village">🏮 Фонари и лес</button>
-          </div>
-          <select id="bgTheme" class="hidden">
-            <option value="none">none</option>
-            <option value="aurora">aurora</option>
-            <option value="sunset">sunset</option>
-            <option value="village">village</option>
+          <select id="bgTheme">
+            <option value="none">Видео / стандарт</option>
+            <option value="aurora">Северное сияние</option>
+            <option value="sunset">Зимний закат</option>
+            <option value="village">Фонари и лес</option>
           </select>
         </div>
         <div class="setting-item">
@@ -347,10 +362,138 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
 
 <script>
 const $ = id => document.getElementById(id);
+const isLocalFileProtocol = location.protocol === 'file:' || location.protocol === 'content:';
+
+const WORD_BANK = {
+  en: [
+    { w: 'ocean', tr: 'океан' }, { w: 'wave', tr: 'волна' }, { w: 'coral', tr: 'коралл' },
+    { w: 'dolphin', tr: 'дельфин' }, { w: 'anchor', tr: 'якорь' }, { w: 'island', tr: 'остров' },
+    { w: 'compass', tr: 'компас' }, { w: 'breeze', tr: 'бриз' }, { w: 'glacier', tr: 'ледник' },
+    { w: 'snowflake', tr: 'снежинка' }, { w: 'snowman', tr: 'снеговик' }, { w: 'snowball', tr: 'снежок' },
+    { w: 'harbor', tr: 'гавань' }, { w: 'horizon', tr: 'горизонт' }, { w: 'lantern', tr: 'фонарь' },
+    { w: 'planet', tr: 'планета' }, { w: 'voyage', tr: 'путешествие' }, { w: 'whisper', tr: 'шёпот' }
+  ],
+  ru: [
+    { w: 'рыба', tr: 'fish' }, { w: 'море', tr: 'sea' }, { w: 'волна', tr: 'wave' },
+    { w: 'коралл', tr: 'coral' }, { w: 'океан', tr: 'ocean' }, { w: 'дельфин', tr: 'dolphin' },
+    { w: 'снежинка', tr: 'snowflake' }, { w: 'снеговик', tr: 'snowman' }, { w: 'сугроб', tr: 'snowdrift' },
+    { w: 'маяк', tr: 'lighthouse' }, { w: 'компас', tr: 'compass' }, { w: 'остров', tr: 'island' },
+    { w: 'ветер', tr: 'wind' }, { w: 'облако', tr: 'cloud' }, { w: 'вершина', tr: 'peak' }
+  ]
+};
+
+const I18N = {
+  ru: {
+    title: 'Умные развлечения',
+    startTitle: '🐠 Умные развлечения',
+    startSubtitle: 'Быстрый набор чисел, слов, пузыри и зимний режим',
+    modeTyping: '⌨️ Писание на скорость', modeTypingSub: 'Числа + темп',
+    modeWords: '✍️ Писание слов', modeWordsSub: 'Набор слов на скорость',
+    modeBlitz: '⚡ Блиц 60с', modeBlitzSub: 'Максимум за минуту',
+    modeNormal: '🎯 Обычный', modeNormalSub: 'Пузыри на время',
+    modeVideo: '🎬 Видео с блокировкой', modeVideoSub: 'Пауза и проверка',
+    opLabel: 'Действие:', wordSpeedLabel: 'Скорость полосы:',
+    wordSpeeds: { 15000: '🐢 Медленно (15с)', 10000: '🙂 Средне (10с)', 7000: '⚡ Быстро (7с)', 4500: '🔥 Хардкор (4.5с)' },
+    ops: { div: 'Деление (÷)', mul: 'Умножение (×)', add: 'Сложение (+)', sub: 'Вычитание (−)' },
+    lockPrefix: 'Блокировать каждые:',
+    lockOpts: { 15: '15 сек', 30: '30 сек', 60: '1 мин', 120: '2 мин', 300: '5 мин' },
+    bigStart: '▶ Начать игру', openSettings: '⚙️ Настройки и снег', openTable: '📊 Таблица умножения',
+    tableHud: '📊 Таблица', settingsHud: '⚙️ Настройки', tableTitle: '📊 Таблица умножения', tableHint: 'Нажми на любой пример',
+    settingsTitle: '⚙️ Настройки', doneBtn: '✓ Готово',
+    lblBgTheme: '🖼️ Фон сцены', descBgTheme: 'Выключи видео или выбери зимний фон',
+    bgOpts: { none: 'Видео / стандарт', aurora: 'Северное сияние', sunset: 'Зимний закат', village: 'Фонари и лес' },
+    lblSnowToggle: '❄️ Включить снег', descSnowToggle: 'Снегопад, сугробы, скатывание снеговиков и снежки',
+    lblSnowInteractive: '🧤 Интерактив на экране', descSnowInteractive: 'Кидать снежки, катать комы и убирать снег',
+    lblWordHints: '💡 Подсказка перевода', descWordHints: 'Показывать перевод слова во время набора',
+    lblSnowDensity: '🌨️ Плотность снега', descSnowDensity: 'Лёгкий, обычный или метель',
+    densityOpts: { light: 'Лёгкий', normal: 'Обычный', storm: 'Метель' },
+    toolThrow: '❄️ Снежки', toolSnowman: '⛄ Скатать ком', toolShovel: '🧹 Убрать снег', btnClearDrifts: '🗑️ Очистить сугробы',
+    streak: 'Серия', perMin: '/мин',
+    badgeTyping: '⌨️ Напиши ответ на клавиатуре или кнопками (Enter)',
+    badgeWords: '✍️ Успей написать слово до конца полосы (Enter)',
+    badgeVideo: '🔒 Реши пример, чтобы продолжить видео',
+    blitz: '⚡ Блиц', lockIn: '⏱ Блокировка через', locked: '🔒 Видео на паузе',
+    correct: 'Верно', lightning: 'Молния', wrong: 'Неверно!', tryAgain: 'Неверно! Попробуй ещё!',
+    timeOverTitle: 'Время вышло!', timeOverText: 'Попробуешь побить свой рекорд?',
+    wordMissedText: 'Полоса времени закончилась. Попробуй снова!',
+    blitzDoneTitle: '⚡ Блиц завершён!', blitzDoneText: n => `Решено примеров: ${n}. Отличный темп!`,
+    lblScore: 'Очки', lblStreak: 'Макс. серия', lblSpeed: 'Скорость', restart: '↻ Начать заново',
+    clear: '⌫ Стереть', ok: '✓ Ответить', check: '✓ Проверить',
+    startBtn: '▶ Начать', stopBtn: '■ Стоп', videoPlay: '▶ Включить видео', videoPause: 'Ⅱ Пауза видео',
+    full: '⛶ Полный экран', urlPh: 'Вставь ссылку YouTube (http/https)', loadBtn: 'Загрузить видео',
+    fileBtn: 'Выбрать видеофайл', resetBtn: 'Сбросить очки', mobilePlay: '▶ Нажмите, чтобы запустить видео',
+    statusReady: 'Готово. Выберите режим, язык, снег или видео.', typePlaceholder: 'Начни вводить…',
+    alphabet: 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя',
+    hintPrefix: 'Перевод',
+    snowmanReady: '⛄ Снеговик готов!',
+    rollHint: 'Зажми и тащи ком по снегу — поставь 3 друг на друга'
+  },
+  en: {
+    title: 'Smart Fun',
+    startTitle: '🐠 Smart Fun',
+    startSubtitle: 'Fast numbers, word typing, bubbles & snow mode',
+    modeTyping: '⌨️ Speed Typing', modeTypingSub: 'Numbers + pace',
+    modeWords: '✍️ Word Typing', modeWordsSub: 'Type words fast',
+    modeBlitz: '⚡ Blitz 60s', modeBlitzSub: 'Max in 1 minute',
+    modeNormal: '🎯 Normal', modeNormalSub: 'Bubbles timer',
+    modeVideo: '🎬 Video Lock', modeVideoSub: 'Pause & check',
+    opLabel: 'Operation:', wordSpeedLabel: 'Bar speed:',
+    wordSpeeds: { 15000: '🐢 Slow (15s)', 10000: '🙂 Normal (10s)', 7000: '⚡ Fast (7s)', 4500: '🔥 Hardcore (4.5s)' },
+    ops: { div: 'Division (÷)', mul: 'Multiplication (×)', add: 'Addition (+)', sub: 'Subtraction (−)' },
+    lockPrefix: 'Lock every:',
+    lockOpts: { 15: '15s', 30: '30s', 60: '1m', 120: '2m', 300: '5m' },
+    bigStart: '▶ Start Game', openSettings: '⚙️ Settings & Snow', openTable: '📊 Multiplication Table',
+    tableHud: '📊 Table', settingsHud: '⚙️ Settings', tableTitle: '📊 Multiplication Table', tableHint: 'Tap any row',
+    settingsTitle: '⚙️ Settings', doneBtn: '✓ Done',
+    lblBgTheme: '🖼️ Scene Background', descBgTheme: 'Hide video or pick a winter backdrop',
+    bgOpts: { none: 'Video / default', aurora: 'Aurora', sunset: 'Winter Sunset', village: 'Lanterns & Forest' },
+    lblSnowToggle: '❄️ Enable Snow', descSnowToggle: 'Snowfall, drifts, rolled snowmen & snowballs',
+    lblSnowInteractive: '🧤 Screen Snow Tools', descSnowInteractive: 'Throw snowballs, roll snowballs & shovel drifts',
+    lblWordHints: '💡 Translation Hint', descWordHints: 'Show word translation while typing',
+    lblSnowDensity: '🌨️ Snow Density', descSnowDensity: 'Light, normal or blizzard',
+    densityOpts: { light: 'Light', normal: 'Normal', storm: 'Blizzard' },
+    toolThrow: '❄️ Snowballs', toolSnowman: '⛄ Roll Ball', toolShovel: '🧹 Shovel', btnClearDrifts: '🗑️ Clear Drifts',
+    streak: 'Streak', perMin: '/min',
+    badgeTyping: '⌨️ Type the answer or use keypad (Enter)',
+    badgeWords: '✍️ Type the word before the bar runs out (Enter)',
+    badgeVideo: '🔒 Solve to resume video',
+    blitz: '⚡ Blitz', lockIn: '⏱ Lock in', locked: '🔒 Video paused',
+    correct: 'Correct', lightning: 'Lightning', wrong: 'Wrong!', tryAgain: 'Wrong! Try again!',
+    timeOverTitle: 'Time is up!', timeOverText: 'Ready to beat your record?',
+    wordMissedText: 'The timer bar ran out. Try again!',
+    blitzDoneTitle: '⚡ Blitz Complete!', blitzDoneText: n => `Solved: ${n}. Great pace!`,
+    lblScore: 'Score', lblStreak: 'Best streak', lblSpeed: 'Speed', restart: '↻ Play Again',
+    clear: '⌫ Clear', ok: '✓ Submit', check: '✓ Check',
+    startBtn: '▶ Start', stopBtn: '■ Stop', videoPlay: '▶ Play Video', videoPause: 'Ⅱ Pause Video',
+    full: '⛶ Fullscreen', urlPh: 'Paste YouTube URL (http/https)', loadBtn: 'Load Video',
+    fileBtn: 'Choose Video File', resetBtn: 'Reset Score', mobilePlay: '▶ Tap to play video',
+    statusReady: 'Ready. Pick a mode, language, snow, or video.', typePlaceholder: 'Start typing…',
+    alphabet: 'abcdefghijklmnopqrstuvwxyz',
+    hintPrefix: 'Meaning',
+    snowmanReady: '⛄ Snowman built!',
+    rollHint: 'Hold & drag across snow — stack 3 balls to build'
+  }
+};
+
+const QUESTION_DURATION = 9500, BLITZ_DURATION_SEC = 60;
+let lang = 'ru', gameMode = 'wordsSpeed', wordDurationMs = 10000, lockIntervalSec = 30;
+let running = false, isLocked = false, isTableOpen = false, isSettingsOpen = false;
+let score = 0, streak = 0, maxStreak = 0, solvedCount = 0, sessionStartMs = 0;
+let current = null, typedAnswer = '';
+let questionStartTime = 0, questionPausedElapsed = 0, questionTick = null, nextQuestionTimeout = null, lockTimerInterval = null;
+let blitzRemainingSec = BLITZ_DURATION_SEC, lockRemainingSec = 30, fishTimer = null;
+let usingLocal = false, objectUrl = null, videoVolume = 70, ytReady = false, pendingYtCommands = [], ytFallbackTimer = null;
+
+// Background themes state
 let bgTheme = 'none';
 const bgCanvas = $('bgCanvas'), bgCtx = bgCanvas.getContext('2d');
 let bgRafId = null;
-const bgStars = Array.from({ length: 85 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: 0.7 + Math.random() * 1.8, p: Math.random() * Math.PI * 2 }));
+const bgStars = Array.from({ length: 85 }, () => ({
+  x: Math.random(),
+  y: Math.random() * 0.55,
+  r: 0.7 + Math.random() * 1.8,
+  p: Math.random() * Math.PI * 2
+}));
 
 function resizeBgCanvas() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -358,6 +501,7 @@ function resizeBgCanvas() {
   bgCanvas.height = Math.floor(window.innerHeight * dpr);
   bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+
 function drawPineRow(ctx2d, w, baseY, count, minH, maxH, color, seed = 1) {
   ctx2d.fillStyle = color;
   const step = w / count;
@@ -369,28 +513,52 @@ function drawPineRow(ctx2d, w, baseY, count, minH, maxH, color, seed = 1) {
     for (let tier = 0; tier < 3; tier++) {
       const ty = baseY - h * (0.25 + tier * 0.28);
       const tw = wTree * (1 - tier * 0.22);
-      ctx2d.beginPath(); ctx2d.moveTo(x, ty - h * 0.36); ctx2d.lineTo(x - tw, ty + h * 0.16); ctx2d.lineTo(x + tw, ty + h * 0.16); ctx2d.closePath(); ctx2d.fill();
+      ctx2d.beginPath();
+      ctx2d.moveTo(x, ty - h * 0.36);
+      ctx2d.lineTo(x - tw, ty + h * 0.16);
+      ctx2d.lineTo(x + tw, ty + h * 0.16);
+      ctx2d.closePath();
+      ctx2d.fill();
     }
   }
 }
+
 function drawLantern(ctx2d, x, y, scale = 1) {
-  ctx2d.save(); ctx2d.translate(x, y); ctx2d.scale(scale, scale);
+  ctx2d.save();
+  ctx2d.translate(x, y);
+  ctx2d.scale(scale, scale);
+
   const glow = ctx2d.createRadialGradient(0, -110, 4, 0, -110, 120);
-  glow.addColorStop(0, 'rgba(255, 214, 120, 0.55)'); glow.addColorStop(0.5, 'rgba(255, 175, 70, 0.16)'); glow.addColorStop(1, 'rgba(255, 175, 70, 0)');
-  ctx2d.fillStyle = glow; ctx2d.beginPath(); ctx2d.arc(0, -110, 120, 0, Math.PI * 2); ctx2d.fill();
-  ctx2d.fillStyle = '#1e293b'; ctx2d.fillRect(-4, -100, 8, 105); ctx2d.fillRect(-16, 2, 32, 8);
-  ctx2d.fillStyle = '#fde68a'; ctx2d.fillRect(-12, -124, 24, 26);
-  ctx2d.fillStyle = '#0f172a'; ctx2d.beginPath(); ctx2d.moveTo(-20, -124); ctx2d.lineTo(0, -142); ctx2d.lineTo(20, -124); ctx2d.closePath(); ctx2d.fill();
+  glow.addColorStop(0, 'rgba(255, 214, 120, 0.55)');
+  glow.addColorStop(0.5, 'rgba(255, 175, 70, 0.16)');
+  glow.addColorStop(1, 'rgba(255, 175, 70, 0)');
+  ctx2d.fillStyle = glow;
+  ctx2d.beginPath(); ctx2d.arc(0, -110, 120, 0, Math.PI * 2); ctx2d.fill();
+
+  ctx2d.fillStyle = '#1e293b';
+  ctx2d.fillRect(-4, -100, 8, 105);
+  ctx2d.fillRect(-16, 2, 32, 8);
+  ctx2d.fillStyle = '#fde68a';
+  ctx2d.fillRect(-12, -124, 24, 26);
+  ctx2d.fillStyle = '#0f172a';
+  ctx2d.beginPath(); ctx2d.moveTo(-20, -124); ctx2d.lineTo(0, -142); ctx2d.lineTo(20, -124); ctx2d.closePath(); ctx2d.fill();
   ctx2d.restore();
 }
+
 function tickBg(t = 0) {
   if (bgTheme === 'none') { bgRafId = null; return; }
   const w = window.innerWidth, h = window.innerHeight;
   const g = bgCtx.createLinearGradient(0, 0, 0, h);
-  if (bgTheme === 'aurora') { g.addColorStop(0, '#050d1c'); g.addColorStop(0.58, '#102944'); g.addColorStop(1, '#c9e3f6'); }
-  else if (bgTheme === 'sunset') { g.addColorStop(0, '#1b1233'); g.addColorStop(0.42, '#a83c5d'); g.addColorStop(0.75, '#f29b58'); g.addColorStop(1, '#ffe4cf'); }
-  else { g.addColorStop(0, '#091524'); g.addColorStop(0.62, '#173247'); g.addColorStop(1, '#bdd6e8'); }
-  bgCtx.fillStyle = g; bgCtx.fillRect(0, 0, w, h);
+  if (bgTheme === 'aurora') {
+    g.addColorStop(0, '#050d1c'); g.addColorStop(0.58, '#102944'); g.addColorStop(1, '#c9e3f6');
+  } else if (bgTheme === 'sunset') {
+    g.addColorStop(0, '#1b1233'); g.addColorStop(0.42, '#a83c5d'); g.addColorStop(0.75, '#f29b58'); g.addColorStop(1, '#ffe4cf');
+  } else {
+    g.addColorStop(0, '#091524'); g.addColorStop(0.62, '#173247'); g.addColorStop(1, '#bdd6e8');
+  }
+  bgCtx.fillStyle = g;
+  bgCtx.fillRect(0, 0, w, h);
+
   if (bgTheme !== 'sunset') {
     for (const s of bgStars) {
       const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.p));
@@ -398,9 +566,11 @@ function tickBg(t = 0) {
       bgCtx.beginPath(); bgCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); bgCtx.fill();
     }
   }
+
   const horizonY = h * 0.76;
   if (bgTheme === 'aurora') {
-    bgCtx.save(); bgCtx.globalAlpha = 0.38;
+    bgCtx.save();
+    bgCtx.globalAlpha = 0.38;
     for (let i = 0; i < 3; i++) {
       bgCtx.beginPath();
       for (let x = 0; x <= w; x += 36) {
@@ -408,79 +578,825 @@ function tickBg(t = 0) {
         x === 0 ? bgCtx.moveTo(x, y) : bgCtx.lineTo(x, y);
       }
       bgCtx.strokeStyle = i === 0 ? '#34d399' : i === 1 ? '#22d3ee' : '#818cf8';
-      bgCtx.lineWidth = 46; bgCtx.lineCap = 'round'; bgCtx.stroke();
+      bgCtx.lineWidth = 46;
+      bgCtx.lineCap = 'round';
+      bgCtx.stroke();
     }
     bgCtx.restore();
-    bgCtx.fillStyle = '#1b3854'; bgCtx.beginPath();
-    bgCtx.moveTo(0, horizonY); bgCtx.lineTo(w * 0.19, h * 0.49); bgCtx.lineTo(w * 0.41, horizonY - 25);
-    bgCtx.lineTo(w * 0.66, h * 0.45); bgCtx.lineTo(w * 0.88, horizonY - 40); bgCtx.lineTo(w, h * 0.54);
-    bgCtx.lineTo(w, h); bgCtx.lineTo(0, h); bgCtx.closePath(); bgCtx.fill();
+
+    bgCtx.fillStyle = '#1b3854';
+    bgCtx.beginPath();
+    bgCtx.moveTo(0, horizonY);
+    bgCtx.lineTo(w * 0.19, h * 0.49);
+    bgCtx.lineTo(w * 0.41, horizonY - 25);
+    bgCtx.lineTo(w * 0.66, h * 0.45);
+    bgCtx.lineTo(w * 0.88, horizonY - 40);
+    bgCtx.lineTo(w, h * 0.54);
+    bgCtx.lineTo(w, h); bgCtx.lineTo(0, h); bgCtx.closePath();
+    bgCtx.fill();
   } else if (bgTheme === 'sunset') {
     const sunX = w * 0.5, sunY = h * 0.52;
     const sun = bgCtx.createRadialGradient(sunX, sunY, 12, sunX, sunY, Math.min(w, h) * 0.28);
-    sun.addColorStop(0, '#fff7d6'); sun.addColorStop(0.28, '#ffd166'); sun.addColorStop(0.65, 'rgba(244, 132, 95, 0.35)'); sun.addColorStop(1, 'rgba(244, 132, 95, 0)');
-    bgCtx.fillStyle = sun; bgCtx.beginPath(); bgCtx.arc(sunX, sunY, Math.min(w, h) * 0.28, 0, Math.PI * 2); bgCtx.fill();
+    sun.addColorStop(0, '#fff7d6');
+    sun.addColorStop(0.28, '#ffd166');
+    sun.addColorStop(0.65, 'rgba(244, 132, 95, 0.35)');
+    sun.addColorStop(1, 'rgba(244, 132, 95, 0)');
+    bgCtx.fillStyle = sun;
+    bgCtx.beginPath(); bgCtx.arc(sunX, sunY, Math.min(w, h) * 0.28, 0, Math.PI * 2); bgCtx.fill();
+
+    bgCtx.fillStyle = 'rgba(255, 214, 190, 0.25)';
+    [[w * 0.17, h * 0.24, 130, 24], [w * 0.77, h * 0.2, 160, 28], [w * 0.41, h * 0.15, 110, 18]].forEach(([x, y, rx, ry]) => {
+      bgCtx.beginPath(); bgCtx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); bgCtx.fill();
+    });
+
     drawPineRow(bgCtx, w, horizonY - 15, Math.max(14, Math.floor(w / 52)), 95, 170, '#4a2545', 3);
   } else {
     const hx = w * 0.84, hy = horizonY - 15;
-    bgCtx.fillStyle = '#1b2b3a'; bgCtx.fillRect(hx, hy, 115, 85);
-    bgCtx.fillStyle = '#0f172a'; bgCtx.beginPath(); bgCtx.moveTo(hx - 12, hy + 3); bgCtx.lineTo(hx + 58, hy - 47); bgCtx.lineTo(hx + 128, hy + 3); bgCtx.closePath(); bgCtx.fill();
-    bgCtx.fillStyle = '#fde047'; bgCtx.fillRect(hx + 25, hy + 27, 24, 24); bgCtx.fillRect(hx + 68, hy + 27, 24, 24);
+    bgCtx.fillStyle = '#1b2b3a';
+    bgCtx.fillRect(hx, hy, 115, 85);
+    bgCtx.fillStyle = '#0f172a';
+    bgCtx.beginPath(); bgCtx.moveTo(hx - 12, hy + 3); bgCtx.lineTo(hx + 58, hy - 47); bgCtx.lineTo(hx + 128, hy + 3); bgCtx.closePath(); bgCtx.fill();
+    bgCtx.fillStyle = '#fde047';
+    bgCtx.fillRect(hx + 25, hy + 27, 24, 24);
+    bgCtx.fillRect(hx + 68, hy + 27, 24, 24);
+
     drawPineRow(bgCtx, w, horizonY - 10, Math.max(14, Math.floor(w / 55)), 100, 185, '#122636', 7);
-    drawLantern(bgCtx, w * 0.13, horizonY + 18, 1.05); drawLantern(bgCtx, w * 0.81, horizonY + 22, 0.95);
+    drawLantern(bgCtx, w * 0.13, horizonY + 18, 1.05);
+    drawLantern(bgCtx, w * 0.81, horizonY + 22, 0.95);
   }
+
   bgCtx.fillStyle = bgTheme === 'sunset' ? '#f7dfd9' : '#eef6ff';
-  bgCtx.beginPath(); bgCtx.moveTo(0, horizonY + 18); bgCtx.quadraticCurveTo(w * 0.25, horizonY - 36, w * 0.51, horizonY + 14);
-  bgCtx.quadraticCurveTo(w * 0.77, horizonY + 58, w, horizonY - 22); bgCtx.lineTo(w, h); bgCtx.lineTo(0, h); bgCtx.closePath(); bgCtx.fill();
+  bgCtx.beginPath();
+  bgCtx.moveTo(0, horizonY + 18);
+  bgCtx.quadraticCurveTo(w * 0.25, horizonY - 36, w * 0.51, horizonY + 14);
+  bgCtx.quadraticCurveTo(w * 0.77, horizonY + 58, w, horizonY - 22);
+  bgCtx.lineTo(w, h); bgCtx.lineTo(0, h);
+  bgCtx.closePath();
+  bgCtx.fill();
+
   bgRafId = requestAnimationFrame(tickBg);
 }
+
 function setBgTheme(theme) {
   bgTheme = theme;
   $('bgTheme').value = bgTheme;
-  document.querySelectorAll('#bgPicker .bg-chip').forEach(b => b.classList.toggle('active', b.dataset.bg === bgTheme));
   const active = bgTheme !== 'none';
   bgCanvas.classList.toggle('active', active);
   if (active) {
     resizeBgCanvas();
     if (!bgRafId) bgRafId = requestAnimationFrame(tickBg);
-    if (typeof setSnowEnabled === 'function') setSnowEnabled(true);
   } else {
     bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
   }
 }
-document.querySelectorAll('#bgPicker .bg-chip').forEach(btn => btn.onclick = () => setBgTheme(btn.dataset.bg));
-$('bgTheme').onchange = e => setBgTheme(e.target.value);
 
-// Minimal snow toggle wiring for standalone preview
-const snowCanvas = $('snowCanvas'), snowCtx = snowCanvas.getContext('2d');
-let snowEnabled = false, snowRaf = null, flakes = [];
-function setSnowEnabled(on) {
-  snowEnabled = Boolean(on);
-  $('snowEnabled').checked = snowEnabled;
-  $('snowDock').classList.toggle('hidden', !snowEnabled);
-  snowCanvas.classList.toggle('interactive', snowEnabled);
-  if (snowEnabled && !snowRaf) snowRaf = requestAnimationFrame(tickSnow);
+// Snow & rolling snowman state
+let snowEnabled = false, snowInteractive = true, wordHintsEnabled = true, snowDensity = 'normal', snowTool = 'throw';
+const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
+let flakes = [], drifts = [], snowmen = [], snowballs = [], particles = [], rafId = null, isDraggingShovel = false;
+let rollingBall = null, builtBalls = [], grooves = [];
+const snowmanImg = new Image();
+snowmanImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='270' viewBox='0 0 220 270'>" +
+  "<defs>" +
+    "<radialGradient id='snowGrad' cx='35%' cy='30%' r='70%'>" +
+      "<stop offset='0%' stop-color='#ffffff'/>" +
+      "<stop offset='65%' stop-color='#eaf7ff'/>" +
+      "<stop offset='100%' stop-color='#b7dff2'/>" +
+    "</radialGradient>" +
+    "<linearGradient id='hatGrad' x1='0%' y1='0%' x2='100%' y2='0%'>" +
+      "<stop offset='0%' stop-color='#152330'/>" +
+      "<stop offset='45%' stop-color='#2c4459'/>" +
+      "<stop offset='100%' stop-color='#111c26'/>" +
+    "</linearGradient>" +
+    "<linearGradient id='scarfGrad' x1='0%' y1='0%' x2='100%' y2='100%'>" +
+      "<stop offset='0%' stop-color='#ff4b5c'/>" +
+      "<stop offset='100%' stop-color='#c9184a'/>" +
+    "</linearGradient>" +
+    "<linearGradient id='carrotGrad' x1='0%' y1='0%' x2='100%' y2='100%'>" +
+      "<stop offset='0%' stop-color='#ff9f1c'/>" +
+      "<stop offset='100%' stop-color='#e85d04'/>" +
+    "</linearGradient>" +
+  "</defs>" +
+  "<path d='M68 148 Q42 134 20 116 M39 131 L34 114 M49 137 L54 121' stroke='#6e472b' stroke-width='6' stroke-linecap='round' fill='none'/>" +
+  "<path d='M152 148 Q178 134 200 116 M181 131 L186 114 M171 137 L166 121' stroke='#6e472b' stroke-width='6' stroke-linecap='round' fill='none'/>" +
+  "<circle cx='110' cy='218' r='46' fill='url(#snowGrad)' stroke='#8ecae6' stroke-width='2.5'/>" +
+  "<circle cx='110' cy='150' r='39' fill='url(#snowGrad)' stroke='#8ecae6' stroke-width='2.5'/>" +
+  "<circle cx='110' cy='135' r='4.8' fill='#1b2c3a'/>" +
+  "<circle cx='110' cy='153' r='4.8' fill='#1b2c3a'/>" +
+  "<circle cx='110' cy='171' r='4.8' fill='#1b2c3a'/>" +
+  "<rect x='74' y='107' width='72' height='15' rx='7.5' fill='url(#scarfGrad)' stroke='#9e1138' stroke-width='1.5'/>" +
+  "<path d='M124 119 L142 152 L127 156 L114 122 Z' fill='url(#scarfGrad)' stroke='#9e1138' stroke-width='1.5'/>" +
+  "<line x1='132' y1='154' x2='135' y2='163' stroke='#ff758f' stroke-width='3' stroke-linecap='round'/>" +
+  "<line x1='139' y1='152' x2='142' y2='161' stroke='#ff758f' stroke-width='3' stroke-linecap='round'/>" +
+  "<circle cx='110' cy='83' r='33' fill='url(#snowGrad)' stroke='#8ecae6' stroke-width='2.5'/>" +
+  "<ellipse cx='88' cy='90' rx='6.5' ry='4' fill='#ff8fa3' opacity='0.55'/>" +
+  "<ellipse cx='132' cy='90' rx='6.5' ry='4' fill='#ff8fa3' opacity='0.55'/>" +
+  "<circle cx='97' cy='77' r='4' fill='#142533'/>" +
+  "<circle cx='98.4' cy='75.5' r='1.4' fill='#ffffff'/>" +
+  "<circle cx='123' cy='77' r='4' fill='#142533'/>" +
+  "<circle cx='124.4' cy='75.5' r='1.4' fill='#ffffff'/>" +
+  "<path d='M98 97 Q110 105 122 97' stroke='#1b2c3a' stroke-width='3' stroke-linecap='round' fill='none'/>" +
+  "<polygon points='110,83 145,89 110,95' fill='url(#carrotGrad)' stroke='#c44500' stroke-width='1.2' stroke-linejoin='round'/>" +
+  "<rect x='82' y='18' width='56' height='34' rx='5' fill='url(#hatGrad)'/>" +
+  "<rect x='82' y='43' width='56' height='9' fill='#ff4b5c'/>" +
+  "<ellipse cx='110' cy='53' rx='48' ry='7.5' fill='url(#hatGrad)'/>" +
+  "</svg>"
+);
+let snowmanImgLoaded = false;
+snowmanImg.onload = () => { snowmanImgLoaded = true; };
+
+function t() { return I18N[lang]; }
+function setStatus(s) { $('status').textContent = s; }
+function getActiveDuration() { return gameMode === 'wordsSpeed' ? wordDurationMs : QUESTION_DURATION; }
+function getSpeedPerMin() {
+  if (!sessionStartMs || solvedCount === 0) return 0;
+  return Math.round(solvedCount / Math.max((Date.now() - sessionStartMs) / 60000, 1 / 60));
 }
+function setFeedback(text, kind = '') { const el = $('feedback'); el.textContent = text; el.className = kind; }
+function updateHUD() {
+  $('score').textContent = '⭐ ' + score;
+  $('streak').textContent = `🔥 ${t().streak}: ` + streak;
+  const showSpeed = gameMode === 'typingSpeed' || gameMode === 'wordsSpeed' || gameMode === 'blitz';
+  $('speedPill').classList.toggle('hidden', !showSpeed);
+  if (showSpeed) $('speedPill').textContent = '⚡ ' + getSpeedPerMin() + t().perMin;
+}
+function updateSnowmanHUD() {
+  const el = $('snowmanProgress');
+  el.classList.toggle('hidden', !(snowEnabled && snowInteractive));
+  el.textContent = `⛄ ${builtBalls.length} / 3`;
+}
+
+function buildAlphaPad() {
+  const pad = $('alphaPad'); pad.innerHTML = '';
+  for (const ch of t().alphabet) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = ch.toUpperCase();
+    b.onclick = () => { if (typedAnswer.length < 20) { typedAnswer += ch; updateTypedDisplay(); } };
+    pad.appendChild(b);
+  }
+}
+
+function applyLanguage() {
+  const d = t();
+  document.documentElement.lang = lang; document.title = d.title;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  $('startTitle').textContent = d.startTitle; $('startSubtitle').textContent = d.startSubtitle;
+  $('modeBtnTyping').innerHTML = `${d.modeTyping}<br><small style="font-weight:500;opacity:.85">${d.modeTypingSub}</small>`;
+  $('modeBtnWords').innerHTML = `${d.modeWords}<br><small style="font-weight:500;opacity:.85">${d.modeWordsSub}</small>`;
+  $('modeBtnBlitz').innerHTML = `${d.modeBlitz}<br><small style="font-weight:500;opacity:.85">${d.modeBlitzSub}</small>`;
+  $('modeBtnNormal').innerHTML = `${d.modeNormal}<br><small style="font-weight:500;opacity:.85">${d.modeNormalSub}</small>`;
+  $('modeBtnVideo').innerHTML = `${d.modeVideo}<br><small style="font-weight:500;opacity:.85">${d.modeVideoSub}</small>`;
+  $('opLabel').textContent = d.opLabel; $('wordSpeedLabel').textContent = d.wordSpeedLabel; $('startLockLabel').textContent = d.lockPrefix;
+  $('bigStart').textContent = d.bigStart; $('openSettingsStart').textContent = d.openSettings; $('openTableStart').textContent = d.openTable;
+  $('openSettingsHud').textContent = d.settingsHud; $('openSettingsDrawer').textContent = d.settingsHud;
+  $('openTableHud').textContent = d.tableHud; $('openTableDrawer').textContent = d.tableHud;
+  $('tableTitle').textContent = d.tableTitle; $('mulPreview').textContent = d.tableHint;
+  $('settingsTitle').textContent = d.settingsTitle; $('saveSettingsBtn').textContent = d.doneBtn;
+  $('lblBgTheme').textContent = d.lblBgTheme; $('descBgTheme').textContent = d.descBgTheme;
+  $('bgTheme').innerHTML = Object.entries(d.bgOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('bgTheme').value = bgTheme;
+  $('lblSnowToggle').textContent = d.lblSnowToggle; $('descSnowToggle').textContent = d.descSnowToggle;
+  $('lblSnowInteractive').textContent = d.lblSnowInteractive; $('descSnowInteractive').textContent = d.descSnowInteractive;
+  $('lblWordHints').textContent = d.lblWordHints; $('descWordHints').textContent = d.descWordHints;
+  $('lblSnowDensity').textContent = d.lblSnowDensity; $('descSnowDensity').textContent = d.descSnowDensity;
+  $('snowDensity').innerHTML = Object.entries(d.densityOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('snowDensity').value = snowDensity;
+  $('toolThrow').textContent = d.toolThrow; $('toolSnowman').textContent = d.toolSnowman; $('toolShovel').textContent = d.toolShovel; $('btnClearDrifts').textContent = d.btnClearDrifts;
+  $('lblScore').textContent = d.lblScore; $('lblStreak').textContent = d.lblStreak; $('lblSpeed').textContent = d.lblSpeed; $('restartBtn').textContent = d.restart;
+  $('padClear').textContent = d.clear; $('alphaClear').textContent = d.clear; $('padOk').textContent = d.ok; $('alphaOk').textContent = d.check;
+  $('start').textContent = d.startBtn; $('stop').textContent = d.stopBtn; $('videoPlay').textContent = d.videoPlay; $('videoPause').textContent = d.videoPause;
+  $('full').textContent = d.full; $('url').placeholder = d.urlPh; $('load').textContent = d.loadBtn; $('fileLabel').lastChild.textContent = d.fileBtn; $('reset').textContent = d.resetBtn;
+  $('mobilePlayPrompt').textContent = d.mobilePlay;
+
+  const curOp = $('mode').value || 'div';
+  $('startOpMode').innerHTML = $('mode').innerHTML = Object.entries(d.ops).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('startOpMode').value = $('mode').value = curOp;
+  const speedOpts = Object.entries(d.wordSpeeds).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('startWordSpeed').innerHTML = $('wordSpeedSelect').innerHTML = speedOpts;
+  $('startWordSpeed').value = $('wordSpeedSelect').value = String(wordDurationMs);
+  $('gameMode').innerHTML = [['typingSpeed', d.modeTyping], ['wordsSpeed', d.modeWords], ['blitz', d.modeBlitz], ['normal', d.modeNormal], ['videoLock', d.modeVideo]].map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('gameMode').value = gameMode;
+  $('lockInterval').innerHTML = Object.entries(d.lockOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('lockInterval').value = $('startLockInterval').value = String(lockIntervalSec);
+
+  buildAlphaPad(); updateTypedDisplay(); updateHUD(); updateSnowmanHUD(); setStatus(d.statusReady);
+  if (running && gameMode === 'wordsSpeed') makeQuestion();
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => btn.onclick = () => { lang = btn.dataset.lang; applyLanguage(); });
+
+// Snow engine
+function resizeSnow() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = Math.max(24, Math.floor(window.innerWidth / 28));
+  if (drifts.length !== cols) {
+    const next = new Array(cols).fill(0);
+    for (let i = 0; i < cols; i++) next[i] = drifts[i] || 0;
+    drifts = next;
+  }
+}
+
+function updateSnowDockVisibility() {
+  const show = snowEnabled && snowInteractive;
+  $('snowDock').classList.toggle('hidden', !show);
+  canvas.classList.toggle('interactive', show);
+  updateSnowmanHUD();
+}
+
+function getDriftHeightAt(x) {
+  if (!drifts.length) return 0;
+  const idx = Math.max(0, Math.min(drifts.length - 1, Math.floor(x / (window.innerWidth / drifts.length))));
+  return drifts[idx];
+}
+
+function addDriftAt(x, radius = 48, amount = 18) {
+  if (!drifts.length) return;
+  const colW = window.innerWidth / drifts.length;
+  const center = Math.floor(x / colW);
+  const span = Math.max(1, Math.ceil(radius / colW));
+  for (let i = center - span; i <= center + span; i++) {
+    if (i < 0 || i >= drifts.length) continue;
+    const falloff = 1 - Math.abs(i - center) / (span + 1);
+    drifts[i] = Math.max(0, Math.min(125, drifts[i] + amount * falloff));
+  }
+}
+
+function shovelAt(x, y) {
+  if (!drifts.length) return;
+  const colW = window.innerWidth / drifts.length;
+  const center = Math.floor(x / colW);
+  for (let i = center - 2; i <= center + 2; i++) {
+    if (i >= 0 && i < drifts.length) drifts[i] = Math.max(0, drifts[i] - 22);
+  }
+  snowmen = snowmen.filter(sm => Math.hypot(sm.x - x, sm.y - y) > 65);
+  builtBalls = builtBalls.filter(b => Math.hypot(b.x - x, b.y - y) > 55);
+  grooves = grooves.filter(g => Math.hypot(g.x - x, g.y - y) > 60);
+  updateSnowmanHUD();
+  spawnBurst(x, y, 12);
+}
+
+function startRollingBall(x, y) {
+  const groundY = window.innerHeight - getDriftHeightAt(x) - 10;
+  rollingBall = { x, y: Math.min(y, groundY), r: 12, dist: 0, lastX: x, lastY: y };
+}
+
+function updateRollingBall(x, y) {
+  if (!rollingBall) return;
+  const dx = x - rollingBall.lastX, dy = y - rollingBall.lastY;
+  const step = Math.hypot(dx, dy);
+  if (step < 1) return;
+  rollingBall.dist += step;
+  rollingBall.r = Math.min(34, 12 + rollingBall.dist * 0.065);
+  grooves.push({
+    x: rollingBall.x,
+    y: Math.max(window.innerHeight - 115, window.innerHeight - getDriftHeightAt(rollingBall.x) + 4),
+    rx: rollingBall.r * 0.92,
+    ry: 7,
+    alpha: 0.78
+  });
+  if (grooves.length > 280) grooves.shift();
+  addDriftAt(x, rollingBall.r * 1.15, -0.35);
+  rollingBall.x = x; rollingBall.y = y; rollingBall.lastX = x; rollingBall.lastY = y;
+}
+
+function finishRollingBall() {
+  if (!rollingBall) return;
+  const ball = { x: rollingBall.x, y: rollingBall.y, r: rollingBall.r, dist: rollingBall.dist };
+  rollingBall = null;
+
+  if (ball.dist < 28) {
+    spawnBurst(ball.x, ball.y, 8);
+    setFeedback(lang === 'ru' ? 'Потяни ком дальше по снегу, чтобы он скатался!' : 'Drag the ball further across the snow!', 'err');
+    setTimeout(() => { if ($('feedback').classList.contains('err')) setFeedback(''); }, 1300);
+    return;
+  }
+
+  if (builtBalls.length === 0) {
+    ball.y = window.innerHeight - getDriftHeightAt(ball.x) - ball.r + 4;
+    builtBalls.push(ball);
+    spawnBurst(ball.x, ball.y, 12);
+    updateSnowmanHUD();
+    return;
+  }
+
+  const prev = builtBalls[builtBalls.length - 1];
+  const dx = Math.abs(ball.x - prev.x);
+  const dy = prev.y - ball.y;
+  const isMobile = window.innerWidth <= 600;
+  const toleranceX = Math.max(isMobile ? 72 : 58, prev.r * (isMobile ? 2.5 : 2.1));
+  const isStackedOnTop = dx <= toleranceX && dy >= prev.r * (isMobile ? 0.35 : 0.45) && ball.y < prev.y;
+
+  if (!isStackedOnTop) {
+    ball.y = window.innerHeight - getDriftHeightAt(ball.x) - ball.r + 4;
+    spawnBurst(ball.x, ball.y, 10);
+    setFeedback(lang === 'ru' ? 'Поставь ком ровно СВЕРХУ на предыдущий!' : 'Place the ball ON TOP of the previous one!', 'err');
+    setTimeout(() => { if ($('feedback').classList.contains('err')) setFeedback(''); }, 1500);
+    return;
+  }
+
+  ball.y = prev.y - prev.r - ball.r + 5;
+  builtBalls.push(ball);
+  spawnBurst(ball.x, ball.y, 12);
+
+  if (builtBalls.length === 3) {
+    const base = builtBalls.reduce((lowest, b) => (b.y > lowest.y ? b : lowest), builtBalls[0]);
+    const baseScale = Math.max(0.85, Math.min(1.25, base.r / 28));
+    const groundY = window.innerHeight - getDriftHeightAt(base.x) + 4;
+    snowmen.push({
+      x: base.x,
+      y: groundY,
+      scale: baseScale,
+      hp: 3,
+      hitFlash: 0,
+      pop: 0.2,
+      shake: 0
+    });
+    builtBalls = [];
+    spawnBurst(base.x, groundY - 60, 28);
+    setFeedback(t().snowmanReady, 'ok');
+    setTimeout(() => { if ($('feedback').textContent === t().snowmanReady) setFeedback(''); }, 1500);
+  }
+  updateSnowmanHUD();
+}
+
+function throwSnowballTo(targetX, targetY) {
+  snowballs.push({
+    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+    y: window.innerHeight - 24,
+    tx: targetX, ty: targetY, t: 0
+  });
+}
+
+function spawnBurst(x, y, count = 14) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 1.5 + Math.random() * 5.5;
+    particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.5, r: 2 + Math.random() * 4, life: 1 });
+  }
+}
+
+function damageSnowmenAt(x, y) {
+  for (let i = snowmen.length - 1; i >= 0; i--) {
+    const sm = snowmen[i];
+    const s = sm.scale || 1;
+    const w = 135 * s;
+    const h = 172 * s;
+    const dx = Math.abs(x - sm.x);
+    const inY = y >= sm.y - h - 24 * s && y <= sm.y + 32 * s;
+    if (dx <= w * 0.72 && inY) {
+      sm.hp = (sm.hp ?? 3) - 1;
+      sm.hitFlash = 1;
+      sm.shake = 12;
+      spawnBurst(x, y, 24);
+      if (sm.hp <= 0) {
+        spawnBurst(sm.x, sm.y - h * 0.5, 48);
+        snowmen.splice(i, 1);
+        setFeedback(lang === 'ru' ? '💥 Снеговик разбился!' : '💥 Snowman smashed!', 'ok');
+        setTimeout(() => { if ($('feedback').classList.contains('ok')) setFeedback(''); }, 1200);
+      } else {
+        setFeedback(lang === 'ru' ? `❄️ Попадание! Осталось ${sm.hp}` : `❄️ Hit! ${sm.hp} left`, 'ok');
+        setTimeout(() => { if ($('feedback').classList.contains('ok')) setFeedback(''); }, 900);
+      }
+      break;
+    }
+  }
+}
+
+function drawSnowman(sm) {
+  sm.pop = Math.min(1, (sm.pop ?? 1) + 0.14);
+  sm.hitFlash = Math.max(0, (sm.hitFlash ?? 0) - 0.1);
+  sm.shake = Math.max(0, (sm.shake ?? 0) - 1.5);
+  const jitterX = sm.shake > 0 ? Math.sin(sm.shake * 2.6) * sm.shake * 0.45 : 0;
+
+  ctx.save();
+  ctx.translate(Math.round(sm.x + jitterX), Math.round(sm.y));
+  const s = (sm.scale || 1) * (0.65 + 0.35 * sm.pop);
+  ctx.scale(s, s);
+
+  const w = 166;
+  const h = 204;
+
+  ctx.fillStyle = 'rgba(12, 48, 76, 0.30)';
+  ctx.beginPath();
+  ctx.ellipse(0, 1, 52, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (snowmanImgLoaded) {
+    ctx.shadowColor = 'rgba(150, 228, 255, 0.35)';
+    ctx.shadowBlur = 12;
+    ctx.drawImage(snowmanImg, -w / 2, -h + 4, w, h);
+    ctx.shadowBlur = 0;
+  } else {
+    ctx.fillStyle = '#f4fbff';
+    ctx.strokeStyle = '#9ed7f0';
+    ctx.lineWidth = 3;
+    for (const [cy, r] of [[-35, 36], [-92, 32], [-141, 28]]) {
+      ctx.beginPath(); ctx.arc(0, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
+
+  const hp = sm.hp ?? 3;
+  ctx.strokeStyle = 'rgba(44, 120, 165, 0.85)';
+  ctx.lineWidth = 2.2;
+  if (hp < 3) {
+    ctx.beginPath();
+    ctx.moveTo(-8, -148); ctx.lineTo(2, -136); ctx.lineTo(-7, -125);
+    ctx.stroke();
+  }
+  if (hp < 2) {
+    ctx.beginPath();
+    ctx.moveTo(10, -104); ctx.lineTo(-2, -92); ctx.lineTo(9, -80);
+    ctx.moveTo(-14, -44); ctx.lineTo(0, -32); ctx.lineTo(-10, -20);
+    ctx.stroke();
+  }
+
+  if (sm.hitFlash > 0) {
+    ctx.fillStyle = `rgba(255, 255, 255, ${sm.hitFlash * 0.35})`;
+    ctx.beginPath();
+    ctx.arc(0, -35, 36, 0, Math.PI * 2);
+    ctx.arc(0, -92, 32, 0, Math.PI * 2);
+    ctx.arc(0, -141, 28, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
 function tickSnow() {
-  if (!snowEnabled) { snowRaf = null; return; }
   const w = window.innerWidth, h = window.innerHeight;
-  snowCanvas.width = w; snowCanvas.height = h;
-  while (flakes.length < 90) flakes.push({ x: Math.random() * w, y: -10, r: 1.5 + Math.random() * 3, vy: 1 + Math.random() * 2 });
-  snowCtx.clearRect(0, 0, w, h);
-  snowCtx.fillStyle = 'rgba(242,251,255,0.9)';
-  for (const f of flakes) { f.y += f.vy; if (f.y > h) f.y = -10; snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); snowCtx.fill(); }
-  snowRaf = requestAnimationFrame(tickSnow);
+  ctx.clearRect(0, 0, w, h);
+  if (!snowEnabled) { rafId = null; return; }
+
+  const targetFlakes = snowDensity === 'light' ? 45 : snowDensity === 'storm' ? 170 : 95;
+  while (flakes.length < targetFlakes) {
+    flakes.push({ x: Math.random() * w, y: -12, r: 1.5 + Math.random() * 3.5, vy: 1.1 + Math.random() * 2.4, vx: (Math.random() - 0.5) * 1.4 });
+  }
+  const wind = snowDensity === 'storm' ? 1.8 : 0.35;
+  ctx.fillStyle = 'rgba(242,251,255,0.9)';
+  for (let i = flakes.length - 1; i >= 0; i--) {
+    const f = flakes[i];
+    f.y += f.vy * (snowDensity === 'storm' ? 1.6 : 1);
+    f.x += f.vx + Math.sin(f.y * 0.02) * 0.6 + wind;
+    if (f.x > w + 10) f.x = -10;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    if (f.y >= h - getDriftHeightAt(f.x)) {
+      addDriftAt(f.x, 34, snowDensity === 'storm' ? 0.55 : 0.25);
+      flakes.splice(i, 1);
+    }
+  }
+
+  if (drifts.length) {
+    const colW = w / drifts.length;
+    ctx.beginPath(); ctx.moveTo(0, h);
+    for (let i = 0; i < drifts.length; i++) ctx.lineTo(i * colW + colW * 0.5, h - drifts[i]);
+    ctx.lineTo(w, h); ctx.closePath();
+    const grad = ctx.createLinearGradient(0, h - 120, 0, h);
+    grad.addColorStop(0, 'rgba(235,249,255,0.95)'); grad.addColorStop(1, 'rgba(165,216,240,0.98)');
+    ctx.fillStyle = grad; ctx.fill();
+  }
+
+  for (let i = grooves.length - 1; i >= 0; i--) {
+    const g = grooves[i];
+    ctx.fillStyle = `rgba(110, 178, 214, ${g.alpha * 0.55})`;
+    ctx.beginPath(); ctx.ellipse(g.x, g.y, g.rx, g.ry, 0, 0, Math.PI * 2); ctx.fill();
+    g.alpha -= 0.0012;
+    if (g.alpha <= 0) grooves.splice(i, 1);
+  }
+
+  for (const b of builtBalls) {
+    ctx.fillStyle = '#f2fbff'; ctx.strokeStyle = '#9fd8f0'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  if (rollingBall) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#6ec8ec'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(rollingBall.x, rollingBall.y, rollingBall.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  for (const sm of snowmen) drawSnowman(sm);
+
+  for (let i = snowballs.length - 1; i >= 0; i--) {
+    const sb = snowballs[i]; sb.t += 0.055; const u = Math.min(1, sb.t);
+    const x = sb.x + (sb.tx - sb.x) * u;
+    const y = sb.y + (sb.ty - sb.y) * u - Math.sin(u * Math.PI) * 110;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(x, y, 10 * (1 - u * 0.25), 0, Math.PI * 2); ctx.fill();
+    if (u >= 1) {
+      addDriftAt(sb.tx, 46, 12);
+      spawnBurst(sb.tx, sb.ty, 16);
+      snowballs.splice(i, 1);
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.035;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.fillStyle = `rgba(240,252,255,${p.life})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  rafId = requestAnimationFrame(tickSnow);
 }
+
+function setSnowEnabled(on) {
+  snowEnabled = Boolean(on); $('snowEnabled').checked = snowEnabled;
+  updateSnowDockVisibility();
+  if (snowEnabled) {
+    resizeSnow();
+    if (!drifts.some(v => v > 0)) for (let i = 0; i < drifts.length; i++) drifts[i] = 14 + Math.sin(i * 0.35) * 8;
+    if (!rafId) rafId = requestAnimationFrame(tickSnow);
+  } else {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+let activePointerId = null;
+canvas.addEventListener('pointerdown', e => {
+  if (!snowEnabled || !snowInteractive) return;
+  if (activePointerId !== null) return;
+  activePointerId = e.pointerId;
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  const x = e.clientX, y = e.clientY;
+  if (snowTool === 'shovel') { isDraggingShovel = true; shovelAt(x, y); }
+  else if (snowTool === 'snowman') { startRollingBall(x, y); }
+  else {
+    throwSnowballTo(x, y);
+    damageSnowmenAt(x, y);
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  if (!snowEnabled || !snowInteractive || e.pointerId !== activePointerId) return;
+  if (isDraggingShovel && snowTool === 'shovel') shovelAt(e.clientX, e.clientY);
+  else if (rollingBall && snowTool === 'snowman') updateRollingBall(e.clientX, e.clientY);
+});
+function releasePointer(e) {
+  if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+  activePointerId = null;
+  isDraggingShovel = false;
+  if (rollingBall) finishRollingBall();
+}
+canvas.addEventListener('pointerup', releasePointer);
+canvas.addEventListener('pointercancel', releasePointer);
+window.addEventListener('pointerup', releasePointer);
+
+document.querySelectorAll('.snow-tool[data-tool]').forEach(btn => btn.onclick = () => {
+  snowTool = btn.dataset.tool;
+  document.querySelectorAll('.snow-tool[data-tool]').forEach(b => b.classList.toggle('active', b === btn));
+  if (snowTool === 'snowman') {
+    setFeedback(t().rollHint, 'ok');
+    setTimeout(() => { if ($('feedback').textContent === t().rollHint) setFeedback(''); }, 2200);
+  }
+});
+$('btnClearDrifts').onclick = () => { drifts.fill(0); snowmen = []; builtBalls = []; grooves = []; rollingBall = null; updateSnowmanHUD(); spawnBurst(window.innerWidth * 0.5, window.innerHeight - 30, 24); };
+
+// Settings modal
+function openSettings() { isSettingsOpen = true; $('settingsCover').classList.remove('hidden'); }
+function closeSettings() { isSettingsOpen = false; $('settingsCover').classList.add('hidden'); }
+$('openSettingsHud').onclick = openSettings; $('openSettingsStart').onclick = openSettings;
+$('openSettingsDrawer').onclick = () => { $('drawer').classList.remove('open'); $('toggle').textContent = '⌃'; openSettings(); };
+$('closeSettingsBtn').onclick = closeSettings; $('saveSettingsBtn').onclick = closeSettings;
+$('settingsCover').addEventListener('click', e => { if (e.target === $('settingsCover')) closeSettings(); });
+$('bgTheme').onchange = e => setBgTheme(e.target.value);
 $('snowEnabled').onchange = e => setSnowEnabled(e.target.checked);
-$('openSettingsHud').onclick = () => $('settingsCover').classList.remove('hidden');
-$('openSettingsStart').onclick = () => $('settingsCover').classList.remove('hidden');
-$('openSettingsDrawer').onclick = () => { $('drawer').classList.remove('open'); $('settingsCover').classList.remove('hidden'); };
-$('closeSettingsBtn').onclick = () => $('settingsCover').classList.add('hidden');
-$('saveSettingsBtn').onclick = () => $('settingsCover').classList.add('hidden');
-$('toggle').onclick = () => $('drawer').classList.toggle('open');
-$('bigStart').onclick = () => $('startCover').classList.add('hidden');
-window.addEventListener('resize', resizeBgCanvas);
-resizeBgCanvas();
+$('snowInteractive').onchange = e => { snowInteractive = e.target.checked; updateSnowDockVisibility(); };
+$('wordHintsEnabled').onchange = e => { wordHintsEnabled = e.target.checked; updateWordHint(); };
+$('snowDensity').onchange = e => { snowDensity = e.target.value; };
+
+// Table modal
+function buildMulTable() {
+  const container = $('mulColumns'); let html = '';
+  for (let a = 1; a <= 9; a++) {
+    html += `<div class="mul-col"><div class="mul-col-title">${a}</div>`;
+    for (let b = 1; b <= 10; b++) html += `<div class="mul-row" data-a="${a}" data-b="${b}"><span>${a} × ${b}</span><span>= ${a * b}</span></div>`;
+    html += '</div>';
+  }
+  container.innerHTML = html;
+  container.addEventListener('click', e => {
+    const row = e.target.closest('.mul-row'); if (!row) return;
+    container.querySelectorAll('.mul-row.active').forEach(el => el.classList.remove('active'));
+    row.classList.add('active');
+    $('mulPreview').textContent = `${row.dataset.a} × ${row.dataset.b} = ${Number(row.dataset.a) * Number(row.dataset.b)}`;
+  });
+}
+function openTable() {
+  if (isTableOpen) return; isTableOpen = true;
+  if (running && (gameMode === 'normal' || gameMode === 'wordsSpeed') && questionTick) { questionPausedElapsed = Date.now() - questionStartTime; clearInterval(questionTick); questionTick = null; }
+  $('tableCover').classList.remove('hidden');
+}
+function closeTable() {
+  if (!isTableOpen) return; isTableOpen = false; $('tableCover').classList.add('hidden');
+  if (running && (gameMode === 'normal' || gameMode === 'wordsSpeed') && !$('questionWrap').classList.contains('hidden')) startQuestionTimer(questionPausedElapsed);
+}
+$('openTableHud').onclick = openTable; $('openTableStart').onclick = openTable;
+$('openTableDrawer').onclick = () => { $('drawer').classList.remove('open'); $('toggle').textContent = '⌃'; openTable(); };
+$('closeTableBtn').onclick = closeTable; $('tableCover').addEventListener('click', e => { if (e.target === $('tableCover')) closeTable(); });
+
+// Game logic
+function clearBubbles() { $('fishLayer').querySelectorAll('.bubble').forEach(b => b.remove()); }
+function clearTimers() { clearInterval(questionTick); questionTick = null; clearTimeout(nextQuestionTimeout); nextQuestionTimeout = null; clearInterval(lockTimerInterval); lockTimerInterval = null; clearInterval(fishTimer); fishTimer = null; }
+function formatTime(sec) { const m = Math.floor(sec / 60), s = sec % 60; return m > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${s}s`; }
+
+function syncModeUI(mode) {
+  gameMode = mode; $('gameMode').value = mode;
+  document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+  const isVideoLock = mode === 'videoLock', isWords = mode === 'wordsSpeed';
+  $('startIntervalRow').classList.toggle('hidden', !isVideoLock); $('lockInterval').classList.toggle('hidden', !isVideoLock);
+  $('opRow').classList.toggle('hidden', isWords); $('mode').classList.toggle('hidden', isWords);
+  $('wordSpeedRow').classList.toggle('hidden', !isWords); $('wordSpeedSelect').classList.toggle('hidden', !isWords);
+  updateHUD();
+}
+function syncWordSpeedUI(ms) { wordDurationMs = Number(ms); $('startWordSpeed').value = $('wordSpeedSelect').value = String(wordDurationMs); if (running && gameMode === 'wordsSpeed') startQuestionTimer(0); }
+function syncOpUI(op) { $('mode').value = $('startOpMode').value = op; }
+function syncIntervalUI(val) { lockIntervalSec = Number(val); $('lockInterval').value = $('startLockInterval').value = String(lockIntervalSec); }
+
+document.querySelectorAll('.mode-btn').forEach(btn => btn.onclick = () => syncModeUI(btn.dataset.mode));
+$('gameMode').onchange = e => { syncModeUI(e.target.value); if (running) { stopGame(); startGame(); } };
+$('startWordSpeed').onchange = e => syncWordSpeedUI(e.target.value); $('wordSpeedSelect').onchange = e => syncWordSpeedUI(e.target.value);
+$('startOpMode').onchange = e => syncOpUI(e.target.value); $('mode').onchange = e => { syncOpUI(e.target.value); if (running && (gameMode !== 'videoLock' || isLocked)) makeQuestion(); };
+$('startLockInterval').onchange = e => syncIntervalUI(e.target.value); $('lockInterval').onchange = e => { syncIntervalUI(e.target.value); if (running && gameMode === 'videoLock' && !isLocked) startLockCountdown(); };
+
+function updateTypedDisplay() {
+  const el = $('typingDisplay');
+  el.innerHTML = typedAnswer ? [...typedAnswer].map(ch => `<span class="typed-char">${ch}</span>`).join('') : `<span class="typed-placeholder">${t().typePlaceholder}</span>`;
+}
+function updateWordHint() {
+  const el = $('wordHint');
+  if (current && current.kind === 'word' && wordHintsEnabled && current.tr) {
+    el.textContent = `💡 ${t().hintPrefix}: ${current.tr}`; el.classList.remove('hidden');
+  } else { el.classList.add('hidden'); }
+}
+
+function makeQuestion() {
+  clearBubbles(); typedAnswer = ''; updateTypedDisplay();
+  const d = t();
+  if (gameMode === 'wordsSpeed') {
+    const bank = WORD_BANK[lang] || WORD_BANK.en;
+    const item = bank[Math.floor(Math.random() * bank.length)];
+    current = { kind: 'word', ans: item.w, tr: item.tr, shownAt: Date.now() };
+    $('questionWrap').classList.remove('hidden'); $('question').textContent = item.w.toUpperCase();
+    updateWordHint(); setFeedback('');
+    $('typingBox').classList.remove('hidden'); $('numpad').classList.add('hidden'); $('alphaPadWrap').classList.remove('hidden');
+    $('lockBadge').classList.remove('hidden'); $('lockBadge').textContent = d.badgeWords; $('progressTrack').classList.remove('hidden');
+    startQuestionTimer(0); return;
+  }
+  $('wordHint').classList.add('hidden');
+  const opMode = $('mode').value;
+  let a, b, op, ans;
+  if (opMode === 'div') { b = 2 + Math.floor(Math.random() * 9); ans = 2 + Math.floor(Math.random() * 9); a = b * ans; op = '÷'; }
+  else if (opMode === 'mul') { a = 2 + Math.floor(Math.random() * 9); b = 2 + Math.floor(Math.random() * 9); op = '×'; ans = a * b; }
+  else if (opMode === 'add') { a = 2 + Math.floor(Math.random() * 50); b = 2 + Math.floor(Math.random() * 50); op = '+'; ans = a + b; }
+  else { a = 10 + Math.floor(Math.random() * 70); b = 2 + Math.floor(Math.random() * a); op = '−'; ans = a - b; }
+  current = { kind: 'math', ans, shownAt: Date.now() };
+  $('questionWrap').classList.remove('hidden'); $('question').textContent = `${a} ${op} ${b} = ?`; setFeedback('');
+  const isTyping = gameMode === 'typingSpeed';
+  $('typingBox').classList.toggle('hidden', !isTyping); $('numpad').classList.remove('hidden'); $('alphaPadWrap').classList.add('hidden');
+  if (!isTyping) {
+    const answers = new Set([ans]);
+    while (answers.size < 4) answers.add(Math.max(0, ans + Math.floor(Math.random() * 15) - 7));
+    const slots = window.innerWidth <= 600 ? [8, 30, 52, 74] : [12, 34, 56, 78];
+    [...answers].sort(() => Math.random() - 0.5).forEach((n, idx) => spawnBubble(n, slots[idx]));
+  }
+  if (gameMode === 'normal') { $('lockBadge').classList.add('hidden'); $('progressTrack').classList.remove('hidden'); startQuestionTimer(0); }
+  else if (gameMode === 'blitz') { $('lockBadge').classList.add('hidden'); $('progressTrack').classList.add('hidden'); }
+  else if (gameMode === 'typingSpeed') { $('lockBadge').classList.remove('hidden'); $('lockBadge').textContent = d.badgeTyping; $('progressTrack').classList.add('hidden'); }
+  else { $('lockBadge').classList.remove('hidden'); $('lockBadge').textContent = d.badgeVideo; $('progressTrack').classList.add('hidden'); }
+}
+
+function startQuestionTimer(elapsedOffset = 0) {
+  clearInterval(questionTick); questionPausedElapsed = elapsedOffset; questionStartTime = Date.now() - elapsedOffset;
+  const dur = getActiveDuration(); $('progressBar').style.width = Math.max(0, 100 - (elapsedOffset / dur) * 100) + '%';
+  questionTick = setInterval(() => {
+    if (!running || (gameMode !== 'normal' && gameMode !== 'wordsSpeed') || isTableOpen || isSettingsOpen) return;
+    const elapsed = Date.now() - questionStartTime;
+    $('progressBar').style.width = Math.max(0, 100 - (elapsed / dur) * 100) + '%';
+    if (elapsed >= dur) { clearInterval(questionTick); questionTick = null; finishSession(t().timeOverTitle, gameMode === 'wordsSpeed' ? t().wordMissedText : t().timeOverText); }
+  }, 50);
+}
+
+function finishSession(title, text) {
+  running = false; clearTimers(); clearBubbles(); $('questionWrap').classList.add('hidden'); setFeedback('');
+  $('gameOverTitle').textContent = title; $('gameOverText').textContent = text;
+  $('finalScore').textContent = score; $('finalStreak').textContent = maxStreak; $('finalSpeed').textContent = getSpeedPerMin() + t().perMin;
+  $('gameOverCover').classList.remove('hidden');
+}
+
+function spawnBubble(n, baseLeft) {
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.textContent = n;
+  el.style.left = baseLeft + 'vw'; el.style.bottom = '-75px';
+  el.style.setProperty('--x0', '0px'); el.style.setProperty('--x1', (Math.random() * 14 - 7) + 'vw'); el.style.setProperty('--dur', (14 + Math.random() * 5) + 's');
+  el.addEventListener('click', () => handleAnswer(n));
+  $('fishLayer').appendChild(el); setTimeout(() => el.remove(), 20000);
+}
+
+function handleAnswer(val) {
+  if (!running || !current || isTableOpen || isSettingsOpen) return;
+  const ok = current.kind === 'word' ? String(val).trim().toLowerCase() === current.ans.toLowerCase() : Number(val) === current.ans;
+  if (ok) {
+    const secSpent = ((Date.now() - current.shownAt) / 1000).toFixed(1);
+    const bonus = ((gameMode === 'typingSpeed' || gameMode === 'wordsSpeed') && Number(secSpent) <= 3.5) ? 5 : 0;
+    score += 10 + bonus; streak++; solvedCount++; if (streak > maxStreak) maxStreak = streak; updateHUD();
+    if (snowEnabled) throwSnowballTo(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * 0.35);
+    if (gameMode === 'videoLock') { setFeedback(`${t().correct}! +10 ⭐`, 'ok'); clearBubbles(); unlockVideoAndResume(); }
+    else { clearInterval(questionTick); questionTick = null; clearTimeout(nextQuestionTimeout); setFeedback(bonus ? `${t().lightning}! +${10 + bonus} ⭐ (${secSpent}s)` : `${t().correct}! +10 ⭐ (${secSpent}s)`, 'ok'); nextQuestionTimeout = setTimeout(() => { if (running) makeQuestion(); }, 550); }
+  } else {
+    streak = 0; updateHUD(); typedAnswer = ''; updateTypedDisplay();
+    setFeedback(gameMode === 'videoLock' ? t().tryAgain : t().wrong, 'err');
+    setTimeout(() => { if ($('feedback').classList.contains('err')) setFeedback(''); }, 1200);
+  }
+}
+
+document.querySelectorAll('#numpad button[data-d]').forEach(btn => btn.onclick = () => { if (typedAnswer.length < 6) { typedAnswer += btn.dataset.d; updateTypedDisplay(); } });
+$('padClear').onclick = () => { typedAnswer = typedAnswer.slice(0, -1); updateTypedDisplay(); };
+$('padOk').onclick = () => { if (typedAnswer !== '') handleAnswer(typedAnswer); };
+$('alphaClear').onclick = () => { typedAnswer = typedAnswer.slice(0, -1); updateTypedDisplay(); };
+$('alphaOk').onclick = () => { if (typedAnswer !== '') handleAnswer(typedAnswer); };
+
+window.addEventListener('keydown', e => {
+  if (!running || isTableOpen || isSettingsOpen) return;
+  if (gameMode === 'typingSpeed') {
+    if (/^[0-9]$/.test(e.key) && typedAnswer.length < 6) { typedAnswer += e.key; updateTypedDisplay(); }
+    else if (e.key === 'Backspace') { typedAnswer = typedAnswer.slice(0, -1); updateTypedDisplay(); }
+    else if (e.key === 'Enter' && typedAnswer !== '') handleAnswer(typedAnswer);
+  } else if (gameMode === 'wordsSpeed') {
+    const ch = e.key.toLowerCase();
+    if (ch.length === 1 && t().alphabet.includes(ch) && typedAnswer.length < 20) { typedAnswer += ch; updateTypedDisplay(); }
+    else if (e.key === 'Backspace') { typedAnswer = typedAnswer.slice(0, -1); updateTypedDisplay(); }
+    else if (e.key === 'Enter' && typedAnswer !== '') handleAnswer(typedAnswer);
+  }
+});
+
+function startBlitzTimer() {
+  clearInterval(lockTimerInterval); blitzRemainingSec = BLITZ_DURATION_SEC; $('lockCountdown').classList.remove('hidden'); $('lockCountdown').textContent = `${t().blitz}: ` + formatTime(blitzRemainingSec);
+  lockTimerInterval = setInterval(() => {
+    if (!running || gameMode !== 'blitz' || isTableOpen || isSettingsOpen) return;
+    blitzRemainingSec--; $('lockCountdown').textContent = `${t().blitz}: ` + formatTime(blitzRemainingSec);
+    if (blitzRemainingSec <= 0) finishSession(t().blitzDoneTitle, t().blitzDoneText(solvedCount));
+  }, 1000);
+}
+function startLockCountdown() {
+  clearInterval(lockTimerInterval); lockRemainingSec = lockIntervalSec; $('lockCountdown').classList.remove('hidden'); $('lockCountdown').textContent = `${t().lockIn}: ` + formatTime(lockRemainingSec);
+  lockTimerInterval = setInterval(() => {
+    if (!running || gameMode !== 'videoLock' || isLocked || isTableOpen || isSettingsOpen) return;
+    lockRemainingSec--; if (lockRemainingSec <= 0) lockVideoAndAsk(); else $('lockCountdown').textContent = `${t().lockIn}: ` + formatTime(lockRemainingSec);
+  }, 1000);
+}
+function lockVideoAndAsk() { clearInterval(lockTimerInterval); isLocked = true; $('mobilePlayPrompt').classList.add('hidden'); videoPause(); $('shade').classList.add('locked'); $('lockCountdown').textContent = t().locked; makeQuestion(); }
+function unlockVideoAndResume() { isLocked = false; $('shade').classList.remove('locked'); $('questionWrap').classList.add('hidden'); setTimeout(() => setFeedback(''), 1100); videoPlay(); startLockCountdown(); }
+function spawnFish() { if (!running) return; const f = document.createElement('div'); f.className = 'fish'; f.textContent = ['🐠', '🐟', '🐡'][Math.floor(Math.random() * 3)]; f.style.top = (45 + Math.random() * 42) + '%'; f.style.setProperty('--dur', (12 + Math.random() * 10) + 's'); f.style.setProperty('--flip', Math.random() > 0.5 ? 1 : -1); $('fishLayer').appendChild(f); setTimeout(() => f.remove(), 23000); }
+
+function startGame() {
+  if (running) return; running = true; isLocked = false; solvedCount = 0; sessionStartMs = Date.now();
+  $('startCover').classList.add('hidden'); $('gameOverCover').classList.add('hidden'); $('shade').classList.remove('locked'); setFeedback('');
+  clearTimers(); clearBubbles(); updateHUD(); spawnFish(); fishTimer = setInterval(() => { if (running) spawnFish(); }, 5000);
+  if (gameMode === 'blitz') { startBlitzTimer(); makeQuestion(); }
+  else if (gameMode === 'videoLock') { $('questionWrap').classList.add('hidden'); videoPlay(); startLockCountdown(); }
+  else { $('lockCountdown').classList.add('hidden'); makeQuestion(); }
+}
+function stopGame() { running = false; isLocked = false; clearTimers(); clearBubbles(); $('shade').classList.remove('locked'); $('questionWrap').classList.add('hidden'); $('lockCountdown').classList.add('hidden'); setFeedback(''); $('startCover').classList.remove('hidden'); }
+function restartGame() { score = 0; streak = 0; maxStreak = 0; solvedCount = 0; updateHUD(); $('gameOverCover').classList.add('hidden'); startGame(); }
+
+$('start').onclick = startGame;
+$('bigStart').onclick = () => { startGame(); $('drawer').classList.remove('open'); $('toggle').textContent = '⌃'; };
+$('restartBtn').onclick = restartGame; $('stop').onclick = stopGame;
+$('reset').onclick = () => { score = 0; streak = 0; maxStreak = 0; solvedCount = 0; updateHUD(); };
+$('toggle').onclick = () => { const open = $('drawer').classList.toggle('open'); $('toggle').textContent = open ? '⌄' : '⌃'; };
+$('full').onclick = () => { if (!document.fullscreenElement) $('stage').requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); };
+
+// Video helpers
+function applyVolume(v) { videoVolume = Number(v); $('volumeValue').textContent = videoVolume + '%'; $('localVideo').volume = videoVolume / 100; if (!usingLocal) sendYouTubeCommand('setVolume', [videoVolume]); }
+function flushYouTubeCommands() { const frame = $('video').querySelector('iframe'); if (!frame || !frame.contentWindow) return; try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytframe' }), '*'); } catch (_) {} while (pendingYtCommands.length) { const { func, args } = pendingYtCommands.shift(); try { frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {} } }
+function sendYouTubeCommand(func, args = []) { const frame = $('video').querySelector('iframe'); if (!frame || !frame.contentWindow) return; pendingYtCommands.push({ func, args }); if (ytReady) flushYouTubeCommands(); }
+window.addEventListener('message', e => { if (typeof e.data !== 'string') return; try { const d = JSON.parse(e.data); if (d.event === 'onReady' || d.infoDelivery) { ytReady = true; clearTimeout(ytFallbackTimer); flushYouTubeCommands(); } } catch (_) {} });
+function hideLocalCaptions() { const v = $('localVideo'); for (let i = 0; i < v.textTracks.length; i++) v.textTracks[i].mode = 'disabled'; }
+function disableYouTubeCaptions() { sendYouTubeCommand('setOption', ['captions', 'track', {}]); }
+function videoPause() { if (usingLocal) $('localVideo').pause(); else sendYouTubeCommand('pauseVideo'); }
+function videoPlay() { if (usingLocal) { hideLocalCaptions(); $('localVideo').play().then(() => $('mobilePlayPrompt').classList.add('hidden')).catch(() => $('mobilePlayPrompt').classList.remove('hidden')); } else { sendYouTubeCommand('playVideo'); disableYouTubeCaptions(); } }
+$('mobilePlayPrompt').onclick = () => { $('mobilePlayPrompt').classList.add('hidden'); videoPlay(); };
+$('videoPause').onclick = videoPause; $('videoPlay').onclick = () => { if (isLocked) return; $('mobilePlayPrompt').classList.add('hidden'); videoPlay(); };
+$('volume').oninput = e => applyVolume(e.target.value); $('localVideo').volume = videoVolume / 100;
+function extractId(s) { try { const u = new URL(s); if (u.hostname.includes('youtu.be')) return u.pathname.replace(/^\/+/, '').split('/')[0] || null; if (u.searchParams.get('v')) return u.searchParams.get('v'); const m = u.pathname.match(/\/(shorts|embed|live|v)\/([^/?]+)/); return m ? m[2] : null; } catch (_) { return null; } }
+function mountYouTubeIframe(id, useNoCookie = false, allowRetry = true) {
+  clearTimeout(ytFallbackTimer); ytReady = false;
+  const host = useNoCookie ? 'www.youtube-nocookie.com' : 'www.youtube.com';
+  const originParam = (!isLocalFileProtocol && location.origin && location.origin !== 'null') ? '&origin=' + encodeURIComponent(location.origin) : '';
+  const iframe = document.createElement('iframe'); iframe.id = 'ytframe';
+  iframe.src = `https://${host}/embed/${encodeURIComponent(id)}?autoplay=0&controls=1&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}`;
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; iframe.allowFullscreen = true; iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  ytFallbackTimer = setTimeout(() => { if (!ytReady && allowRetry) mountYouTubeIframe(id, !useNoCookie, false); }, 5000);
+  iframe.addEventListener('load', () => { clearTimeout(ytFallbackTimer); ytReady = true; flushYouTubeCommands(); disableYouTubeCaptions(); });
+  $('video').innerHTML = ''; $('video').appendChild(iframe); sendYouTubeCommand('setVolume', [videoVolume]);
+}
+$('load').onclick = () => { const id = extractId($('url').value.trim()); if (!id) return; usingLocal = false; pendingYtCommands = []; $('localVideo').pause(); $('localVideo').style.display = 'none'; $('video').style.display = 'block'; $('mobilePlayPrompt').classList.add('hidden'); mountYouTubeIframe(id, false, true); };
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; clearTimeout(ytFallbackTimer); if (objectUrl) URL.revokeObjectURL(objectUrl); objectUrl = URL.createObjectURL(f); usingLocal = true; $('video').style.display = 'none'; $('video').innerHTML = ''; $('localVideo').src = objectUrl; $('localVideo').volume = videoVolume / 100; $('localVideo').onloadedmetadata = hideLocalCaptions; $('localVideo').style.display = 'block'; $('localVideo').load(); $('mobilePlayPrompt').classList.remove('hidden'); };
+
+window.addEventListener('resize', () => { resizeSnow(); resizeBgCanvas(); });
+buildMulTable(); applyLanguage(); syncModeUI('wordsSpeed'); syncOpUI('div'); syncWordSpeedUI(10000); syncIntervalUI(30); resizeSnow(); resizeBgCanvas();
 </script>
 </body>
 </html>
