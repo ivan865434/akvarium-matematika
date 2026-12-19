@@ -472,17 +472,60 @@ let flakes = [], drifts = [], snowmen = [], snowballs = [], particles = [], rafI
 let rollingBall = null, builtBalls = [], grooves = [];
 const snowmanImg = new Image();
 snowmanImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='250' viewBox='0 0 200 250'>" +
-  "<rect x='74' y='12' width='52' height='26' rx='2' fill='#1e2e3c'/>" +
-  "<rect x='58' y='35' width='84' height='8' rx='2' fill='#273949'/>" +
-  "<circle cx='100' cy='78' r='36' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/>" +
-  "<circle cx='87' cy='72' r='3.5' fill='#142533'/>" +
-  "<circle cx='113' cy='72' r='3.5' fill='#142533'/>" +
-  "<polygon points='100,79 132,84 100,89' fill='#ff7c29'/>" +
-  "<line x1='66' y1='136' x2='24' y2='118' stroke='#6d472b' stroke-width='6' stroke-linecap='round'/>" +
-  "<line x1='134' y1='136' x2='176' y2='118' stroke='#6d472b' stroke-width='6' stroke-linecap='round'/>" +
-  "<circle cx='100' cy='140' r='40' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/>" +
-  "<circle cx='100' cy='204' r='44' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/>" +
+  "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='270' viewBox='0 0 220 270'>" +
+  "<defs>" +
+    "<radialGradient id='snowGrad' cx='35%' cy='30%' r='70%'>" +
+      "<stop offset='0%' stop-color='#ffffff'/>" +
+      "<stop offset='65%' stop-color='#eaf7ff'/>" +
+      "<stop offset='100%' stop-color='#b7dff2'/>" +
+    "</radialGradient>" +
+    "<linearGradient id='hatGrad' x1='0%' y1='0%' x2='100%' y2='0%'>" +
+      "<stop offset='0%' stop-color='#152330'/>" +
+      "<stop offset='45%' stop-color='#2c4459'/>" +
+      "<stop offset='100%' stop-color='#111c26'/>" +
+    "</linearGradient>" +
+    "<linearGradient id='scarfGrad' x1='0%' y1='0%' x2='100%' y2='100%'>" +
+      "<stop offset='0%' stop-color='#ff4b5c'/>" +
+      "<stop offset='100%' stop-color='#c9184a'/>" +
+    "</linearGradient>" +
+    "<linearGradient id='carrotGrad' x1='0%' y1='0%' x2='100%' y2='100%'>" +
+      "<stop offset='0%' stop-color='#ff9f1c'/>" +
+      "<stop offset='100%' stop-color='#e85d04'/>" +
+    "</linearGradient>" +
+  "</defs>" +
+  "<!-- Ветки-руки -->" +
+  "<path d='M68 148 Q42 134 20 116 M39 131 L34 114 M49 137 L54 121' stroke='#6e472b' stroke-width='6' stroke-linecap='round' fill='none'/>" +
+  "<path d='M152 148 Q178 134 200 116 M181 131 L186 114 M171 137 L166 121' stroke='#6e472b' stroke-width='6' stroke-linecap='round' fill='none'/>" +
+  "<!-- Нижний ком -->" +
+  "<circle cx='110' cy='218' r='46' fill='url(#snowGrad)' stroke='#8ecae6' stroke-width='2.5'/>" +
+  "<!-- Средний ком -->" +
+  "<circle cx='110' cy='150' r='39' fill='url(#snowGrad)' stroke='#8ecae6' stroke-width='2.5'/>" +
+  "<!-- Пуговицы -->" +
+  "<circle cx='110' cy='135' r='4.8' fill='#1b2c3a'/>" +
+  "<circle cx='110' cy='153' r='4.8' fill='#1b2c3a'/>" +
+  "<circle cx='110' cy='171' r='4.8' fill='#1b2c3a'/>" +
+  "<!-- Шарф -->" +
+  "<rect x='74' y='107' width='72' height='15' rx='7.5' fill='url(#scarfGrad)' stroke='#9e1138' stroke-width='1.5'/>" +
+  "<path d='M124 119 L142 152 L127 156 L114 122 Z' fill='url(#scarfGrad)' stroke='#9e1138' stroke-width='1.5'/>" +
+  "<line x1='132' y1='154' x2='135' y2='163' stroke='#ff758f' stroke-width='3' stroke-linecap='round'/>" +
+  "<line x1='139' y1='152' x2='142' y2='161' stroke='#ff758f' stroke-width='3' stroke-linecap='round'/>" +
+  "<!-- Голова -->" +
+  "<circle cx='110' cy='83' r='33' fill='url(#snowGrad)' stroke='#8ecae6' stroke-width='2.5'/>" +
+  "<!-- Румянец -->" +
+  "<ellipse cx='88' cy='90' rx='6.5' ry='4' fill='#ff8fa3' opacity='0.55'/>" +
+  "<ellipse cx='132' cy='90' rx='6.5' ry='4' fill='#ff8fa3' opacity='0.55'/>" +
+  "<!-- Глаза и улыбка -->" +
+  "<circle cx='97' cy='77' r='4' fill='#142533'/>" +
+  "<circle cx='98.4' cy='75.5' r='1.4' fill='#ffffff'/>" +
+  "<circle cx='123' cy='77' r='4' fill='#142533'/>" +
+  "<circle cx='124.4' cy='75.5' r='1.4' fill='#ffffff'/>" +
+  "<path d='M98 97 Q110 105 122 97' stroke='#1b2c3a' stroke-width='3' stroke-linecap='round' fill='none'/>" +
+  "<!-- Морковка -->" +
+  "<polygon points='110,83 145,89 110,95' fill='url(#carrotGrad)' stroke='#c44500' stroke-width='1.2' stroke-linejoin='round'/>" +
+  "<!-- Цилиндр с лентой -->" +
+  "<rect x='82' y='18' width='56' height='34' rx='5' fill='url(#hatGrad)'/>" +
+  "<rect x='82' y='43' width='56' height='9' fill='#ff4b5c'/>" +
+  "<ellipse cx='110' cy='53' rx='48' ry='7.5' fill='url(#hatGrad)'/>" +
   "</svg>"
 );
 let snowmanImgLoaded = false;
@@ -761,17 +804,20 @@ function drawSnowman(sm) {
   const s = (sm.scale || 1) * (0.65 + 0.35 * sm.pop);
   ctx.scale(s, s);
 
-  const w = 152;
-  const h = 190;
+  const w = 166;
+  const h = 204;
 
-  // Ровная тень строго по центру основания
-  ctx.fillStyle = 'rgba(15, 55, 82, 0.25)';
+  // Мягкое свечение и ровная тень строго по центру основания
+  ctx.fillStyle = 'rgba(12, 48, 76, 0.30)';
   ctx.beginPath();
-  ctx.ellipse(0, 0, 44, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 1, 52, 9, 0, 0, Math.PI * 2);
   ctx.fill();
 
   if (snowmanImgLoaded) {
+    ctx.shadowColor = 'rgba(150, 228, 255, 0.35)';
+    ctx.shadowBlur = 12;
     ctx.drawImage(snowmanImg, -w / 2, -h + 4, w, h);
+    ctx.shadowBlur = 0;
   } else {
     ctx.fillStyle = '#f4fbff';
     ctx.strokeStyle = '#9ed7f0';
