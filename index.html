@@ -274,6 +274,13 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
         </div>
         <div class="setting-item">
           <div>
+            <strong id="lblFishToggle">🐠 Показывать рыбок</strong>
+            <small id="descFishToggle">Анимация плавающих рыбок на фоне</small>
+          </div>
+          <label class="switch"><input type="checkbox" id="fishEnabled" checked><span class="slider"></span></label>
+        </div>
+        <div class="setting-item">
+          <div>
             <strong id="lblSnowToggle">❄️ Включить снег</strong>
             <small id="descSnowToggle">Снегопад, сугробы, скатывание снеговиков и снежки</small>
           </div>
@@ -402,6 +409,7 @@ const I18N = {
     settingsTitle: '⚙️ Настройки', doneBtn: '✓ Готово',
     lblBgTheme: '🖼️ Фон сцены', descBgTheme: 'Выключи видео или выбери зимний фон',
     bgOpts: { none: 'Видео / стандарт', aurora: 'Северное сияние', sunset: 'Зимний закат', village: 'Фонари и лес' },
+    lblFishToggle: '🐠 Показывать рыбок', descFishToggle: 'Анимация плавающих рыбок на фоне',
     lblSnowToggle: '❄️ Включить снег', descSnowToggle: 'Снегопад, сугробы, скатывание снеговиков и снежки',
     lblSnowInteractive: '🧤 Интерактив на экране', descSnowInteractive: 'Кидать снежки, катать комы и убирать снег',
     lblWordHints: '💡 Подсказка перевода', descWordHints: 'Показывать перевод слова во время набора',
@@ -447,6 +455,7 @@ const I18N = {
     settingsTitle: '⚙️ Settings', doneBtn: '✓ Done',
     lblBgTheme: '🖼️ Scene Background', descBgTheme: 'Hide video or pick a winter backdrop',
     bgOpts: { none: 'Video / default', aurora: 'Aurora', sunset: 'Winter Sunset', village: 'Lanterns & Forest' },
+    lblFishToggle: '🐠 Show Fish', descFishToggle: 'Animated swimming fish in the background',
     lblSnowToggle: '❄️ Enable Snow', descSnowToggle: 'Snowfall, drifts, rolled snowmen & snowballs',
     lblSnowInteractive: '🧤 Screen Snow Tools', descSnowInteractive: 'Throw snowballs, roll snowballs & shovel drifts',
     lblWordHints: '💡 Translation Hint', descWordHints: 'Show word translation while typing',
@@ -650,7 +659,8 @@ function setBgTheme(theme) {
   }
 }
 
-// Snow & rolling snowman state
+// Fish & Snow & rolling snowman state
+let fishEnabled = true;
 let snowEnabled = false, snowInteractive = true, wordHintsEnabled = true, snowDensity = 'normal', snowTool = 'throw';
 const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
 let flakes = [], drifts = [], snowmen = [], snowballs = [], particles = [], rafId = null, isDraggingShovel = false;
@@ -756,6 +766,7 @@ function applyLanguage() {
   $('lblBgTheme').textContent = d.lblBgTheme; $('descBgTheme').textContent = d.descBgTheme;
   $('bgTheme').innerHTML = Object.entries(d.bgOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('bgTheme').value = bgTheme;
+  $('lblFishToggle').textContent = d.lblFishToggle; $('descFishToggle').textContent = d.descFishToggle;
   $('lblSnowToggle').textContent = d.lblSnowToggle; $('descSnowToggle').textContent = d.descSnowToggle;
   $('lblSnowInteractive').textContent = d.lblSnowInteractive; $('descSnowInteractive').textContent = d.descSnowInteractive;
   $('lblWordHints').textContent = d.lblWordHints; $('descWordHints').textContent = d.descWordHints;
@@ -785,6 +796,14 @@ function applyLanguage() {
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => btn.onclick = () => { lang = btn.dataset.lang; applyLanguage(); });
+
+function clearFish() { $('fishLayer').querySelectorAll('.fish').forEach(f => f.remove()); }
+function setFishEnabled(on) {
+  fishEnabled = Boolean(on);
+  $('fishEnabled').checked = fishEnabled;
+  if (!fishEnabled) clearFish();
+  else if (running) spawnFish();
+}
 
 // Snow engine
 function resizeSnow() {
@@ -1163,6 +1182,7 @@ $('openSettingsDrawer').onclick = () => { $('drawer').classList.remove('open'); 
 $('closeSettingsBtn').onclick = closeSettings; $('saveSettingsBtn').onclick = closeSettings;
 $('settingsCover').addEventListener('click', e => { if (e.target === $('settingsCover')) closeSettings(); });
 $('bgTheme').onchange = e => setBgTheme(e.target.value);
+$('fishEnabled').onchange = e => setFishEnabled(e.target.checked);
 $('snowEnabled').onchange = e => setSnowEnabled(e.target.checked);
 $('snowInteractive').onchange = e => { snowInteractive = e.target.checked; updateSnowDockVisibility(); };
 $('wordHintsEnabled').onchange = e => { wordHintsEnabled = e.target.checked; updateWordHint(); };
@@ -1348,17 +1368,17 @@ function startLockCountdown() {
 }
 function lockVideoAndAsk() { clearInterval(lockTimerInterval); isLocked = true; $('mobilePlayPrompt').classList.add('hidden'); videoPause(); $('shade').classList.add('locked'); $('lockCountdown').textContent = t().locked; makeQuestion(); }
 function unlockVideoAndResume() { isLocked = false; $('shade').classList.remove('locked'); $('questionWrap').classList.add('hidden'); setTimeout(() => setFeedback(''), 1100); videoPlay(); startLockCountdown(); }
-function spawnFish() { if (!running) return; const f = document.createElement('div'); f.className = 'fish'; f.textContent = ['🐠', '🐟', '🐡'][Math.floor(Math.random() * 3)]; f.style.top = (45 + Math.random() * 42) + '%'; f.style.setProperty('--dur', (12 + Math.random() * 10) + 's'); f.style.setProperty('--flip', Math.random() > 0.5 ? 1 : -1); $('fishLayer').appendChild(f); setTimeout(() => f.remove(), 23000); }
+function spawnFish() { if (!running || !fishEnabled) return; const f = document.createElement('div'); f.className = 'fish'; f.textContent = ['🐠', '🐟', '🐡'][Math.floor(Math.random() * 3)]; f.style.top = (45 + Math.random() * 42) + '%'; f.style.setProperty('--dur', (12 + Math.random() * 10) + 's'); f.style.setProperty('--flip', Math.random() > 0.5 ? 1 : -1); $('fishLayer').appendChild(f); setTimeout(() => f.remove(), 23000); }
 
 function startGame() {
   if (running) return; running = true; isLocked = false; solvedCount = 0; sessionStartMs = Date.now();
   $('startCover').classList.add('hidden'); $('gameOverCover').classList.add('hidden'); $('shade').classList.remove('locked'); setFeedback('');
-  clearTimers(); clearBubbles(); updateHUD(); spawnFish(); fishTimer = setInterval(() => { if (running) spawnFish(); }, 5000);
+  clearTimers(); clearBubbles(); clearFish(); updateHUD(); spawnFish(); fishTimer = setInterval(() => { if (running) spawnFish(); }, 5000);
   if (gameMode === 'blitz') { startBlitzTimer(); makeQuestion(); }
   else if (gameMode === 'videoLock') { $('questionWrap').classList.add('hidden'); videoPlay(); startLockCountdown(); }
   else { $('lockCountdown').classList.add('hidden'); makeQuestion(); }
 }
-function stopGame() { running = false; isLocked = false; clearTimers(); clearBubbles(); $('shade').classList.remove('locked'); $('questionWrap').classList.add('hidden'); $('lockCountdown').classList.add('hidden'); setFeedback(''); $('startCover').classList.remove('hidden'); }
+function stopGame() { running = false; isLocked = false; clearTimers(); clearBubbles(); clearFish(); $('shade').classList.remove('locked'); $('questionWrap').classList.add('hidden'); $('lockCountdown').classList.add('hidden'); setFeedback(''); $('startCover').classList.remove('hidden'); }
 function restartGame() { score = 0; streak = 0; maxStreak = 0; solvedCount = 0; updateHUD(); $('gameOverCover').classList.add('hidden'); startGame(); }
 
 $('start').onclick = startGame;
