@@ -135,8 +135,26 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
 @media(max-width:600px){
   .mode-switch,.row-actions{grid-template-columns:1fr}
   .mul-columns{grid-template-columns:repeat(2,1fr)}
-  #snowDock{bottom:max(62px,calc(env(safe-area-inset-bottom) + 54px));padding:5px 6px;gap:4px}
-  .snow-tool{padding:6px 8px;font-size:11.5px}
+  #hud{top:max(6px,env(safe-area-inset-top));left:8px;right:8px;gap:5px}
+  .pill,button.hud-btn{padding:5px 9px;font-size:11.5px}
+  .lang-btn{padding:4px 7px;font-size:11px}
+  #questionWrap{top:11%;gap:6px;width:96vw}
+  #question{padding:8px 16px;border-radius:18px;font-size:clamp(22px,7vw,32px)}
+  #wordHint{font-size:12px;padding:3px 10px}
+  #lockBadge{font-size:11.5px;padding:4px 10px}
+  #typingBox{padding:9px 10px;border-radius:16px;gap:7px;width:100%}
+  #typingDisplay{min-height:46px;padding:6px 10px;gap:5px}
+  #typingDisplay .typed-char{min-width:30px;height:36px;font-size:20px}
+  .numpad{gap:5px;width:100%;max-width:360px}
+  .numpad button{padding:11px 6px;font-size:16px;min-height:44px}
+  .alpha-pad{gap:4px;max-width:100%}
+  .alpha-pad button{min-width:29px;height:36px;padding:0 4px;font-size:12.5px}
+  .bubble{min-width:64px;height:58px;font-size:18px}
+  #snowDock{bottom:max(58px,calc(env(safe-area-inset-bottom) + 50px));padding:5px 6px;gap:4px}
+  .snow-tool{padding:7px 9px;font-size:11.5px;min-height:36px}
+  #feedback{top:auto;bottom:max(116px,calc(env(safe-area-inset-bottom) + 108px));font-size:15px;padding:8px 14px}
+  #toggle{width:62px;height:38px;font-size:22px}
+  #drawer{padding:14px 12px max(64px,calc(env(safe-area-inset-bottom) + 56px))}
 }
 </style>
 </head>
@@ -632,8 +650,9 @@ function finishRollingBall() {
   const prev = builtBalls[builtBalls.length - 1];
   const dx = Math.abs(ball.x - prev.x);
   const dy = prev.y - ball.y; // положительное, если ком выше предыдущего
-  const toleranceX = Math.max(58, prev.r * 2.1);
-  const isStackedOnTop = dx <= toleranceX && dy >= prev.r * 0.45 && ball.y < prev.y;
+  const isMobile = window.innerWidth <= 600;
+  const toleranceX = Math.max(isMobile ? 72 : 58, prev.r * (isMobile ? 2.5 : 2.1));
+  const isStackedOnTop = dx <= toleranceX && dy >= prev.r * (isMobile ? 0.35 : 0.45) && ball.y < prev.y;
 
   if (!isStackedOnTop) {
     // Оставляем ком лежать на сугробе рядом, но НЕ засчитываем как постановку друг на друга
@@ -802,19 +821,31 @@ function setSnowEnabled(on) {
   }
 }
 
+let activePointerId = null;
 canvas.addEventListener('pointerdown', e => {
   if (!snowEnabled || !snowInteractive) return;
+  if (activePointerId !== null) return;
+  activePointerId = e.pointerId;
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
   const x = e.clientX, y = e.clientY;
   if (snowTool === 'shovel') { isDraggingShovel = true; shovelAt(x, y); }
   else if (snowTool === 'snowman') { startRollingBall(x, y); }
   else { throwSnowballTo(x, y); }
 });
 canvas.addEventListener('pointermove', e => {
-  if (!snowEnabled || !snowInteractive) return;
+  if (!snowEnabled || !snowInteractive || e.pointerId !== activePointerId) return;
   if (isDraggingShovel && snowTool === 'shovel') shovelAt(e.clientX, e.clientY);
   else if (rollingBall && snowTool === 'snowman') updateRollingBall(e.clientX, e.clientY);
 });
-window.addEventListener('pointerup', () => { isDraggingShovel = false; if (rollingBall) finishRollingBall(); });
+function releasePointer(e) {
+  if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+  activePointerId = null;
+  isDraggingShovel = false;
+  if (rollingBall) finishRollingBall();
+}
+canvas.addEventListener('pointerup', releasePointer);
+canvas.addEventListener('pointercancel', releasePointer);
+window.addEventListener('pointerup', releasePointer);
 
 document.querySelectorAll('.snow-tool[data-tool]').forEach(btn => btn.onclick = () => {
   snowTool = btn.dataset.tool;
