@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Аквариум математики</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#031321;color:#fff;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
-#stage{position:fixed;inset:0;background:#031321;overflow:hidden}
+html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#031321;color:#fff;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;width:100%;height:100dvh;background:#031321;overflow:hidden}
 #video,#localVideo{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#031321;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 #video{pointer-events:none;z-index:0}
 #localVideo{display:none;z-index:0}
@@ -19,38 +19,38 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#031321;col
 @keyframes drift{0%{transform:translate(var(--x0),0) rotate(0)}100%{transform:translate(var(--x1),-115vh) rotate(20deg);opacity:.25}}
 .fish{position:absolute;z-index:2;pointer-events:none;font-size:35px;filter:drop-shadow(0 3px 4px #001);animation:swim var(--dur) linear forwards}
 @keyframes swim{from{transform:translateX(-15vw) scaleX(var(--flip))}to{transform:translateX(115vw) scaleX(var(--flip))}}
-#hud{position:absolute;z-index:6;top:env(safe-area-inset-top,12px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;pointer-events:none}
-.hud-group{display:flex;gap:8px;align-items:center;pointer-events:auto}
+#hud{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;pointer-events:none}
+.hud-group{display:flex;gap:8px;align-items:center;pointer-events:auto;flex-wrap:wrap}
 .pill{background:#001d2bc9;border:1px solid #8ceaff66;border-radius:18px;padding:8px 13px;font-weight:bold;font-size:14px;text-shadow:0 1px 3px #000}
 .pill.timer-pill{border-color:#ffd966aa;color:#ffe699}
 button.hud-btn{background:#00364ddd;border:1px solid #8ceaff88;border-radius:18px;padding:8px 13px;font-weight:bold;font-size:14px;color:#dff8ff;cursor:pointer;text-shadow:0 1px 3px #000;transition:background .15s,transform .12s}
 button.hud-btn:hover{background:#086c8e}
 button.hud-btn:active{transform:scale(.96)}
 #questionWrap{position:absolute;z-index:5;pointer-events:none;top:16%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;max-width:92vw}
-#question{text-align:center;padding:14px 26px;border:2px solid #b7f4ff;border-radius:25px;background:#002a40cc;box-shadow:0 0 28px #16cfff66;font-size:clamp(28px,5vw,52px);font-weight:900;text-shadow:0 3px 5px #001}
-#lockBadge{background:#ff9f43dd;color:#081822;font-weight:900;font-size:14px;padding:6px 14px;border-radius:16px;box-shadow:0 2px 12px #0006;letter-spacing:.3px}
+#question{text-align:center;padding:14px 26px;border:2px solid #b7f4ff;border-radius:25px;background:#002a40cc;box-shadow:0 0 28px #16cfff66;font-size:clamp(28px,5vw,52px);font-weight:900;text-shadow:0 3px 5px #001;white-space:nowrap}
+#lockBadge{background:#ff9f43dd;color:#081822;font-weight:900;font-size:14px;padding:6px 14px;border-radius:16px;box-shadow:0 2px 12px #0006;letter-spacing:.3px;text-align:center}
 #progressTrack{width:min(320px,82vw);height:10px;border-radius:999px;background:#001d2bcc;border:1px solid #8ceaff66;overflow:hidden;box-shadow:0 2px 10px #0006}
 #progressBar{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#21e6c1,#ffd966,#ff6b6b);transform-origin:left center;transition:width 0.1s linear}
-#feedback{position:absolute;z-index:7;pointer-events:none;left:50%;top:37%;transform:translateX(-50%);font-size:clamp(18px,3vw,28px);font-weight:bold;text-shadow:0 2px 6px #000;text-align:center}
-#toggle{position:absolute;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:64px;height:42px;border:1px solid #b7efff99;border-radius:24px;background:#00364ddd;color:#fff;font-size:25px;box-shadow:0 4px 20px #0008;cursor:pointer}
-#drawer{position:absolute;z-index:19;left:0;right:0;bottom:0;padding:16px 14px max(68px,calc(env(safe-area-inset-bottom) + 60px));background:linear-gradient(180deg,#062536f5,#00121ffa);border-top:1px solid #83eaff77;border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .28s ease;max-height:78%;overflow:auto}
+#feedback{position:absolute;z-index:7;pointer-events:none;left:50%;top:37%;transform:translateX(-50%);font-size:clamp(18px,3vw,28px);font-weight:bold;text-shadow:0 2px 6px #000;text-align:center;width:90vw}
+#toggle{position:absolute;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:64px;height:42px;border:1px solid #b7efff99;border-radius:24px;background:#00364ddd;color:#fff;font-size:25px;box-shadow:0 4px 20px #0008;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#drawer{position:absolute;z-index:19;left:0;right:0;bottom:0;padding:16px 14px max(68px,calc(env(safe-area-inset-bottom) + 60px));background:linear-gradient(180deg,#062536f5,#00121ffa);border-top:1px solid #83eaff77;border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .28s ease;max-height:78dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #drawer.open{transform:translateY(0)}
 .controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center}
-button,.filelabel{border:0;border-radius:12px;padding:11px 15px;background:#087da0;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;transition:transform .12s,background .15s}
+button,.filelabel{border:0;border-radius:12px;padding:11px 15px;background:#087da0;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;transition:transform .12s,background .15s;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button.secondary{background:#245064}
 button.accent{background:#09a8c9}
 button:active{transform:scale(.97)}
 input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cde2;border-radius:10px;background:#eafaff;color:#08212c;font-size:15px;font-weight:bold}
 #url{flex:1;min-width:200px;font-weight:normal}
 #status{color:#c6efff;text-align:center;font-size:13px;margin:10px 0 0}
-.overlay{position:absolute;z-index:15;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#00121cb8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.overlay{position:absolute;z-index:15;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#00121cb8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow-y:auto}
 #tableCover{z-index:25}
-.card{width:min(420px,94vw);background:linear-gradient(180deg,#072d44ee,#021826f5);border:2px solid #8ceaff77;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 48px #000a}
-.card.wide{width:min(680px,96vw);padding:18px 14px;max-height:92vh;overflow:auto}
+.card{width:min(420px,94vw);background:linear-gradient(180deg,#072d44ee,#021826f5);border:2px solid #8ceaff77;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 48px #000a;margin:auto}
+.card.wide{width:min(680px,96vw);padding:18px 14px;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .card h1,.card h2{margin:0 0 10px;font-size:clamp(24px,5vw,32px);color:#dff8ff;text-shadow:0 2px 6px #000}
 .card p{margin:0 0 16px;color:#bceaff;font-size:15px;line-height:1.45}
 .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 16px}
-.mode-btn{padding:12px 10px;border-radius:14px;border:2px solid #8ceaff44;background:#0a354d;color:#dff8ff;font-size:14px;font-weight:bold;cursor:pointer;line-height:1.3}
+.mode-btn{padding:12px 10px;border-radius:14px;border:2px solid #8ceaff44;background:#0a354d;color:#dff8ff;font-size:14px;font-weight:bold;cursor:pointer;line-height:1.3;flex-direction:column}
 .mode-btn.active{border-color:#2ee6ff;background:#0c6d8e;box-shadow:0 0 18px #1ed7ff55}
 .stat-row{display:flex;justify-content:center;gap:12px;margin:14px 0 18px;flex-wrap:wrap}
 .stat-box{background:#001926;border:1px solid #8ceaff55;border-radius:14px;padding:10px 16px;min-width:110px}
@@ -60,7 +60,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 .hidden{display:none!important}
 #video iframe{width:100%;height:100%;border:0;pointer-events:none}
 
-/* Стили таблицы умножения столбиками (как на тетрадке) */
 .table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .table-header h2{margin:0;font-size:clamp(18px,4vw,24px);text-align:left}
 .close-btn{padding:7px 12px;border-radius:12px;background:#245064;font-size:16px}
@@ -72,13 +71,61 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 .mul-row.active{background:#21e6c1;color:#021826;font-weight:900}
 .mul-preview{margin-top:12px;padding:10px 14px;border-radius:14px;background:#002a40;border:1px solid #8ceaff66;font-size:clamp(18px,4vw,24px);font-weight:900;color:#ffe699;min-height:46px;display:flex;align-items:center;justify-content:center}
 
+/* Автоматическая адаптация под смартфоны (портретная ориентация) */
 @media(max-width:600px){
-  #questionWrap{top:19%}
-  #question{font-size:32px;padding:12px 20px}
-  .pill,button.hud-btn{font-size:12px;padding:6px 10px}
-  #drawer{max-height:82%}
-  .bubble{min-width:70px;height:62px;font-size:20px}
-  .mul-columns{grid-template-columns:repeat(2,1fr);gap:8px}
+  #hud{top:max(8px,env(safe-area-inset-top));left:8px;right:8px;gap:6px}
+  .hud-group{gap:5px}
+  .pill,button.hud-btn{font-size:12px;padding:6px 9px;border-radius:14px}
+  #questionWrap{top:15%;gap:7px}
+  #question{font-size:28px;padding:10px 18px;border-radius:20px}
+  #lockBadge{font-size:12px;padding:5px 10px}
+  #progressTrack{height:8px;width:76vw}
+  #feedback{top:35%;font-size:18px}
+  .bubble{min-width:62px;height:56px;padding:0 12px;font-size:19px}
+  .fish{font-size:28px}
+  .card{padding:18px 14px;border-radius:20px}
+  .card h1,.card h2{font-size:22px;margin-bottom:6px}
+  .card p{font-size:13px;margin-bottom:12px}
+  .mode-switch{gap:8px;margin:10px 0 12px}
+  .mode-btn{padding:10px 8px;font-size:13px;border-radius:12px}
+  .big-btn{font-size:17px;padding:12px 16px;border-radius:14px}
+  .stat-row{gap:8px;margin:10px 0 14px}
+  .stat-box{padding:8px 12px;min-width:95px}
+  .stat-box strong{font-size:19px}
+  #toggle{width:54px;height:36px;font-size:21px;bottom:max(8px,env(safe-area-inset-bottom))}
+  #drawer{padding:12px 10px max(54px,calc(env(safe-area-inset-bottom) + 48px));max-height:75dvh}
+  .controls{gap:6px}
+  button,.filelabel{padding:8px 11px;font-size:13px;border-radius:10px}
+  input,select{padding:8px 10px;font-size:13px;border-radius:9px}
+  #url{min-width:100%;flex-basis:100%}
+  #status{font-size:11px;margin-top:8px}
+  .mul-columns{grid-template-columns:repeat(2,1fr);gap:7px}
+  .mul-col{padding:6px 8px}
+  .mul-row{padding:4px 5px;font-size:13px}
+  .mul-preview{font-size:18px;min-height:40px;padding:8px 10px}
+}
+
+/* Для совсем узких экранов (например, iPhone SE) */
+@media(max-width:360px){
+  .pill,button.hud-btn{font-size:11px;padding:5px 8px}
+  #question{font-size:24px;padding:8px 14px}
+  .bubble{min-width:56px;height:50px;font-size:17px}
+  .mode-switch{grid-template-columns:1fr}
+  .mul-columns{grid-template-columns:1fr}
+}
+
+/* Адаптация при повороте телефона горизонтально (альбомная ориентация) */
+@media(max-height:460px){
+  #questionWrap{top:12%;gap:5px}
+  #question{font-size:24px;padding:8px 16px}
+  #feedback{top:38%;font-size:16px}
+  .card{padding:14px 16px;max-height:92dvh;overflow-y:auto}
+  .card h1,.card h2{font-size:20px;margin-bottom:4px}
+  .card p{font-size:12px;margin-bottom:8px}
+  .mode-switch{margin:8px 0}
+  .mode-btn{padding:8px;font-size:12px}
+  .big-btn{font-size:15px;padding:10px 14px}
+  .bubble{min-width:58px;height:52px;font-size:18px}
 }
 </style>
 </head>
@@ -89,7 +136,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   <div id="shade"></div>
   <div id="fishLayer"></div>
 
-  <!-- Верхняя панель HUD -->
   <div id="hud">
     <div class="hud-group">
       <div class="pill" id="score">⭐ 0</div>
@@ -101,7 +147,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     </div>
   </div>
 
-  <!-- Пример и полоса прогресса -->
   <div id="questionWrap" class="hidden">
     <div id="lockBadge" class="hidden">🔒 Реши пример, чтобы продолжить видео</div>
     <div id="question">2 × 2 = ?</div>
@@ -109,7 +154,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   </div>
   <div id="feedback"></div>
 
-  <!-- Стартовый экран с выбором режима -->
   <div id="startCover" class="overlay">
     <div class="card">
       <h1>🐠 Аквариум математики</h1>
@@ -118,8 +162,8 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
         <button type="button" class="mode-btn active" data-mode="normal">🎯 Обычный<br><small style="font-weight:normal;opacity:.85">Примеры на время</small></button>
         <button type="button" class="mode-btn" data-mode="videoLock">🎬 Видео с блокировкой<br><small style="font-weight:normal;opacity:.85">Пауза и проверка</small></button>
       </div>
-      <div id="startIntervalRow" class="hidden" style="margin-bottom:14px">
-        <label style="font-size:14px;color:#bceaff;margin-right:8px">Блокировать каждые:</label>
+      <div id="startIntervalRow" class="hidden" style="margin-bottom:12px">
+        <label style="font-size:13px;color:#bceaff;margin-right:6px">Блокировать каждые:</label>
         <select id="startLockInterval">
           <option value="15">15 секунд</option>
           <option value="30" selected>30 секунд</option>
@@ -129,11 +173,10 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
         </select>
       </div>
       <button id="bigStart" class="big-btn">▶ Начать игру</button>
-      <button type="button" id="openTableStart" class="secondary" style="width:100%;margin-top:10px;border-radius:14px">📊 Таблица умножения</button>
+      <button type="button" id="openTableStart" class="secondary" style="width:100%;margin-top:8px;border-radius:14px">📊 Таблица умножения</button>
     </div>
   </div>
 
-  <!-- Экран проигрыша -->
   <div id="gameOverCover" class="overlay hidden">
     <div class="card">
       <h2 style="color:#ff8a8a">Вы пропустили пример!</h2>
@@ -146,7 +189,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     </div>
   </div>
 
-  <!-- Окно с таблицей умножения столбиками -->
   <div id="tableCover" class="overlay hidden">
     <div class="card wide">
       <div class="table-header">
@@ -158,7 +200,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     </div>
   </div>
 
-  <!-- Выдвижная панель настроек -->
   <div id="drawer">
     <div class="controls">
       <select id="gameMode" title="Режим игры">
@@ -182,27 +223,27 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
       <button class="secondary" id="openTableDrawer">📊 Таблица</button>
       <button class="secondary" id="videoPlay">▶ Включить видео</button>
       <button class="secondary" id="videoPause">Ⅱ Пауза видео</button>
-      <label class="pill" for="volume" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <label class="pill" for="volume" style="display:flex;align-items:center;gap:6px;cursor:pointer">
         🔊 <span id="volumeValue">70%</span>
-        <input id="volume" type="range" min="0" max="100" value="70" style="width:110px;padding:0;accent-color:#21c9ed">
+        <input id="volume" type="range" min="0" max="100" value="70" style="width:90px;padding:0;accent-color:#21c9ed">
       </label>
       <button class="secondary" id="full">⛶ Полный экран</button>
-      <input id="url" placeholder="Вставь ссылку YouTube">
+      <input id="url" placeholder="Вставь ссылку YouTube (работает по http/https)">
       <button id="load">Загрузить видео</button>
       <label class="filelabel">Выбрать видеофайл<input id="file" type="file" accept="video/*" hidden></label>
       <button class="secondary" id="reset">Сбросить очки</button>
     </div>
-    <div id="status">Видео — фон игры. Кнопки можно скрыть стрелкой снизу.</div>
+    <div id="status">Видео работает без .bat через «Выбрать видеофайл». Для YouTube нужен http/https.</div>
   </div>
   <button id="toggle" aria-label="Показать или скрыть кнопки">⌃</button>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
+const isFileProtocol = location.protocol === 'file:';
 
-// Настройки и состояние
-const QUESTION_DURATION = 9500; // 9.5 секунд на ответ в обычном режиме
-let gameMode = 'normal'; // 'normal' | 'videoLock'
+const QUESTION_DURATION = 9500;
+let gameMode = 'normal';
 let lockIntervalSec = 30;
 let running = false;
 let isLocked = false;
@@ -223,6 +264,8 @@ let fishTimer = null;
 let usingLocal = false;
 let objectUrl = null;
 let videoVolume = 70;
+let ytReady = false;
+let pendingYtCommands = [];
 
 function setStatus(s) { $('status').textContent = s; }
 
@@ -248,7 +291,6 @@ function formatTime(sec) {
   return m > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${s}с`;
 }
 
-// Построение таблицы умножения столбиками (как сзади у тетрадки)
 function buildMulTable() {
   const container = $('mulColumns');
   let html = '';
@@ -304,7 +346,6 @@ $('tableCover').addEventListener('click', e => {
   if (e.target === $('tableCover')) closeTable();
 });
 
-// Синхронизация переключателя режима между стартовым экраном и панелью настроек
 function syncModeUI(mode) {
   gameMode = mode;
   $('gameMode').value = mode;
@@ -340,7 +381,6 @@ $('lockInterval').onchange = e => {
   }
 };
 
-// Генерация вопроса и пузырьков
 function makeQuestion() {
   clearBubbles();
   const mode = $('mode').value;
@@ -367,10 +407,10 @@ function makeQuestion() {
   while (answers.size < 4) {
     answers.add(Math.max(0, ans + Math.floor(Math.random() * 15) - 7));
   }
-  const slots = [12, 34, 56, 78];
+  const isMobile = window.innerWidth <= 600;
+  const slots = isMobile ? [8, 30, 52, 74] : [12, 34, 56, 78];
   [...answers].sort(() => Math.random() - 0.5).forEach((n, idx) => spawnBubble(n, slots[idx]));
 
-  // Таймер пропуска примера работает только в обычном режиме
   if (gameMode === 'normal') {
     $('lockBadge').classList.add('hidden');
     $('progressTrack').classList.remove('hidden');
@@ -420,7 +460,8 @@ function spawnBubble(n, baseLeft) {
   el.type = 'button';
   el.className = 'bubble';
   el.textContent = n;
-  const drift = Math.random() * 16 - 8;
+  const isMobile = window.innerWidth <= 600;
+  const drift = isMobile ? (Math.random() * 8 - 4) : (Math.random() * 16 - 8);
   el.style.left = baseLeft + 'vw';
   el.style.bottom = '-75px';
   el.style.setProperty('--x0', '0px');
@@ -465,7 +506,6 @@ function handleAnswer(n) {
   }
 }
 
-// Логика режима «Видео с блокировкой»
 function startLockCountdown() {
   clearInterval(lockTimerInterval);
   lockRemainingSec = lockIntervalSec;
@@ -560,7 +600,6 @@ function restartGame() {
   startGame();
 }
 
-// Кнопки управления
 $('start').onclick = startGame;
 $('bigStart').onclick = () => {
   startGame();
@@ -585,18 +624,42 @@ $('full').onclick = () => {
   }
 };
 
-// Видео и громкость
 function applyVolume(value) {
   videoVolume = Number(value);
   $('volumeValue').textContent = videoVolume + '%';
   $('localVideo').volume = videoVolume / 100;
   if (!usingLocal) sendYouTubeCommand('setVolume', [videoVolume]);
 }
+
+function flushYouTubeCommands() {
+  const frame = $('video').querySelector('iframe');
+  if (!frame || !frame.contentWindow) return;
+  while (pendingYtCommands.length) {
+    const { func, args } = pendingYtCommands.shift();
+    try {
+      frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+    } catch (_) {}
+  }
+}
+
 function sendYouTubeCommand(func, args = []) {
   const frame = $('video').querySelector('iframe');
-  if (!frame) return;
-  frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+  if (!frame || !frame.contentWindow) return;
+  pendingYtCommands.push({ func, args });
+  if (ytReady) flushYouTubeCommands();
 }
+
+window.addEventListener('message', event => {
+  if (typeof event.data !== 'string') return;
+  try {
+    const data = JSON.parse(event.data);
+    if (data.event === 'onReady' || data.infoDelivery) {
+      ytReady = true;
+      flushYouTubeCommands();
+    }
+  } catch (_) {}
+});
+
 function hideLocalCaptions() {
   const v = $('localVideo');
   for (let i = 0; i < v.textTracks.length; i++) v.textTracks[i].mode = 'disabled';
@@ -643,12 +706,22 @@ function extractId(s) {
 $('load').onclick = () => {
   const id = extractId($('url').value.trim());
   if (!id) { setStatus('Вставь правильную ссылку YouTube.'); return; }
+  if (isFileProtocol) {
+    setStatus('Страница открыта через file:// — YouTube может блокировать плеер. Для работы без .bat выбери локальный видеофайл.');
+  }
   usingLocal = false;
+  ytReady = false;
+  pendingYtCommands = [];
   $('localVideo').style.display = 'none';
   $('video').style.display = 'block';
-  $('video').innerHTML = `<iframe id="ytframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=0&controls=0&disablekb=1&rel=0&modestbranding=1&cc_load_policy=0&cc=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  setStatus('Видео загружено. Громкость регулируется ползунком в панели кнопок.');
-  setTimeout(() => { sendYouTubeCommand('setVolume', [videoVolume]); disableYouTubeCaptions(); }, 700);
+  const originParam = isFileProtocol ? '' : `&origin=${encodeURIComponent(location.origin)}`;
+  $('video').innerHTML = `<iframe id="ytframe" src="https://youtube-nocookie.com{encodeURIComponent(id)}?autoplay=0&controls=0&disablekb=1&rel=0&modestbranding=1&cc_load_policy=0&cc=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  setStatus(isFileProtocol
+    ? 'Пробуем загрузить YouTube через file://. Если будет ошибка, используй «Выбрать видеофайл».'
+    : 'Видео загружено. Громкость регулируется ползунком в панели кнопок.');
+  sendYouTubeCommand('setVolume', [videoVolume]);
+  disableYouTubeCaptions();
+  setTimeout(() => { ytReady = true; flushYouTubeCommands(); }, 1200);
 };
 
 $('file').onchange = e => {
@@ -664,14 +737,13 @@ $('file').onchange = e => {
   $('localVideo').onloadedmetadata = hideLocalCaptions;
   $('localVideo').style.display = 'block';
   $('localVideo').load();
-  setStatus('Видео с устройства загружено. Нажми «Включить видео».');
+  setStatus('Локальное видео загружено (работает без .bat). Нажми «Включить видео».');
 };
 
 $('mode').onchange = () => {
   if (running && (gameMode === 'normal' || isLocked)) makeQuestion();
 };
 
-// Инициализация UI
 buildMulTable();
 syncModeUI('normal');
 syncIntervalUI(30);
