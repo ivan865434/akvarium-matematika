@@ -109,7 +109,7 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     <div class="hud-group">
       <div class="pill" id="score">⭐ 0</div>
       <div class="pill" id="streak">🔥 Серия: 0</div>
-      <div class="pill hidden" id="speedPill">⚡ 0/мин</div>
+      <div class="pill" id="speedPill">⚡ 0/мин</div>
     </div>
     <div class="hud-group">
       <div class="pill timer-pill hidden" id="lockCountdown">⏱ 30с</div>
@@ -121,7 +121,7 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
     <div id="lockBadge" class="hidden">🔒 Реши пример, чтобы продолжить видео</div>
     <div id="question">2 × 2 = ?</div>
     <div id="progressTrack"><div id="progressBar"></div></div>
-    <div id="typingBox" class="hidden">
+    <div id="typingBox">
       <div id="typingDisplay">_</div>
       <div class="numpad" id="numpad">
         <button type="button" data-d="1">1</button>
@@ -144,18 +144,18 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   <div id="startCover" class="overlay">
     <div class="card">
       <h1>🐠 Умные развлечения</h1>
-      <p>Выбери режим, действие и проверь скорость</p>
+      <p>Быстрый набор ответа на скорость или пузыри</p>
       <div class="mode-switch">
-        <button type="button" class="mode-btn active" data-mode="normal">🎯 Обычный<br><small style="font-weight:normal;opacity:.85">Пузыри на время</small></button>
+        <button type="button" class="mode-btn active" data-mode="typingSpeed">⌨️ Писание на скорость<br><small style="font-weight:normal;opacity:.85">Ввод ответа + темп</small></button>
         <button type="button" class="mode-btn" data-mode="blitz">⚡ Блиц 60с<br><small style="font-weight:normal;opacity:.85">Максимум за минуту</small></button>
-        <button type="button" class="mode-btn" data-mode="typingSpeed">⌨️ Писание на скорость<br><small style="font-weight:normal;opacity:.85">Ввод ответа + темп</small></button>
+        <button type="button" class="mode-btn" data-mode="normal">🎯 Обычный<br><small style="font-weight:normal;opacity:.85">Пузыри на время</small></button>
         <button type="button" class="mode-btn" data-mode="videoLock">🎬 Видео с блокировкой<br><small style="font-weight:normal;opacity:.85">Пауза и проверка</small></button>
       </div>
       <div class="op-row">
         <label style="font-size:13px;color:#bceaff">Действие:</label>
         <select id="startOpMode">
+          <option value="div" selected>Деление (÷)</option>
           <option value="mul">Умножение (×)</option>
-          <option value="div">Деление (÷)</option>
           <option value="add">Сложение (+)</option>
           <option value="sub">Вычитание (−)</option>
         </select>
@@ -202,9 +202,9 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   <div id="drawer">
     <div class="controls">
       <select id="gameMode" title="Режим игры">
-        <option value="normal">Режим: Обычный</option>
+        <option value="typingSpeed" selected>Режим: Писание на скорость</option>
         <option value="blitz">Режим: Блиц 60с</option>
-        <option value="typingSpeed">Режим: Писание на скорость</option>
+        <option value="normal">Режим: Обычный</option>
         <option value="videoLock">Режим: Видео с блокировкой</option>
       </select>
       <select id="lockInterval" title="Интервал блокировки">
@@ -215,8 +215,8 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
         <option value="300">Пауза: 5 мин</option>
       </select>
       <select id="mode" title="Тип примеров">
+        <option value="div" selected>Деление</option>
         <option value="mul">Умножение</option>
-        <option value="div">Деление</option>
         <option value="add">Сложение</option>
         <option value="sub">Вычитание</option>
       </select>
@@ -247,7 +247,7 @@ const isLocalFileProtocol = location.protocol === 'file:' || location.protocol =
 const QUESTION_DURATION = 9500;
 const BLITZ_DURATION_SEC = 60;
 
-let gameMode = 'normal';
+let gameMode = 'typingSpeed';
 let lockIntervalSec = 30;
 let running = false;
 let isLocked = false;
@@ -396,15 +396,15 @@ function makeQuestion() {
 
   const opMode = $('mode').value;
   let a, b, op, ans;
-  if (opMode === 'mul') {
-    a = 2 + Math.floor(Math.random() * 9);
-    b = 2 + Math.floor(Math.random() * 9);
-    op = '×'; ans = a * b;
-  } else if (opMode === 'div') {
+  if (opMode === 'div') {
     b = 2 + Math.floor(Math.random() * 9);
     ans = 2 + Math.floor(Math.random() * 9);
     a = b * ans;
     op = '÷';
+  } else if (opMode === 'mul') {
+    a = 2 + Math.floor(Math.random() * 9);
+    b = 2 + Math.floor(Math.random() * 9);
+    op = '×'; ans = a * b;
   } else if (opMode === 'add') {
     a = 2 + Math.floor(Math.random() * 50);
     b = 2 + Math.floor(Math.random() * 50);
@@ -781,8 +781,8 @@ $('file').onchange = e => {
 };
 
 buildMulTable();
-syncModeUI('normal');
-syncOpUI('mul');
+syncModeUI('typingSpeed');
+syncOpUI('div');
 syncIntervalUI(30);
 </script>
 </body>
