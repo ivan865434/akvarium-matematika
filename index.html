@@ -32,6 +32,7 @@ button.hud-btn:active{transform:scale(.96)}
 #progressTrack{width:min(320px,82vw);height:10px;border-radius:999px;background:#001d2bcc;border:1px solid #8ceaff66;overflow:hidden;box-shadow:0 2px 10px #0006}
 #progressBar{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#21e6c1,#ffd966,#ff6b6b);transform-origin:left center;transition:width 0.1s linear}
 #feedback{position:absolute;z-index:7;pointer-events:none;left:50%;top:37%;transform:translateX(-50%);font-size:clamp(18px,3vw,28px);font-weight:bold;text-shadow:0 2px 6px #000;text-align:center;width:90vw}
+#mobilePlayPrompt{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:20px;background:#08a5c9ee;border:2px solid #b7f4ff;color:#fff;font-size:17px;font-weight:bold;box-shadow:0 8px 28px #000a;cursor:pointer}
 #toggle{position:absolute;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:64px;height:42px;border:1px solid #b7efff99;border-radius:24px;background:#00364ddd;color:#fff;font-size:25px;box-shadow:0 4px 20px #0008;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #drawer{position:absolute;z-index:19;left:0;right:0;bottom:0;padding:16px 14px max(68px,calc(env(safe-area-inset-bottom) + 60px));background:linear-gradient(180deg,#062536f5,#00121ffa);border-top:1px solid #83eaff77;border-radius:22px 22px 0 0;transform:translateY(110%);transition:transform .28s ease;max-height:78dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #drawer.open{transform:translateY(0)}
@@ -72,7 +73,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 .mul-row.active{background:#21e6c1;color:#021826;font-weight:900}
 .mul-preview{margin-top:12px;padding:10px 14px;border-radius:14px;background:#002a40;border:1px solid #8ceaff66;font-size:clamp(18px,4vw,24px);font-weight:900;color:#ffe699;min-height:46px;display:flex;align-items:center;justify-content:center}
 
-/* Автоматическая адаптация под смартфоны (портретная ориентация) */
 @media(max-width:600px){
   #hud{top:max(8px,env(safe-area-inset-top));left:8px;right:8px;gap:6px}
   .hud-group{gap:5px}
@@ -106,7 +106,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   .mul-preview{font-size:18px;min-height:40px;padding:8px 10px}
 }
 
-/* Для совсем узких экранов (например, iPhone SE) */
 @media(max-width:360px){
   .pill,button.hud-btn{font-size:11px;padding:5px 8px}
   #question{font-size:24px;padding:8px 14px}
@@ -115,7 +114,6 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   .mul-columns{grid-template-columns:1fr}
 }
 
-/* Адаптация при повороте телефона горизонтально (альбомная ориентация) */
 @media(max-height:460px){
   #questionWrap{top:12%;gap:5px}
   #question{font-size:24px;padding:8px 16px}
@@ -136,6 +134,8 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
   <video id="localVideo" playsinline webkit-playsinline loop></video>
   <div id="shade"></div>
   <div id="fishLayer"></div>
+
+  <button type="button" id="mobilePlayPrompt" class="hidden">▶ Нажмите, чтобы запустить видео</button>
 
   <div id="hud">
     <div class="hud-group">
@@ -234,14 +234,14 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
       <label class="filelabel">Выбрать видеофайл<input id="file" type="file" accept="video/*" hidden></label>
       <button class="secondary" id="reset">Сбросить очки</button>
     </div>
-    <div id="status">Видео работает без .bat через «Выбрать видеофайл». Для YouTube нужен http/https.</div>
+    <div id="status">На телефоне: если файл открыт из памяти (file://), выберите видео из галереи. По ссылке https:// работает и YouTube.</div>
   </div>
   <button id="toggle" aria-label="Показать или скрыть кнопки">⌃</button>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const isFileProtocol = location.protocol === 'file:';
+const isLocalFileProtocol = location.protocol === 'file:' || location.protocol === 'content:';
 
 const QUESTION_DURATION = 9500;
 let gameMode = 'normal';
@@ -526,6 +526,7 @@ function startLockCountdown() {
 function lockVideoAndAsk() {
   clearInterval(lockTimerInterval);
   isLocked = true;
+  $('mobilePlayPrompt').classList.add('hidden');
   videoPause();
   $('shade').classList.add('locked');
   $('lockCountdown').textContent = '🔒 Видео на паузе';
@@ -675,18 +676,30 @@ function videoPause() {
 function videoPlay() {
   if (usingLocal) {
     hideLocalCaptions();
-    $('localVideo').play().catch(() => setStatus('Нажми «Включить видео», чтобы разрешить воспроизведение.'));
+    $('localVideo').play().then(() => {
+      $('mobilePlayPrompt').classList.add('hidden');
+    }).catch(() => {
+      $('mobilePlayPrompt').classList.remove('hidden');
+      setStatus('Нажмите кнопку «Запустить видео» на экране.');
+    });
   } else {
     sendYouTubeCommand('playVideo');
     disableYouTubeCaptions();
   }
 }
+
+$('mobilePlayPrompt').onclick = () => {
+  $('mobilePlayPrompt').classList.add('hidden');
+  videoPlay();
+};
+
 $('videoPause').onclick = videoPause;
 $('videoPlay').onclick = () => {
   if (isLocked) {
     setStatus('Сначала реши пример, чтобы разблокировать видео!');
     return;
   }
+  $('mobilePlayPrompt').classList.add('hidden');
   videoPlay();
 };
 $('volume').oninput = e => applyVolume(e.target.value);
@@ -695,10 +708,12 @@ $('localVideo').volume = videoVolume / 100;
 function extractId(s) {
   try {
     const u = new URL(s);
-    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+    if (u.hostname.includes('youtu.be')) return u.pathname.slice(1).split('/')[0];
     if (u.searchParams.get('v')) return u.searchParams.get('v');
-    const m = u.pathname.match(/\/embed\/([^/?]+)/);
-    return m?.[1] || null;
+    const shorts = u.pathname.match(/\/shorts\/([^/?]+)/);
+    if (shorts) return shorts[1];
+    const embed = u.pathname.match(/\/embed\/([^/?]+)/);
+    return embed?.[1] || null;
   } catch (e) {
     return null;
   }
@@ -707,19 +722,22 @@ function extractId(s) {
 $('load').onclick = () => {
   const id = extractId($('url').value.trim());
   if (!id) { setStatus('Вставь правильную ссылку YouTube.'); return; }
-  if (isFileProtocol) {
-    setStatus('Страница открыта через file:// — YouTube может блокировать плеер. Для работы без .bat выбери локальный видеофайл.');
+  if (isLocalFileProtocol) {
+    setStatus('На телефоне при открытии локального HTML-файла (file://) YouTube заблокирован. Используйте «Выбрать видеофайл» или откройте игру по ссылке https://.');
   }
   usingLocal = false;
   ytReady = false;
   pendingYtCommands = [];
+  $('localVideo').pause();
   $('localVideo').style.display = 'none';
   $('video').style.display = 'block';
-  const originParam = isFileProtocol ? '' : `&origin=${encodeURIComponent(location.origin)}`;
-  $('video').innerHTML = `<iframe id="ytframe" src="https://youtube-nocookie.com{encodeURIComponent(id)}?autoplay=0&controls=0&disablekb=1&rel=0&modestbranding=1&cc_load_policy=0&cc=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  setStatus(isFileProtocol
-    ? 'Пробуем загрузить YouTube через file://. Если будет ошибка, используй «Выбрать видеофайл».'
-    : 'Видео загружено. На телефоне сначала нажми на само видео или «Включить видео».');
+  $('mobilePlayPrompt').classList.add('hidden');
+  const originParam = isLocalFileProtocol ? '' : `&origin=${encodeURIComponent(location.origin)}`;
+  const embedBase = 'https://youtube-nocookie.com';
+  $('video').innerHTML = `<iframe id="ytframe" src="${embedBase}${encodeURIComponent(id)}?autoplay=0&controls=1&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if (!isLocalFileProtocol) {
+    setStatus('YouTube загружен. Закройте панель и нажмите на видео, чтобы запустить его.');
+  }
   sendYouTubeCommand('setVolume', [videoVolume]);
   disableYouTubeCaptions();
   setTimeout(() => { ytReady = true; flushYouTubeCommands(); }, 1200);
@@ -738,7 +756,8 @@ $('file').onchange = e => {
   $('localVideo').onloadedmetadata = hideLocalCaptions;
   $('localVideo').style.display = 'block';
   $('localVideo').load();
-  setStatus('Локальное видео загружено (работает без .bat). Нажми «Включить видео».');
+  $('mobilePlayPrompt').classList.remove('hidden');
+  setStatus('Видеофайл загружен. Нажмите «Запустить видео» на экране или «Включить видео».');
 };
 
 $('mode').onchange = () => {
