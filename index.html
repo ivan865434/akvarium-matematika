@@ -471,7 +471,20 @@ const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
 let flakes = [], drifts = [], snowmen = [], snowballs = [], particles = [], rafId = null, isDraggingShovel = false;
 let rollingBall = null, builtBalls = [], grooves = [];
 const snowmanImg = new Image();
-snowmanImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='180' height='230' viewBox='0 0 180 230'><rect x='64' y='10' width='52' height='28' rx='3' fill='#1f2d3a'/><rect x='50' y='34' width='80' height='8' rx='3' fill='#283949'/><circle cx='90' cy='72' r='36' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/><circle cx='78' cy='66' r='3.6' fill='#142533'/><circle cx='102' cy='66' r='3.6' fill='#142533'/><polygon points='88,73 122,78 88,83' fill='#ff7c29'/><circle cx='90' cy='135' r='41' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/><line x1='52' y1='132' x2='18' y2='114' stroke='#6d472b' stroke-width='6' stroke-linecap='round'/><line x1='128' y1='132' x2='162' y2='114' stroke='#6d472b' stroke-width='6' stroke-linecap='round'/><circle cx='90' cy='192' r='44' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/></svg>");
+snowmanImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='250' viewBox='0 0 200 250'>" +
+  "<rect x='74' y='12' width='52' height='26' rx='2' fill='#1e2e3c'/>" +
+  "<rect x='58' y='35' width='84' height='8' rx='2' fill='#273949'/>" +
+  "<circle cx='100' cy='78' r='36' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/>" +
+  "<circle cx='87' cy='72' r='3.5' fill='#142533'/>" +
+  "<circle cx='113' cy='72' r='3.5' fill='#142533'/>" +
+  "<polygon points='100,79 132,84 100,89' fill='#ff7c29'/>" +
+  "<line x1='66' y1='136' x2='24' y2='118' stroke='#6d472b' stroke-width='6' stroke-linecap='round'/>" +
+  "<line x1='134' y1='136' x2='176' y2='118' stroke='#6d472b' stroke-width='6' stroke-linecap='round'/>" +
+  "<circle cx='100' cy='140' r='40' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/>" +
+  "<circle cx='100' cy='204' r='44' fill='#f4fbff' stroke='#9ed7f0' stroke-width='4'/>" +
+  "</svg>"
+);
 let snowmanImgLoaded = false;
 snowmanImg.onload = () => { snowmanImgLoaded = true; };
 
@@ -738,57 +751,58 @@ function damageSnowmenAt(x, y) {
 }
 
 function drawSnowman(sm) {
-  sm.pop = Math.min(1, (sm.pop ?? 1) + 0.12);
-  sm.hitFlash = Math.max(0, (sm.hitFlash ?? 0) - 0.08);
-  sm.shake = Math.max(0, (sm.shake ?? 0) - 1.2);
-  const jitterX = sm.shake > 0 ? Math.sin(sm.shake * 2.2) * sm.shake * 0.6 : 0;
+  sm.pop = Math.min(1, (sm.pop ?? 1) + 0.14);
+  sm.hitFlash = Math.max(0, (sm.hitFlash ?? 0) - 0.1);
+  sm.shake = Math.max(0, (sm.shake ?? 0) - 1.5);
+  const jitterX = sm.shake > 0 ? Math.sin(sm.shake * 2.6) * sm.shake * 0.45 : 0;
 
   ctx.save();
-  ctx.translate(sm.x + jitterX, sm.y);
-  const s = (sm.scale || 1) * (0.5 + 0.5 * sm.pop);
+  ctx.translate(Math.round(sm.x + jitterX), Math.round(sm.y));
+  const s = (sm.scale || 1) * (0.65 + 0.35 * sm.pop);
   ctx.scale(s, s);
 
-  const w = 135;
-  const h = 172;
+  const w = 152;
+  const h = 190;
 
-  // Мягкая тень на сугробе
-  ctx.fillStyle = 'rgba(15, 55, 82, 0.28)';
+  // Ровная тень строго по центру основания
+  ctx.fillStyle = 'rgba(15, 55, 82, 0.25)';
   ctx.beginPath();
-  ctx.ellipse(0, 2, 54, 9, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 44, 7, 0, 0, Math.PI * 2);
   ctx.fill();
 
   if (snowmanImgLoaded) {
-    ctx.drawImage(snowmanImg, -w / 2, -h, w, h);
+    ctx.drawImage(snowmanImg, -w / 2, -h + 4, w, h);
   } else {
     ctx.fillStyle = '#f4fbff';
-    ctx.beginPath();
-    ctx.arc(0, -32, 34, 0, Math.PI * 2);
-    ctx.arc(0, -82, 28, 0, Math.PI * 2);
-    ctx.arc(0, -126, 23, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.strokeStyle = '#9ed7f0';
+    ctx.lineWidth = 3;
+    for (const [cy, r] of [[-35, 36], [-92, 32], [-141, 28]]) {
+      ctx.beginPath(); ctx.arc(0, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
   }
 
-  // Трещины в зависимости от оставшегося HP (3 -> 2 -> 1)
+  // Симметричные трещины при попаданиях снежком
   const hp = sm.hp ?? 3;
+  ctx.strokeStyle = 'rgba(44, 120, 165, 0.85)';
+  ctx.lineWidth = 2.2;
   if (hp < 3) {
-    ctx.strokeStyle = 'rgba(44, 120, 165, 0.82)';
-    ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.moveTo(-12, -135); ctx.lineTo(4, -122); ctx.lineTo(-6, -110);
-    ctx.moveTo(18, -92); ctx.lineTo(2, -80); ctx.lineTo(14, -68);
+    ctx.moveTo(-8, -148); ctx.lineTo(2, -136); ctx.lineTo(-7, -125);
     ctx.stroke();
   }
   if (hp < 2) {
     ctx.beginPath();
-    ctx.moveTo(-24, -44); ctx.lineTo(-4, -30); ctx.lineTo(-16, -16);
-    ctx.moveTo(12, -120); ctx.lineTo(26, -108);
+    ctx.moveTo(10, -104); ctx.lineTo(-2, -92); ctx.lineTo(9, -80);
+    ctx.moveTo(-14, -44); ctx.lineTo(0, -32); ctx.lineTo(-10, -20);
     ctx.stroke();
   }
 
   if (sm.hitFlash > 0) {
-    ctx.fillStyle = `rgba(255, 255, 255, ${sm.hitFlash * 0.45})`;
+    ctx.fillStyle = `rgba(255, 255, 255, ${sm.hitFlash * 0.35})`;
     ctx.beginPath();
-    ctx.ellipse(0, -86, 48, 82, 0, 0, Math.PI * 2);
+    ctx.arc(0, -35, 36, 0, Math.PI * 2);
+    ctx.arc(0, -92, 32, 0, Math.PI * 2);
+    ctx.arc(0, -141, 28, 0, Math.PI * 2);
     ctx.fill();
   }
 
