@@ -1,30 +1,4 @@
-function flushYouTubeCommands() {
-  const frame = $('video').querySelector('iframe');
-  if (!frame || !frame.contentWindow) return;
-  try {
-    frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytframe' }), '*');
-  } catch (_) {}
-  while (pendingYtCommands.length) {
-    const { func, args } = pendingYtCommands.shift();
-    try {
-      frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
-    } catch (_) {}
-  }
-}
-
-function extractId(s) {
-  try {
-    const u = new URL(s);
-    if (u.hostname.includes('youtu.be')) return u.pathname.replace(/^\/+/, '').split('/')[0] || null;
-    if (u.searchParams.get('v')) return u.searchParams.get('v');
-    const m = u.pathname.match(/\/(shorts|embed|live|v)\/([^/?]+)/);
-    return m ? m[2] : null;
-  } catch (_) {
-    return null;
-  }
-}
-
-function mountYouTubeIframe(id, useNoCookie = true) {
+function mountYouTubeIframe(id, useNoCookie = false) {
   const host = useNoCookie ? 'www.youtube-nocookie.com' : 'www.youtube.com';
   const originParam = (!isLocalFileProtocol && location.origin && location.origin !== 'null')
     ? '&origin=' + encodeURIComponent(location.origin)
@@ -38,18 +12,29 @@ function mountYouTubeIframe(id, useNoCookie = true) {
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
 
+  let switched = false;
+  const fallbackTimer = setTimeout(() => {
+    if (!ytReady && !switched) {
+      switched = true;
+      setStatus(`Нет ответа от ${host}, пробуем запасной домен...`);
+      mountYouTubeIframe(id, !useNoCookie);
+    }
+  }, 4500);
+
   iframe.addEventListener('load', () => {
+    clearTimeout(fallbackTimer);
     ytReady = true;
     flushYouTubeCommands();
     disableYouTubeCaptions();
   });
 
   iframe.addEventListener('error', () => {
-    if (useNoCookie) {
-      setStatus('Пробуем резервный домен YouTube...');
-      mountYouTubeIframe(id, false);
+    clearTimeout(fallbackTimer);
+    if (!switched) {
+      switched = true;
+      mountYouTubeIframe(id, !useNoCookie);
     } else {
-      setStatus('YouTube не загрузился. Проверьте сеть/блокировщик или выберите локальный видеофайл.');
+      setStatus('YouTube не загрузился ни с одного домена. Проверьте сеть/VPN или выберите видеофайл.');
     }
   });
 
