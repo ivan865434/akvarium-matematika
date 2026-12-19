@@ -259,13 +259,6 @@ input,select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #70cde
         </div>
         <div class="setting-item">
           <div>
-            <strong id="lblFishToggle">🐠 Показывать рыбок</strong>
-            <small id="descFishToggle">Анимация рыбок на фоне во время игры</small>
-          </div>
-          <label class="switch"><input type="checkbox" id="fishEnabled" checked><span class="slider"></span></label>
-        </div>
-        <div class="setting-item">
-          <div>
             <strong id="lblSnowToggle">❄️ Включить снег</strong>
             <small id="descSnowToggle">Снегопад, сугробы, скатывание снеговиков и снежки</small>
           </div>
@@ -486,27 +479,6 @@ $('closeSettingsBtn').onclick = () => $('settingsCover').classList.add('hidden')
 $('saveSettingsBtn').onclick = () => $('settingsCover').classList.add('hidden');
 $('toggle').onclick = () => $('drawer').classList.toggle('open');
 $('bigStart').onclick = () => $('startCover').classList.add('hidden');
-let fishEnabled = true;
-function setFishEnabled(on) {
-  fishEnabled = Boolean(on);
-  $('fishEnabled').checked = fishEnabled;
-  const layer = $('fishLayer');
-  layer.classList.toggle('hidden', !fishEnabled);
-  if (!fishEnabled) layer.querySelectorAll('.fish').forEach(el => el.remove());
-}
-$('fishEnabled').onchange = e => setFishEnabled(e.target.checked);
-const origSpawnFish = window.spawnFish;
-window.spawnFish = function() {
-  if (!fishEnabled) return;
-  const f = document.createElement('div');
-  f.className = 'fish';
-  f.textContent = ['🐠', '🐟', '🐡'][Math.floor(Math.random() * 3)];
-  f.style.top = (45 + Math.random() * 42) + '%';
-  f.style.setProperty('--dur', (12 + Math.random() * 10) + 's');
-  f.style.setProperty('--flip', Math.random() > 0.5 ? 1 : -1);
-  $('fishLayer').appendChild(f);
-  setTimeout(() => f.remove(), 23000);
-};
 window.addEventListener('resize', resizeBgCanvas);
 resizeBgCanvas();
 </script>
