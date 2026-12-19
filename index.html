@@ -9,7 +9,7 @@
 html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#031321;color:#fff;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
 #stage{position:fixed;inset:0;width:100%;height:100dvh;background:#031321;overflow:hidden}
 #video,#localVideo{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#031321;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-#video{pointer-events:none;z-index:0}
+#video{z-index:0}
 #localVideo{display:none;z-index:0}
 #shade{position:absolute;inset:0;background:linear-gradient(180deg,#00101a33,#00101a22 45%,#00101a66);z-index:1;pointer-events:none;transition:background .35s ease}
 #shade.locked{background:rgba(0,12,24,0.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2;pointer-events:auto}
@@ -42,7 +42,7 @@ button.accent{background:#09a8c9}
 button:active{transform:scale(.97)}
 input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cde2;border-radius:10px;background:#eafaff;color:#08212c;font-size:15px;font-weight:bold}
 #url{flex:1;min-width:200px;font-weight:normal}
-#status{color:#c6efff;text-align:center;font-size:13px;margin:10px 0 0}
+#status{color:#c6efff;text-align:center;font-size:13px;margin:10px 0 0;line-height:1.4}
 .overlay{position:absolute;z-index:15;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#00121cb8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow-y:auto}
 #tableCover{z-index:25}
 .card{width:min(420px,94vw);background:linear-gradient(180deg,#072d44ee,#021826f5);border:2px solid #8ceaff77;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 48px #000a;margin:auto}
@@ -58,7 +58,8 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 .stat-box strong{font-size:22px;color:#fff}
 .big-btn{width:100%;font-size:20px;padding:15px 22px;border-radius:16px;background:linear-gradient(135deg,#08a5c9,#0d82a8);box-shadow:0 6px 20px #0006}
 .hidden{display:none!important}
-#video iframe{width:100%;height:100%;border:0;pointer-events:none}
+#video iframe{width:100%;height:100%;border:0}
+#shade.locked ~ #video iframe{pointer-events:none}
 
 .table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .table-header h2{margin:0;font-size:clamp(18px,4vw,24px);text-align:left}
@@ -132,7 +133,7 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
 <body>
 <div id="stage">
   <div id="video"></div>
-  <video id="localVideo" playsinline loop></video>
+  <video id="localVideo" playsinline webkit-playsinline loop></video>
   <div id="shade"></div>
   <div id="fishLayer"></div>
 
@@ -718,7 +719,7 @@ $('load').onclick = () => {
   $('video').innerHTML = `<iframe id="ytframe" src="https://youtube-nocookie.com{encodeURIComponent(id)}?autoplay=0&controls=0&disablekb=1&rel=0&modestbranding=1&cc_load_policy=0&cc=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   setStatus(isFileProtocol
     ? 'Пробуем загрузить YouTube через file://. Если будет ошибка, используй «Выбрать видеофайл».'
-    : 'Видео загружено. Громкость регулируется ползунком в панели кнопок.');
+    : 'Видео загружено. На телефоне сначала нажми на само видео или «Включить видео».');
   sendYouTubeCommand('setVolume', [videoVolume]);
   disableYouTubeCaptions();
   setTimeout(() => { ytReady = true; flushYouTubeCommands(); }, 1200);
