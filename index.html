@@ -234,7 +234,7 @@ input,select{min-width:0;max-width:100%;padding:10px 12px;border:1px solid #70cd
       <label class="filelabel">Выбрать видеофайл<input id="file" type="file" accept="video/*" hidden></label>
       <button class="secondary" id="reset">Сбросить очки</button>
     </div>
-    <div id="status">На телефоне: если файл открыт из памяти (file://), выберите видео из галереи. По ссылке https:// работает и YouTube.</div>
+    <div id="status">Готово. Вставьте ссылку YouTube (если открыто по https) или выберите видеофайл.</div>
   </div>
   <button id="toggle" aria-label="Показать или скрыть кнопки">⌃</button>
 </div>
@@ -722,9 +722,6 @@ function extractId(s) {
 $('load').onclick = () => {
   const id = extractId($('url').value.trim());
   if (!id) { setStatus('Вставь правильную ссылку YouTube.'); return; }
-  if (isLocalFileProtocol) {
-    setStatus('На телефоне при открытии локального HTML-файла (file://) YouTube заблокирован. Используйте «Выбрать видеофайл» или откройте игру по ссылке https://.');
-  }
   usingLocal = false;
   ytReady = false;
   pendingYtCommands = [];
@@ -732,11 +729,26 @@ $('load').onclick = () => {
   $('localVideo').style.display = 'none';
   $('video').style.display = 'block';
   $('mobilePlayPrompt').classList.add('hidden');
-  const originParam = isLocalFileProtocol ? '' : `&origin=${encodeURIComponent(location.origin)}`;
-  const embedBase = 'https://youtube-nocookie.com';
-  $('video').innerHTML = `<iframe id="ytframe" src="${embedBase}${encodeURIComponent(id)}?autoplay=0&controls=1&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1${originParam}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  if (!isLocalFileProtocol) {
-    setStatus('YouTube загружен. Закройте панель и нажмите на видео, чтобы запустить его.');
+
+  const proto = 'https://';
+  const host = 'youtube-nocookie.com';
+  const path = '/embed/' + encodeURIComponent(id);
+  const originParam = isLocalFileProtocol ? '' : '&origin=' + encodeURIComponent(location.origin);
+  const fullSrc = proto + host + path + '?autoplay=0&controls=1&rel=0&modestbranding=1&cc_load_policy=0&playsinline=1&iv_load_policy=3&fs=0&enablejsapi=1' + originParam;
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'ytframe';
+  iframe.src = fullSrc;
+  iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  $('video').innerHTML = '';
+  $('video').appendChild(iframe);
+
+  if (isLocalFileProtocol) {
+    setStatus('Внимание: файл открыт с телефона как локальный (' + location.protocol + '). YouTube блокирует плеер без сайта https:// — используйте «Выбрать видеофайл».');
+  } else {
+    setStatus('YouTube загружен (' + id + '). Закройте панель и нажмите на видео.');
   }
   sendYouTubeCommand('setVolume', [videoVolume]);
   disableYouTubeCaptions();
@@ -757,7 +769,7 @@ $('file').onchange = e => {
   $('localVideo').style.display = 'block';
   $('localVideo').load();
   $('mobilePlayPrompt').classList.remove('hidden');
-  setStatus('Видеофайл загружен. Нажмите «Запустить видео» на экране или «Включить видео».');
+  setStatus('Видеофайл загружен: ' + f.name + '. Нажмите «Запустить видео» на экране.');
 };
 
 $('mode').onchange = () => {
