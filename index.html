@@ -26,17 +26,17 @@ html,body{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;backgrou
 #bgCanvas.active{opacity:1}
 #shade{position:absolute;inset:0;background:linear-gradient(180deg,#00101a38,#00101a1f 45%,#00101a70);z-index:2;pointer-events:none;transition:background .35s ease}
 #shade.locked{background:rgba(0,12,24,0.84);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);z-index:3;pointer-events:auto}
-#fishLayer{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+#fishLayer{position:absolute;inset:0;z-index:9;overflow:hidden;pointer-events:none}
 #snowCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 #snowCanvas.interactive{pointer-events:auto;touch-action:none}
 
-.bubble{position:absolute;z-index:6;pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;justify-content:center;min-width:76px;height:66px;padding:0 15px;border:2px solid #b9f4ffaa;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffff88,#5ad6ff55 55%,#007b9a66);box-shadow:inset -8px -8px 16px #005b7866,0 0 22px #29d4ff55;color:#fff;font-size:21px;font-weight:800;text-shadow:0 2px 5px #001f2e;cursor:pointer;animation:drift var(--dur) linear forwards;transition:transform .14s}
+.bubble{position:absolute;z-index:9;pointer-events:auto;touch-action:manipulation;display:flex;align-items:center;justify-content:center;min-width:76px;height:66px;padding:0 15px;border:2px solid #b9f4ffaa;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffff88,#5ad6ff55 55%,#007b9a66);box-shadow:inset -8px -8px 16px #005b7866,0 0 22px #29d4ff55;color:#fff;font-size:21px;font-weight:800;text-shadow:0 2px 5px #001f2e;cursor:pointer;animation:drift var(--dur) linear forwards;transition:transform .14s}
 .bubble:active{transform:scale(1.12)}
 @keyframes drift{0%{transform:translate(var(--x0),0) rotate(0)}100%{transform:translate(var(--x1),-115vh) rotate(22deg);opacity:.25}}
 .fish{position:absolute;z-index:3;pointer-events:none;font-size:34px;filter:drop-shadow(0 3px 6px #000a);animation:swim var(--dur) linear forwards}
 @keyframes swim{from{transform:translateX(-15vw) scaleX(var(--flip))}to{transform:translateX(115vw) scaleX(var(--flip))}}
 
-#hud{position:absolute;z-index:8;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;pointer-events:none}
+#hud{position:absolute;z-index:12;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;pointer-events:none}
 .hud-group{display:flex;gap:6px;align-items:center;pointer-events:auto;flex-wrap:wrap}
 .pill{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 6px 18px #0005}
 .pill.timer-pill{border-color:#ffd966bb;color:#ffe99e}
@@ -47,13 +47,13 @@ button.hud-btn:hover{background:rgba(16,112,148,0.95)}
 .lang-btn{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:4px 9px;border-radius:999px;cursor:pointer}
 .lang-btn.active{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#02202c}
 
-#snowDock{position:absolute;z-index:8;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 48px);transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:6px 8px;border-radius:16px;background:var(--glass-strong);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 28px #0008;max-width:calc(100vw - 16px)}
+#snowDock{position:absolute;z-index:12;left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 48px);transform:translateX(-50%);display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:6px 8px;border-radius:16px;background:var(--glass-strong);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 28px #0008;max-width:calc(100vw - 16px)}
 #snowDock::-webkit-scrollbar{display:none}
 .snow-tool{flex:0 0 auto;border:1px solid transparent;background:rgba(15,74,104,0.78);color:#e9fbff;border-radius:11px;padding:7px 11px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
 .snow-tool.active{background:linear-gradient(135deg,#38d9ff,#21e6c1);color:#031d29;border-color:#d8fbff}
 
 #questionWrap{
-  position:absolute;z-index:7;pointer-events:none;
+  position:absolute;z-index:10;pointer-events:none;
   top:clamp(54px,11vh,92px);
   left:50%;
   transform:translate(-50%, calc(var(--kb-offset) * -0.35));
@@ -67,7 +67,7 @@ button.hud-btn:hover{background:rgba(16,112,148,0.95)}
 #progressTrack{width:min(360px,86vw);height:10px;border-radius:999px;background:#001d2bd9;border:1px solid #8ceaff88;overflow:hidden;flex-shrink:0}
 #progressBar{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#21e6c1,#ffd966,#ff6b6b);transition:width .08s linear}
 
-#typingBox{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:9px;background:var(--glass-strong);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 12px 32px #000a;width:100%}
+#typingBox{position:relative;z-index:11;pointer-events:auto;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:9px;background:var(--glass-strong);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 12px 32px #000a;width:100%}
 #typingDisplay{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:100%;min-height:48px;padding:6px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(4,48,70,0.94),rgba(0,22,36,0.96));border:2px solid #4be3ff88}
 #typingDisplay .typed-char{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:38px;padding:0 8px;border-radius:10px;background:linear-gradient(180deg,#15c2e6,#087da0);border:2px solid #aef4ff;color:#fff;font-size:21px;font-weight:900;text-transform:uppercase}
 #typingDisplay .typed-placeholder{color:#8ceaff99;font-size:16px;font-weight:700}
@@ -82,7 +82,7 @@ button.hud-btn:hover{background:rgba(16,112,148,0.95)}
 .numpad button.ok{background:#0cb892;color:#041b16}
 .numpad button.clr{background:#465b6b}
 
-#feedback{position:absolute;z-index:12;pointer-events:none;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 44px);transform:translateX(-50%);font-size:clamp(13px,2.4vw,18px);font-weight:900;text-align:center;max-width:92vw;padding:6px 16px;border-radius:14px;background:rgba(2,28,44,0.95);border:1.5px solid #8ceaff99;box-shadow:0 8px 24px #000a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feedback{position:absolute;z-index:13;pointer-events:none;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 44px);transform:translateX(-50%);font-size:clamp(13px,2.4vw,18px);font-weight:900;text-align:center;max-width:92vw;padding:6px 16px;border-radius:14px;background:rgba(2,28,44,0.95);border:1.5px solid #8ceaff99;box-shadow:0 8px 24px #000a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #feedback:empty{display:none}
 #feedback.ok{background:linear-gradient(135deg,#074f42f5,#05332bf8);border-color:#2ef5c8;color:#c8fff2}
 #feedback.err{background:linear-gradient(135deg,#5a151ef5,#3b0d14f8);border-color:#ff7b89;color:#ffd9de}
@@ -439,7 +439,6 @@ let fishEnabled = true, snowEnabled = false, snowInteractive = true, wordHintsEn
 const canvas = $('snowCanvas'), ctx = canvas.getContext('2d');
 let flakes = [], drifts = [], snowmen = [], snowballs = [], particles = [], rafId = null, isDraggingShovel = false, rollingBall = null, builtBalls = [], grooves = [];
 
-// Детализированный SVG-снеговик
 const snowmanImg = new Image();
 snowmanImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='270' viewBox='0 0 220 270'>" +
@@ -632,12 +631,21 @@ function setSnowEnabled(on) {
 
 let activePointerId = null;
 canvas.addEventListener('pointerdown', e => {
-  if (!snowEnabled || !snowInteractive || activePointerId !== null) return; activePointerId = e.pointerId;
-  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  if (!snowEnabled || !snowInteractive || activePointerId !== null) return;
+  if (isSettingsOpen || isTableOpen || $('drawer').classList.contains('open')) return;
+  if (document.activeElement === $('wordInput')) return;
+
+  activePointerId = e.pointerId;
   const x = e.clientX, y = e.clientY;
-  if (snowTool === 'shovel') { isDraggingShovel = true; drifts.fill(0); snowmen = []; builtBalls = []; updateSnowmanHUD(); }
-  else if (snowTool === 'snowman') { rollingBall = { x, y, r: 12, dist: 0, lastX: x, lastY: y }; }
-  else { snowballs.push({ x: window.innerWidth * 0.5, y: window.innerHeight - 24, tx: x, ty: y, t: 0, damage: true }); }
+  if (snowTool === 'shovel') {
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    isDraggingShovel = true; drifts.fill(0); snowmen = []; builtBalls = []; updateSnowmanHUD();
+  } else if (snowTool === 'snowman') {
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    rollingBall = { x, y, r: 12, dist: 0, lastX: x, lastY: y };
+  } else {
+    snowballs.push({ x: window.innerWidth * 0.5, y: window.innerHeight - 24, tx: x, ty: y, t: 0, damage: true });
+  }
 });
 canvas.addEventListener('pointermove', e => {
   if (!rollingBall || e.pointerId !== activePointerId || snowTool !== 'snowman') return;
@@ -763,7 +771,9 @@ function finishSession(title, text) {
 function spawnBubble(n, baseLeft) {
   const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.textContent = n;
   el.style.left = baseLeft + 'vw'; el.style.bottom = '-75px'; el.style.setProperty('--x0', '0px'); el.style.setProperty('--x1', (Math.random() * 14 - 7) + 'vw'); el.style.setProperty('--dur', (14 + Math.random() * 5) + 's');
-  el.addEventListener('click', () => handleAnswer(n)); $('fishLayer').appendChild(el); setTimeout(() => el.remove(), 20000);
+  el.addEventListener('pointerdown', e => e.stopPropagation());
+  el.addEventListener('click', e => { e.stopPropagation(); handleAnswer(n); });
+  $('fishLayer').appendChild(el); setTimeout(() => el.remove(), 20000);
 }
 function handleAnswer(val) {
   if (!running || !current || isTableOpen || isSettingsOpen) return;
